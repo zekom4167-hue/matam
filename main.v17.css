@@ -7215,4 +7215,161 @@ body,
     opacity: 1;
   }
 }
+.mtm-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 560px);
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  gap: 2px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(249, 87, 2, .18);
+  box-shadow: 0 -6px 22px rgba(42, 42, 42, .10);
+  border-radius: 20px 20px 0 0;
+}
+.mtm-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6b5a4c;
+  text-decoration: none;
+  transition:
+    background .2s,
+    color .2s,
+    transform .15s;
+}
+.mtm-tab:active {
+  transform: scale(.94);
+}
+.mtm-tab-ic {
+  font-size: 19px;
+  line-height: 1;
+}
+.mtm-tab.is-on {
+  background:
+    linear-gradient(
+      135deg,
+      #FF7A2E,
+      #F95702);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(249, 87, 2, .35);
+}
+.mtm-tabpad {
+  height: 84px;
+}
+.mtm h2,
+.mtm h3 {
+  margin-top: 22px;
+  margin-bottom: 4px;
+}
+.sofra-chips {
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.sofra-chip {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform .12s, box-shadow .2s;
+}
+.sofra-chip.is-on {
+  box-shadow: 0 4px 12px rgba(249, 87, 2, .30);
+}
+.sofra-chip:active {
+  transform: scale(.95);
+}
+.sofra-rrow {
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(42, 42, 42, .06);
+  transition: transform .15s, box-shadow .2s;
+  margin-bottom: 10px;
+}
+.sofra-rrow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(42, 42, 42, .12);
+}
+.sofra-acard,
+.sofra-ccard {
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(42, 42, 42, .06);
+  transition: transform .15s, box-shadow .2s;
+}
+.mtm-maplink,
+.mtm-picklink,
+.mtm-suplink {
+  margin: 14px 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(249, 87, 2, .18);
+}
+.mtm-nearbtn,
+.mtm-act {
+  border-radius: 14px;
+  min-height: 46px;
+  transition: transform .12s, box-shadow .2s;
+}
+.mtm-nearbtn:active,
+.mtm-act:active {
+  transform: scale(.97);
+}
+.mtm-avatar {
+  box-shadow: 0 2px 8px rgba(249, 87, 2, .25);
+}
+input,
+textarea {
+  border-radius: 14px !important;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #F95702;
+  outline-offset: 2px;
+}
+@keyframes mtmUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sofra-rrow,
+.sofra-acard,
+.sofra-ccard,
+.mtm-maplink,
+.mtm-picklink {
+  animation: mtmUp .35s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sofra-rrow,
+  .sofra-acard,
+  .sofra-ccard,
+  .mtm-maplink,
+  .mtm-picklink {
+    animation: none;
+  }
+  .mtm-tab,
+  .sofra-chip {
+    transition: none;
+  }
+}
+.mtm > .mtm-tabbar {
+  position: fixed;
+}
+.mtm-tabbar {
+  margin: 0;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
