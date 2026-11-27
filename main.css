@@ -5228,12 +5228,15 @@ body {
   --mtm-gold: #d4a95c;
   --mtm-gold-deep: #a87b24;
   --mtm-cream: #f7f0e2;
-  --ds-teal: #a87b24;
+  --mtm-orange: #FA5803;
+  --mtm-orange-deep: #D64504;
+  --ds-teal: #FA5803;
 }
 .mtm-logo {
   display: block;
   flex: none;
   border-radius: 22%;
+  box-shadow: 0 6px 18px rgba(250, 88, 3, .35);
 }
 .mtm-hero {
   position: relative;
@@ -5281,7 +5284,11 @@ body {
   width: 74px;
   height: 3px;
   border-radius: 2px;
-  background: var(--mtm-gold);
+  background:
+    linear-gradient(
+      90deg,
+      var(--mtm-orange),
+      var(--mtm-gold));
 }
 .mtm-tag {
   margin: 0;
@@ -5356,12 +5363,21 @@ body {
   font-weight: 700;
 }
 .sofra-addbtn {
-  background: var(--mtm-gold);
-  color: var(--mtm-brown);
+  background: var(--mtm-orange);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(250, 88, 3, .3);
+  transition: background .15s ease, transform .15s ease;
+}
+.sofra-addbtn:hover {
+  background: var(--mtm-orange-deep);
+  transform: translateY(-1px);
 }
 .sofra-qtybtn {
-  border-color: rgba(168, 123, 36, .55);
-  color: var(--mtm-gold-deep);
+  border-color: rgba(250, 88, 3, .5);
+  color: var(--mtm-orange-deep);
+  border-radius: 999px;
 }
 .sofra-chip.is-on {
   background: var(--mtm-brown);
