@@ -5228,15 +5228,15 @@ body {
   --mtm-gold: #DCC9A2;
   --mtm-gold-deep: #A98F66;
   --mtm-cream: #f7f0e2;
-  --mtm-orange: #EA8B4E;
-  --mtm-orange-deep: #CF7038;
-  --ds-teal: #EA8B4E;
+  --mtm-orange: #F95702;
+  --mtm-orange-deep: #D04802;
+  --ds-teal: #F95702;
 }
 .mtm-logo {
   display: block;
   flex: none;
   border-radius: 22%;
-  box-shadow: 0 6px 18px rgba(234, 139, 78, .35);
+  box-shadow: 0 6px 18px rgba(249, 87, 2, .35);
 }
 .mtm-hero {
   position: relative;
@@ -5246,10 +5246,10 @@ body {
   background:
     linear-gradient(
       160deg,
-      #F3B184 0%,
+      #FFB38A 0%,
       var(--mtm-orange) 48%,
       var(--mtm-orange-deep) 100%);
-  box-shadow: 0 14px 34px rgba(234, 139, 78, .28);
+  box-shadow: 0 14px 34px rgba(249, 87, 2, .28);
 }
 .mtm-hero-glow {
   position: absolute;
@@ -5387,7 +5387,7 @@ body {
   color: #fff;
   border-radius: 999px;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(234, 139, 78, .3);
+  box-shadow: 0 3px 10px rgba(249, 87, 2, .3);
   transition: background .15s ease, transform .15s ease;
 }
 .sofra-addbtn:hover {
@@ -5395,7 +5395,7 @@ body {
   transform: translateY(-1px);
 }
 .sofra-qtybtn {
-  border-color: rgba(234, 139, 78, .5);
+  border-color: rgba(249, 87, 2, .5);
   color: var(--mtm-orange-deep);
   border-radius: 999px;
 }
@@ -5583,10 +5583,10 @@ body {
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  border: 1.5px solid #EA8B4E;
+  border: 1.5px solid #F95702;
 }
 .mtm-act.is-call {
-  background: #EA8B4E;
+  background: #F95702;
   color: #fff;
 }
 .mtm-act.is-map {
@@ -5597,7 +5597,7 @@ body {
   width: 100%;
   padding: 12px;
   border-radius: 12px;
-  border: 1.5px solid #EA8B4E;
+  border: 1.5px solid #F95702;
   background: #FBEEE2;
   color: #9B5B8F;
   font-weight: 700;
@@ -5619,7 +5619,7 @@ body {
   color: #8A5585;
   margin: 14px 0 6px;
   padding-inline-start: 4px;
-  border-inline-start: 3px solid #EA8B4E;
+  border-inline-start: 3px solid #F95702;
   padding-inline-start: 10px;
 }
 .mtm-sticky {
@@ -5660,7 +5660,7 @@ body {
   border-radius: 999px;
 }
 .sofra-acard:hover {
-  border-color: #F5B98F;
+  border-color: #FFC4A3;
   box-shadow: 0 10px 24px rgba(155, 91, 143, .14);
 }
 .sofra-ccard {
@@ -5668,11 +5668,11 @@ body {
   background:
     linear-gradient(
       155deg,
-      #FF8A3D 0%,
-      #EA8B4E 55%,
-      #CF7038 100%);
+      #FF7A33 0%,
+      #F95702 55%,
+      #D04802 100%);
   border: 0;
-  box-shadow: 0 8px 20px rgba(234, 139, 78, .22);
+  box-shadow: 0 8px 20px rgba(249, 87, 2, .22);
 }
 .sofra-ccard-icon {
   font-size: 30px;
@@ -5691,7 +5691,7 @@ body {
   color: #F6DDBE;
 }
 .sofra-ccard:hover {
-  box-shadow: 0 12px 26px rgba(234, 139, 78, .3);
+  box-shadow: 0 12px 26px rgba(249, 87, 2, .3);
 }
 .mtm-catbanner {
   display: flex;
@@ -5705,10 +5705,10 @@ body {
   background:
     linear-gradient(
       155deg,
-      #FF8A3D,
-      #EA8B4E 55%,
-      #CF7038);
-  box-shadow: 0 12px 28px rgba(234, 139, 78, .26);
+      #FF7A33,
+      #F95702 55%,
+      #D04802);
+  box-shadow: 0 12px 28px rgba(249, 87, 2, .26);
   position: relative;
   overflow: hidden;
 }
@@ -5750,7 +5750,7 @@ body {
   box-shadow: 0 2px 8px rgba(94, 53, 87, .05);
 }
 .sofra-rrow:hover {
-  border-color: #F5B98F;
+  border-color: #FFC4A3;
   box-shadow: 0 8px 18px rgba(155, 91, 143, .12);
 }
 .sofra-rrow-rating {
@@ -5763,8 +5763,8 @@ body {
   color: #6E3F6B;
 }
 .sofra-chip.is-on {
-  background: #EA8B4E;
-  border-color: #EA8B4E;
+  background: #F95702;
+  border-color: #F95702;
   color: #fff;
 }
 .sofra-menulist {
@@ -6384,8 +6384,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   background:
     linear-gradient(
       135deg,
-      #F3B184,
-      #CF7038);
+      #FFB38A,
+      #D04802);
   border: 2px solid #fff;
   box-shadow: 0 3px 8px rgba(138, 85, 133, .4);
 }
@@ -6412,14 +6412,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   background:
     linear-gradient(
       155deg,
-      #FF8A3D,
-      #EA8B4E 55%,
-      #CF7038);
+      #FF7A33,
+      #F95702 55%,
+      #D04802);
   color: #fff;
   border-radius: 18px;
   padding: 16px 18px;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(234, 139, 78, .24);
+  box-shadow: 0 8px 20px rgba(249, 87, 2, .24);
 }
 .mtm-maplink b {
   font-size: 16px;
@@ -6457,15 +6457,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid #F5C9A8;
+  border: 1.5px solid #FFD0B8;
   background: #FFF8F2;
   color: #9B5B8F;
   cursor: pointer;
   flex: none;
 }
 .mtm-fav.is-on {
-  background: #EA8B4E;
-  border-color: #EA8B4E;
+  background: #F95702;
+  border-color: #F95702;
   color: #fff;
 }
 .sofra-rrow-side {
@@ -6711,12 +6711,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   padding: 12px 26px;
   border-radius: 999px;
   border: none;
-  background: #EA8B4E;
+  background: #F95702;
   color: #fff;
   font-weight: 800;
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(234, 139, 78, .35);
+  box-shadow: 0 6px 16px rgba(249, 87, 2, .35);
 }
 .mtm-spin-btn:disabled {
   opacity: .6;
@@ -6736,7 +6736,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mtm-langbtn {
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1.5px solid #EA8B4E;
+  border: 1.5px solid #F95702;
   background: #FFF9F2;
   color: #9B5B8F;
   font-weight: 800;
@@ -6744,7 +6744,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   cursor: pointer;
 }
 .mtm-langbtn.is-on {
-  background: #EA8B4E;
+  background: #F95702;
   color: #fff;
 }
 :root {
