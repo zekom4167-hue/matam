@@ -6910,4 +6910,32 @@ body,
 .mtm-detail-title {
   font-size: 26px;
 }
+.sofra-rrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sofra-rrow-main {
+  flex: 1;
+}
+.mtm-avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #FBEEE2;
+  color: #F95702;
+  border: 1.5px solid #F95702;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.mtm-menulink {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

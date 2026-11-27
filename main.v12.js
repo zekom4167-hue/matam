@@ -22721,6 +22721,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { dish: "\u0641\u064A\u0644\u064A\u0647 \u0633\u062A\u064A\u0643", rid: "culina", note: "650 \u062C.\u0645" }
   ];
   var restOf = (id2) => RESTAURANTS.find((r) => r.id === id2);
+  var MENU_LINKS = [
+    { re: /^KFC$/i, brand: "KFC Egypt", url: "https://egypt.kfc.me/" },
+    { re: /^McDonald/i, brand: "McDonald's Egypt", url: "https://www.mcdonalds.eg/eat/menu/page/full-menu" },
+    { re: /^Pizza Hut$/i, brand: "Pizza Hut Egypt", url: "https://www.pizzahut-me.com/featured-menu-country-EG" },
+    { re: /^Domino/i, brand: "Domino's Egypt", url: "https://www.dominos.com.eg/en/" },
+    { re: /^Papa John/i, brand: "Papa John's Egypt", url: "https://www.papajohnsegypt.com/pizzas.php" },
+    { re: /^T\.?G\.?I\.? Fridays$/i, brand: "TGI Fridays Egypt", url: "https://menus.tgifridaysme.com/egypt" },
+    { re: /^Gad$/i, brand: "GAD", url: "https://www.gad-eg.com/en" },
+    { re: /^Buffalo Burger$/i, brand: "Buffalo Burger", url: "https://buffaloburger.com/" },
+    { re: /^Bon Appetit$/i, brand: "BonAppetit", url: "https://bonappetit.com.eg/menu-m/" },
+    { re: /^Cook Door$/i, brand: "Cook Door", url: "https://www.cookdoor.com.eg/" },
+    { re: /^Abou El Sid$/i, brand: "Abou El Sid", url: "https://www.abouelsid.com/FoodMenu" },
+    { re: /^Mo.?men$/i, brand: "Mo'men", url: "https://momen-restaurant.com/" }
+  ];
+  var menuLinkOf = (r) => MENU_LINKS.find((m) => m.re.test(r.name.trim()));
+  var initialOf = (name) => (name.trim().match(/[\p{L}\p{N}]/u)?.[0] ?? "M").toUpperCase();
 
   // src/photos/doodle.svg
   var doodle_default = "./assets/FMYV3NWV.svg";
@@ -22882,6 +22898,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function RRow({ r }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: `/restaurant/${r.id}`, className: "sofra-rrow", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-avatar", "aria-hidden": "true", children: initialOf(r.name) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "sofra-rrow-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "sofra-rrow-name file-hover-underline", children: r.name }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "sofra-rrow-meta", children: [
@@ -23264,7 +23281,16 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: `mtm-langbtn ${menuLang === "en" ? "is-on" : ""}`, onClick: () => setMenuLang("en"), children: "English" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: menuLang === "ar" ? "\u0627\u0644\u0645\u0646\u064A\u0648" : "Menu", heading: menuLang === "ar" ? `\u0627\u0637\u0644\u0628 \u0645\u0646 ${r.name}` : `Order from ${r.name}`, children: [
-        menu.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0645\u0646\u064A\u0648 \u0644\u0633\u0647 \u0645\u0634 \u0645\u062A\u0627\u062D \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0637\u0639\u0645. \u0627\u0644\u0645\u0639\u0631\u0648\u0636 \u0647\u0646\u0627 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629." }),
+        menu.length === 0 && (() => {
+          const ml2 = menuLinkOf(r);
+          return ml2 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-menulink", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "mtm-act is-call", href: ml2.url, target: "_blank", rel: "noopener noreferrer", children: [
+              "\u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u0631\u0633\u0645\u064A \u0645\u0646 \u0645\u0648\u0642\u0639 ",
+              ml2.brand
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0631\u0627\u0628\u0637 \u0628\u064A\u0641\u062A\u062D \u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u0631\u0633\u0645\u064A \u0644\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629. \u0627\u0644\u0645\u0646\u064A\u0648 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0647\u0646\u0627\u0643 \u0647\u064A \u0627\u0644\u0645\u0631\u062C\u0639." })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0645\u0646\u064A\u0648 \u0642\u0631\u064A\u0628\u064B\u0627. \u0627\u0644\u0645\u0639\u0631\u0648\u0636 \u0647\u0646\u0627 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629." });
+        })(),
         menu.map((sec, si2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-sec", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-sec-head", children: menuLang === "en" ? MENUS_EN[r.cuisine]?.[si2]?.t ?? sec.t : sec.t }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-menulist", children: sec.items.map((item) => {
@@ -23287,7 +23313,7 @@ ${lines.join("\n")}
             ] }, item.n);
           }) })
         ] }, sec.t)),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0645\u0646\u064A\u0648 \u062A\u062C\u0631\u064A\u0628\u064A", tone: "warning", children: "\u0627\u0644\u0645\u0646\u064A\u0648 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0623\u0648\u0644\u0649\u060C \u0628\u062A\u062A\u062D\u062F\u062B \u0645\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0637\u0639\u0645 \u0644\u0645\u0627 \u064A\u0646\u0636\u0645." })
+        menu.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0645\u0646\u064A\u0648 \u062A\u062C\u0631\u064A\u0628\u064A", tone: "warning", children: "\u0627\u0644\u0645\u0646\u064A\u0648 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0623\u0648\u0644\u0649\u060C \u0628\u062A\u062A\u062D\u062F\u062B \u0645\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0637\u0639\u0645 \u0644\u0645\u0627 \u064A\u0646\u0636\u0645." })
       ] }),
       count > 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { id: "mtm-order", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0637\u0644\u0628\u0643", heading: `${count} \u0623\u0635\u0646\u0627\u0641 \xB7 \u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A ${total} \u062C.\u0645`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-menulist", children: Object.entries(cart).filter(([, q2]) => q2 > 0).map(([n, q2]) => {
@@ -23331,7 +23357,7 @@ ${lines.join("\n")}
     ["\u0647\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0634\u063A\u0627\u0644\u0629 \u0641\u0639\u0644\u064B\u0627\u061F", "\u062F\u064A \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636: \u0627\u0644\u0637\u0644\u0628 \u0628\u064A\u062A\u0633\u062C\u0644 \u0643\u062A\u062C\u0631\u0628\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0631\u0633\u0645\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u064A\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637."],
     ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A \u0623\u0648 \u0645\u062D\u0644\u064A\u061F", "\u0645\u0646 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u0623\u0648 \u0643\u0644\u0645 \u0627\u0644\u062F\u0639\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0641\u0631\u064A\u0642 MATAM \u064A\u062C\u0647\u0632\u0644\u0643 \u0635\u0641\u062D\u062A\u0643 \u0628\u0627\u0644\u0643\u0627\u0645\u0644."],
     ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A\u061F", "\u0627\u0628\u0639\u062A \u0644\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0632\u0631\u0627\u0631 \u0627\u0644\u062F\u0639\u0645 \u0648\u0647\u0646\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u0646\u0641\u0633\u0646\u0627."],
-    ["\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u062D\u0642\u064A\u0642\u064A\u0629\u061F", "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u062A\u0642\u064A\u064A\u0645\u0627\u062A\u0647\u0627 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636 \u0628\u062A\u062A\u062D\u062F\u062B \u0645\u0646 \u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0644\u0645\u0627 \u064A\u0646\u0636\u0645\u0648\u0627."],
+    ["\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u062D\u0642\u064A\u0642\u064A\u0629\u061F", "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0644\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0644\u064A \u0639\u0644\u064A\u0647\u0627 \u062A\u0642\u064A\u064A\u0645. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0644\u064A \u0644\u064A\u0647\u0627 \u0631\u0627\u0628\u0637 \u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A \u0628\u0646\u0641\u062A\u062D\u0647 \u0645\u0646 \u0645\u0648\u0642\u0639\u0647\u0627."],
     ["\u0639\u0646\u062F\u064A \u0645\u0634\u0643\u0644\u0629 \u0623\u0648 \u0627\u0642\u062A\u0631\u0627\u062D\u061F", "\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0627\u0644\u0632\u0631\u0627\u0631 \u0627\u0644\u0644\u064A \u0641\u0648\u0642\u060C \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647."]
   ];
   function SupportPage() {
@@ -23466,7 +23492,7 @@ ${lines.join("\n")}
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(CatPage, { cat: c }) }, c.id)),
         RESTAURANTS.map((r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/restaurant/${r.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RestaurantPage, { r }) }, r.id))
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u062A\u0642\u064A\u064A\u0645\u0627\u062A\u0647\u0627 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026. \u0627\u0644\u0645\u0646\u064A\u0648 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "MATAM\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "MATAM \xB7 Owned by HIND OSMAN" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." })
