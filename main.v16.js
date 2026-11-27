@@ -22992,7 +22992,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const [done, setDone] = (0, import_react30.useState)(false);
     const text = `${r.name} \u2014 ${catOf(r.cat).name} \u0641\u064A ${areaOf(r.area).name}.${r.rating != null ? ` \u2605 ${r.rating.toFixed(1)} \xB7` : ""} \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 MATAM`;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
-      const url = location.origin + location.pathname + "#/restaurant/" + r.id;
+      const url = location.origin + location.pathname + "?go=/restaurant/" + r.id;
       void (navigator.share ? navigator.share({ title: r.name, text, url }).catch(() => {
       }) : navigator.clipboard?.writeText(`${text}
 ${url}`).then(() => {
@@ -23049,6 +23049,7 @@ ${url}`).then(() => {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandHero, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Search, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FeatureStrip, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062D\u0648\u0627\u0644\u064A\u0643", heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: near.run, disabled: near.status === "busy", children: near.status === "busy" ? "\u0628\u0646\u062D\u062F\u062F \u0645\u0643\u0627\u0646\u0643\u2026" : "\u0627\u0639\u0631\u0636 \u0627\u0644\u0623\u0642\u0631\u0628 \u0644\u064A" }),
         near.status === "err" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0645\u0634 \u0642\u0627\u062F\u0631\u064A\u0646 \u0646\u0648\u0635\u0644 \u0644\u0645\u0648\u0642\u0639\u0643. \u0641\u0639\u0651\u0644 \u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u062E\u062A\u0627\u0631 \u0645\u0646\u0637\u0642\u062A\u0643 \u062A\u062D\u062A." }),
@@ -23511,10 +23512,118 @@ ${lines.join("\n")}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/partners", children: "\u0631\u062C\u0648\u0639" })
     ] });
   }
+  function ExplorePage() {
+    const [area, setArea] = (0, import_react30.useState)("");
+    const [cat, setCat] = (0, import_react30.useState)("");
+    const [hasMenu, setHasMenu] = (0, import_react30.useState)(false);
+    const [hasPhone, setHasPhone] = (0, import_react30.useState)(false);
+    const [top, setTop] = (0, import_react30.useState)(false);
+    const [sort, setSort] = (0, import_react30.useState)("reviews");
+    const [q2, setQ] = (0, import_react30.useState)("");
+    const list = (0, import_react30.useMemo)(() => applySort(RESTAURANTS.filter((r) => (!area || r.area === area) && (!cat || r.cat === cat) && (!hasMenu || !!menuLinkOf(r)) && (!hasPhone || !!r.phone) && (!top || (r.rating ?? 0) >= 4) && (!q2.trim() || r.name.includes(q2.trim()))), sort), [area, cat, hasMenu, hasPhone, top, sort, q2]);
+    const chip = (on3, label, fn) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: `sofra-chip${on3 ? " is-on" : ""}`, onClick: fn, children: label });
+    const reset = () => {
+      setArea("");
+      setCat("");
+      setHasMenu(false);
+      setHasPhone(false);
+      setTop(false);
+      setQ("");
+    };
+    const active = !!(area || cat || hasMenu || hasPhone || top || q2);
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0628\u062D\u062B \u0630\u0643\u064A", fact: `${list.length} \u0645\u0646 ${RESTAURANTS.length} \u0645\u0637\u0639\u0645`, intro: "\u0631\u0634\u0651\u062D \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645 \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u060C \u0648\u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0628\u062A\u062A\u062D\u062F\u062B \u0641\u0648\u0631\u064B\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Kc, { label: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645", value: q2, onChange: setQ }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "sofra-chips", children: [
+        chip(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
+        AREAS.map((a) => chip(area === a.id, a.name, () => setArea(area === a.id ? "" : a.id)))
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u0642\u0633\u0645", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "sofra-chips", children: [
+        chip(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", () => setCat("")),
+        CATS.map((c) => chip(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0645\u0645\u064A\u0632\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "sofra-chips", children: [
+        chip(top, "\u2605 \u062A\u0642\u064A\u064A\u0645 4 \u0641\u0623\u0643\u062B\u0631", () => setTop(!top)),
+        chip(hasMenu, "\u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A", () => setHasMenu(!hasMenu)),
+        chip(hasPhone, "\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062A\u0627\u062D", () => setHasPhone(!hasPhone))
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SortBar, { sort, setSort }) }),
+      active && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: reset, children: "\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-rlist", children: list.slice(0, 40).map((r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RRow, { r }, r.id)) }),
+      list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0645\u0641\u064A\u0634 \u0646\u062A\u0627\u0626\u062C \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A. \u062C\u0631\u0651\u0628 \u062A\u0634\u064A\u0644 \u0641\u0644\u062A\u0631." }),
+      list.length > 40 && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Zo, { children: [
+        "\u0645\u0639\u0631\u0648\u0636 \u0623\u0648\u0644 40 \u0646\u062A\u064A\u062C\u0629 \u0645\u0646 ",
+        list.length,
+        ". \u0636\u064A\u0651\u0642 \u0627\u0644\u0628\u062D\u062B \u0644\u062A\u0634\u0648\u0641 \u0627\u0644\u0628\u0627\u0642\u064A."
+      ] })
+    ] });
+  }
+  function MyListPage() {
+    const [favs] = useLocalSet("mtm.favs");
+    const list = RESTAURANTS.filter((r) => favs[r.id]);
+    const [pick, setPick] = (0, import_react30.useState)(null);
+    const link = location.origin + location.pathname;
+    const text = `\u0642\u0627\u0626\u0645\u062A\u064A \u0645\u0646 MATAM:
+` + list.map((r, i) => `${i + 1}. ${r.name} (${areaOf(r.area).name})`).join("\n") + `
+${link}`;
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0642\u0627\u0626\u0645\u062A\u064A", fact: `${list.length} \u0645\u0637\u0639\u0645 \u0641\u064A \u0627\u0644\u0645\u0641\u0636\u0644\u0629`, intro: "\u0645\u0637\u0627\u0639\u0645\u0643 \u0627\u0644\u0645\u0641\u0636\u0644\u0629 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F. \u0634\u0627\u0631\u0643\u0647\u0627 \u0645\u0639 \u0623\u0635\u062D\u0627\u0628\u0643 \u0623\u0648 \u062E\u0644\u0651\u064A\u0646\u0627 \u0646\u062E\u062A\u0627\u0631 \u0644\u0643." }),
+      list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0641\u0627\u0636\u064A\u0629", tone: "note", children: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0642\u0644\u0628 \u062C\u0646\u0628 \u0623\u064A \u0645\u0637\u0639\u0645 \u0639\u0634\u0627\u0646 \u064A\u062A\u0636\u0627\u0641 \u0647\u0646\u0627." }),
+      list.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "mtm-act is-call", href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener noreferrer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(UIcon, { k: "share" }),
+            " \u0634\u0627\u0631\u0643 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "mtm-act is-map", onClick: () => setPick(list[Math.floor(Math.random() * list.length)]), children: "\u{1F3B2} \u0627\u062E\u062A\u0627\u0631 \u0644\u064A \u0645\u0637\u0639\u0645" })
+        ] }),
+        pick && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: `/restaurant/${pick.id}`, className: "mtm-picklink", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-pick-dice", children: "\u{1F37D}\uFE0F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
+              "\u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629: ",
+              pick.name
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+              catOf(pick.cat).name,
+              " \xB7 ",
+              areaOf(pick.area).name
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u0627\u0641\u062A\u062D" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-rlist", children: list.map((r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RRow, { r }, r.id)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0641\u0642\u0637." })
+    ] });
+  }
+  function FeatureStrip() {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062C\u062F\u064A\u062F", heading: "\u0623\u062F\u0648\u0627\u062A \u062A\u0633\u0647\u0651\u0644 \u0639\u0644\u064A\u0643 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/explore", className: "mtm-maplink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0628\u062D\u062B \u0630\u0643\u064A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0641\u0644\u062A\u0631 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645 \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645 \u0648\u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u0631\u0633\u0645\u064A" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u062C\u0631\u0651\u0628" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/mylist", className: "mtm-maplink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0642\u0627\u0626\u0645\u062A\u064A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0645\u0641\u0636\u0644\u062A\u0643 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F\u060C \u0648\u0634\u0627\u0631\u0643\u0647\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u0627\u0641\u062A\u062D" })
+      ] })
+    ] });
+  }
   function DeepLink() {
     const ref = import_react30.default.useRef(null);
     const target = typeof window !== "undefined" ? window.__go || new URLSearchParams(window.location.search).get("go") || "" : "";
-    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick|pay)$/.test(target);
+    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick|pay|explore|mylist)$/.test(target);
     import_react30.default.useEffect(() => {
       if (ok) ref.current?.querySelector("a")?.click();
     }, []);
@@ -23631,6 +23740,8 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/partners", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PartnersPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/pay", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PayPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/pick", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PickPage, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/explore", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ExplorePage, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/mylist", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MyListPage, {}) }),
         AREAS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/area/${a.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AreaPage, { area: a }) }, a.id)),
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(CatPage, { cat: c }) }, c.id)),
         RESTAURANTS.map((r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/restaurant/${r.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RestaurantPage, { r }) }, r.id))
