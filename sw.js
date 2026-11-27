@@ -1,4 +1,4 @@
-const CACHE = 'matamna-v1';
+const CACHE = 'matam-v2';
 const CORE = ['./index.html','./main.js','./main.css','./manifest.webmanifest',
  './icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install', e => {

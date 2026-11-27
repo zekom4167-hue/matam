@@ -12450,7 +12450,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(cu, { lang: "en", dir: "ltr", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "doc", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "doc-brand", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Logo, { size: 72 }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "doc-brand-word", children: "\u0645\u0637\u0639\u0645\u0646\u0627 MATAM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "doc-brand-word", children: "MATAM" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "doc-brand-rule" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "Draft \u2014 not yet in effect", tone: "warning", children: "This certificate is a draft prepared at Mohamed Maged's request. It takes effect only with the actual agreement of Mohamed Maged and Hind Nabil Aboud. It has not been sent to Hind Nabil Aboud or to anyone else." }),
@@ -12459,11 +12459,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         {
           title: "Ownership Certificate",
           fact: "Draft v1 \xB7 November 27, 2026",
-          intro: "Official certificate of ownership of the \u0645\u0637\u0639\u0645\u0646\u0627 MATAM application \u2014 the Egyptian food guide for Cairo by district \u2014 and of the complete first-version delivery."
+          intro: "Official certificate of ownership of the MATAM application \u2014 the Egyptian food guide for Cairo by district \u2014 and of the complete first-version delivery."
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(et2, { items: [
-        { label: "Application", value: "\u0645\u0637\u0639\u0645\u0646\u0627 MATAM \u2014 Egyptian food guide for Cairo by district" },
+        { label: "Application", value: "MATAM \u2014 Egyptian food guide for Cairo by district" },
         { label: "Owner", value: "Hind Nabil Aboud" },
         { label: "Version", value: "First release (v1)" },
         { label: "Release date", value: "November 27, 2026" },
@@ -12473,7 +12473,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "Ownership", heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(qo, { children: [
-          "The \u0645\u0637\u0639\u0645\u0646\u0627 MATAM application \u2014 its name, visual identity, concept, content and design \u2014 is owned in full by ",
+          "The MATAM application \u2014 its name, visual identity, concept, content and design \u2014 is owned in full by ",
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: "Hind Nabil Aboud" }),
           ", who alone holds the right to use, modify, publish and expand it at any time."
         ] }),
@@ -12495,7 +12495,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         "Photos in the app are illustrative ambience photos, not from the restaurants themselves."
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "Prepared by Instinct at the request of Mohamed Maged, and delivered to the owner Hind Nabil Aboud." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "doc-credit", children: "\u0645\u0637\u0639\u0645\u0646\u0627 MATAM \xB7 Owned by Hind Nabil Aboud" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "doc-credit", children: "MATAM \xB7 Owned by Hind Nabil Aboud" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "doc-copy", children: "\xA9 2026 Hind Nabil Aboud. All rights reserved." })
     ] }) });
   }
