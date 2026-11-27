@@ -5567,4 +5567,77 @@ body {
   letter-spacing: .3px;
   color: var(--ds-ink-2);
 }
+.mtm-actions {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 2px;
+}
+.mtm-act {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border: 1.5px solid #FA5803;
+}
+.mtm-act.is-call {
+  background: #FA5803;
+  color: #fff;
+}
+.mtm-act.is-map {
+  background: #FFF3EB;
+  color: #C2430A;
+}
+.mtm-nearbtn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #FA5803;
+  background: #FFF3EB;
+  color: #C2430A;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.mtm-nearbtn:disabled {
+  opacity: .6;
+}
+.mtm-km {
+  font-weight: 800;
+  color: #C2430A;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mtm-sec-head {
+  font-weight: 800;
+  font-size: 15px;
+  color: #7C2D12;
+  margin: 14px 0 6px;
+  padding-inline-start: 4px;
+  border-inline-start: 3px solid #FA5803;
+  padding-inline-start: 10px;
+}
+.mtm-sticky {
+  position: sticky;
+  bottom: 10px;
+  z-index: 5;
+  margin-top: 10px;
+}
+.mtm-sticky-btn {
+  display: block;
+  text-align: center;
+  background: #2A1508;
+  color: #FFD7BF;
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(42, 21, 8, .25);
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
