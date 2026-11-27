@@ -22147,7 +22147,12 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     heliopolis: [30.0879, 31.3243],
     maadi: [29.96, 31.2569],
     newcairo: [30.0247, 31.4837],
-    zayed: [30.039, 30.976]
+    zayed: [30.039, 30.976],
+    dokki: [30.0381, 31.2123],
+    gardencity: [30.0369, 31.2308],
+    helwan: [29.8419, 31.3342],
+    shobra: [30.1022, 31.245],
+    mokattam: [30.0131, 31.3109]
   };
   var COORDS = {
     "tashet-tut": [
@@ -22213,17 +22218,28 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "heliopolis", name: "\u0645\u0635\u0631 \u0627\u0644\u062C\u062F\u064A\u062F\u0629", blurb: "\u0627\u0644\u0643\u0648\u0631\u0628\u0629 \u0648\u0631\u0648\u0643\u0633\u064A\u060C \u0643\u0644\u0627\u0633\u064A\u0643 \u0648\u062D\u062F\u064A\u062B" },
     { id: "maadi", name: "\u0627\u0644\u0645\u0639\u0627\u062F\u064A", blurb: "\u0634\u0648\u0627\u0631\u0639 \u0647\u0627\u062F\u064A\u0629 \u0648\u0645\u0637\u0627\u0639\u0645 \u062D\u0648\u0627\u0644\u064A\u0646 \u062F\u062C\u0644\u0629" },
     { id: "newcairo", name: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633", blurb: "\u0634\u0627\u0631\u0639 \u0627\u0644\u062A\u0633\u0639\u064A\u0646 \u0648\u0627\u0644\u0645\u0648\u0644\u0627\u062A\u060C \u0623\u062D\u062F\u062B \u0627\u0644\u0645\u0637\u0627\u0639\u0645" },
-    { id: "zayed", name: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F", blurb: "\u0623\u0631\u0643\u0627\u0646 \u0648\u0627\u0644\u0645\u0648\u0644\u0627\u062A\u060C \u063A\u0631\u0628 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u0635\u0627\u0639\u062F" }
+    { id: "zayed", name: "\u0627\u0644\u0634\u064A\u062E \u0632\u0627\u064A\u062F", blurb: "\u0623\u0631\u0643\u0627\u0646 \u0648\u0627\u0644\u0645\u0648\u0644\u0627\u062A\u060C \u063A\u0631\u0628 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0627\u0644\u0635\u0627\u0639\u062F" },
+    { id: "dokki", name: "\u0627\u0644\u062F\u0642\u064A", blurb: "\u0634\u0627\u0631\u0639 \u0627\u0644\u062A\u062D\u0631\u064A\u0631 \u0648\u0627\u0644\u0646\u064A\u0644" },
+    { id: "gardencity", name: "\u062C\u0627\u0631\u062F\u0646 \u0633\u064A\u062A\u064A", blurb: "\u0641\u0646\u0627\u062F\u0642 \u0648\u0645\u0637\u0627\u0639\u0645 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644" },
+    { id: "helwan", name: "\u062D\u0644\u0648\u0627\u0646", blurb: "\u062C\u0646\u0648\u0628 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
+    { id: "shobra", name: "\u0634\u0628\u0631\u0627", blurb: "\u0634\u0645\u0627\u0644 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
+    { id: "mokattam", name: "\u0627\u0644\u0645\u0642\u0637\u0645", blurb: "\u0623\u0639\u0644\u0649 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" }
   ];
   var CATS = [
+    { id: "general", name: "\u0645\u0637\u0627\u0639\u0645 \u0645\u062A\u0646\u0648\u0639\u0629", icon: "\u{1F37D}\uFE0F", blurb: "\u0645\u0637\u0627\u0639\u0645 \u0645\u0648\u062B\u0642\u0629 \u0628\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360" },
     { id: "oriental", name: "\u0634\u0631\u0642\u064A", icon: "\u{1F362}", blurb: "\u0645\u0634\u0648\u064A\u0627\u062A \u0648\u0643\u0634\u0631\u064A \u0648\u0623\u0643\u0644 \u0628\u0644\u062F\u064A \u0648\u0634\u0627\u0645\u064A" },
     { id: "fast", name: "\u0641\u0627\u0633\u062A \u0641\u0648\u062F", icon: "\u{1F354}", blurb: "\u0628\u0631\u062C\u0631 \u0648\u0641\u0631\u0627\u062E \u0648\u0628\u064A\u062A\u0632\u0627 \u0648\u0622\u0633\u064A\u0648\u064A \u0633\u0631\u064A\u0639" },
     { id: "healthy", name: "\u0635\u062D\u064A", icon: "\u{1F957}", blurb: "\u0623\u0643\u0644 \u0646\u0638\u064A\u0641 \u0648\u0633\u0639\u0631\u0627\u062A \u0645\u062D\u0633\u0648\u0628\u0629" },
     { id: "hotel", name: "\u0641\u0646\u062F\u0642\u064A", icon: "\u{1F37D}\uFE0F", blurb: "\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0641\u0646\u0627\u062F\u0642 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644" },
-    { id: "seafood", name: "\u0645\u0623\u0643\u0648\u0644\u0627\u062A \u0628\u062D\u0631\u064A\u0629", icon: "\u{1F990}", blurb: "\u0633\u0645\u0643 \u0648\u062C\u0645\u0628\u0631\u064A \u0648\u0643\u0627\u0628\u0648\u0631\u064A\u0627 \u0639\u0644\u0649 \u0627\u0644\u0637\u0627\u0632\u0629" }
+    { id: "seafood", name: "\u0645\u0623\u0643\u0648\u0644\u0627\u062A \u0628\u062D\u0631\u064A\u0629", icon: "\u{1F990}", blurb: "\u0633\u0645\u0643 \u0648\u062C\u0645\u0628\u0631\u064A \u0648\u0643\u0627\u0628\u0648\u0631\u064A\u0627 \u0639\u0644\u0649 \u0627\u0644\u0637\u0627\u0632\u0629" },
+    { id: "juice", name: "\u0639\u0635\u0627\u0626\u0631", icon: "\u{1F964}", blurb: "\u0639\u0635\u064A\u0631 \u0637\u0627\u0632\u0629 \u0648\u0627\u0641\u062A\u0643\u0627\u0633\u0627\u062A \u062A\u0631\u0648\u064A \u0627\u0644\u0639\u0637\u0634" },
+    { id: "dessert", name: "\u062D\u0644\u0648\u064A\u0627\u062A", icon: "\u{1F370}", blurb: "\u062D\u0644\u0648\u0627\u0646\u064A \u0634\u0631\u0642\u064A \u0648\u063A\u0631\u0628\u064A \u0648\u0643\u064A\u0643" },
+    { id: "bakery", name: "\u0645\u062E\u0627\u0628\u0632", icon: "\u{1F956}", blurb: "\u062E\u0628\u0632 \u0633\u0627\u0648\u0631\u062F\u0648 \u0648\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u0637\u0627\u0632\u0629" },
+    { id: "cafe", name: "\u0643\u0627\u0641\u064A\u0647\u0627\u062A", icon: "\u2615", blurb: "\u0642\u0647\u0648\u0629 \u0645\u0638\u0628\u0648\u0637\u0629 \u0648\u0642\u0639\u062F\u0627\u062A \u0631\u0627\u064A\u0642\u0629" }
   ];
-  var PRICE_WORDS = { 1: "\u0627\u0642\u062A\u0635\u0627\u062F\u064A", 2: "\u0645\u062A\u0648\u0633\u0637", 3: "\u0641\u0627\u062E\u0631" };
+  var PRICE_WORDS = { 0: "\u0627\u0644\u0633\u0639\u0631 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D", 1: "\u0627\u0642\u062A\u0635\u0627\u062F\u064A", 2: "\u0645\u062A\u0648\u0633\u0637", 3: "\u0641\u0627\u062E\u0631" };
   var MENUS = {
+    general: [],
     grill: [
       { t: "\u0627\u0644\u0623\u0637\u0628\u0627\u0642 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", items: [{ n: "\u0645\u0634\u0627\u0648\u064A \u0645\u0634\u0643\u0644\u0629 (\u0643\u064A\u0644\u0648)", p: 520 }, { n: "\u0643\u0628\u0627\u0628 \u062D\u0644\u0627\u0644", p: 320 }, { n: "\u0643\u0641\u062A\u0629 \u0628\u0644\u062F\u064A", p: 280 }, { n: "\u0631\u064A\u0634 \u0636\u0627\u0646\u064A", p: 420 }, { n: "\u0637\u0627\u062C\u0646 \u0644\u062D\u0645\u0629 \u0628\u0627\u0644\u062E\u0636\u0627\u0631", p: 240 }] },
       { t: "\u0623\u0637\u0628\u0627\u0642 \u062C\u0627\u0646\u0628\u064A\u0629", items: [{ n: "\u0623\u0631\u0632 \u0628\u0627\u0644\u0634\u0639\u0631\u064A\u0629", p: 45 }] }
@@ -22302,9 +22318,26 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     seafood: [
       { t: "\u0627\u0644\u0623\u0637\u0628\u0627\u0642 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", items: [{ n: "\u0633\u0645\u0643 \u0628\u0644\u0637\u064A \u0645\u0634\u0648\u064A (\u0643\u064A\u0644\u0648)", p: 320 }, { n: "\u062C\u0645\u0628\u0631\u064A \u0645\u0642\u0644\u064A", p: 380 }, { n: "\u0643\u0627\u0628\u0648\u0631\u064A\u0627", p: 450 }, { n: "\u0633\u0628\u064A\u0637 \u0645\u0634\u0648\u064A", p: 340 }, { n: "\u0637\u0627\u062C\u0646 \u0633\u0645\u0643 \u0628\u0627\u0644\u0637\u062D\u064A\u0646\u0629", p: 260 }] },
       { t: "\u0634\u0648\u0631\u0628\u0629 \u0648\u0623\u0637\u0628\u0627\u0642 \u062C\u0627\u0646\u0628\u064A\u0629", items: [{ n: "\u0634\u0648\u0631\u0628\u0629 \u0633\u064A \u0641\u0648\u062F", p: 120 }, { n: "\u0623\u0631\u0632 \u0635\u064A\u0627\u062F\u064A\u0629", p: 60 }] }
+    ],
+    juice: [
+      { t: "\u0639\u0635\u0627\u0626\u0631 \u0637\u0627\u0632\u0629", items: [{ n: "\u0628\u0631\u062A\u0642\u0627\u0644", p: 35 }, { n: "\u0645\u0627\u0646\u062C\u0627", p: 55 }, { n: "\u0641\u0631\u0627\u0648\u0644\u0629", p: 45 }, { n: "\u062C\u0648\u0627\u0641\u0629", p: 35 }, { n: "\u0642\u0635\u0628", p: 25 }] },
+      { t: "\u0627\u0641\u062A\u0643\u0627\u0633\u0627\u062A", items: [{ n: "\u062A\u0645\u0631 \u0647\u0646\u062F \u0628\u0627\u0644\u0641\u0648\u0627\u0643\u0647", p: 50 }, { n: "\u0633\u0648\u0628\u064A\u0627 \u0628\u0627\u0644\u062D\u0644\u064A\u0628", p: 35 }, { n: "\u0643\u0648\u0643\u062A\u064A\u0644 \u0641\u0648\u0627\u0643\u0647 \u0628\u0627\u0644\u0639\u0633\u0644", p: 65 }] }
+    ],
+    dessert: [
+      { t: "\u062D\u0644\u0648 \u0634\u0631\u0642\u064A", items: [{ n: "\u0643\u0646\u0627\u0641\u0629 \u0628\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062A (\u0643\u064A\u0644\u0648)", p: 320 }, { n: "\u0628\u0642\u0644\u0627\u0648\u0629 (\u0643\u064A\u0644\u0648)", p: 380 }, { n: "\u0628\u0633\u0628\u0648\u0633\u0629 \u0628\u0627\u0644\u0642\u0634\u0637\u0629", p: 45 }] },
+      { t: "\u062D\u0644\u0648 \u063A\u0631\u0628\u064A", items: [{ n: "\u0625\u0643\u0644\u064A\u0631", p: 35 }, { n: "\u0645\u064A\u0644 \u0641\u0627\u064A", p: 45 }, { n: "\u062A\u0634\u064A\u0632 \u0643\u064A\u0643", p: 75 }] }
+    ],
+    bakery: [
+      { t: "\u0627\u0644\u0645\u062E\u0628\u0648\u0632\u0627\u062A", items: [{ n: "\u0633\u0627\u0648\u0631\u062F\u0648 \u0628\u0627\u0644\u062D\u0628\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629", p: 90 }, { n: "\u0643\u0631\u0648\u0627\u0633\u0648\u0646 \u0632\u0628\u062F\u0629", p: 55 }, { n: "\u0628\u0627\u0642\u064A\u062A \u0641\u0631\u0646\u0633\u064A", p: 35 }] },
+      { t: "\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u062D\u0644\u0648\u0629", items: [{ n: "\u0633\u064A\u0646\u0627\u0645\u0648\u0646 \u0631\u0648\u0644", p: 65 }, { n: "\u0643\u0648\u0643\u064A\u0632 \u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629", p: 45 }] }
+    ],
+    cafe: [
+      { t: "\u0627\u0644\u0642\u0647\u0648\u0629", items: [{ n: "\u0625\u0633\u0628\u0631\u064A\u0633\u0648", p: 45 }, { n: "\u0644\u0627\u062A\u064A\u0647", p: 70 }, { n: "\u0643\u0627\u0628\u062A\u0634\u064A\u0646\u0648", p: 70 }, { n: "\u0642\u0647\u0648\u0629 \u062A\u0631\u0643\u064A", p: 35 }] },
+      { t: "\u0643\u064A\u0643 \u0648\u062D\u0644\u0627", items: [{ n: "\u0642\u0637\u0639\u0629 \u0643\u064A\u0643 \u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629", p: 85 }, { n: "\u062A\u0634\u064A\u0632 \u0643\u064A\u0643 \u0628\u0627\u0644\u0641\u0631\u0627\u0648\u0644\u0629", p: 95 }] }
     ]
   };
   var MENUS_EN = {
+    general: [],
     grill: [
       { t: "Main Dishes", items: ["Mixed Grill (1 kg)", "Halal Kebab", "Kofta Baladi", "Lamb Chops", "Beef & Vegetable Tagine"] },
       { t: "Side Dishes", items: ["Vermicelli Rice"] }
@@ -22383,6 +22416,22 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     seafood: [
       { t: "Main Dishes", items: ["Grilled Tilapia (1 kg)", "Fried Shrimp", "Crab", "Grilled Calamari", "Fish Tagine with Tahini"] },
       { t: "Soup & Sides", items: ["Seafood Soup", "Sayadya Rice"] }
+    ],
+    juice: [
+      { t: "Fresh Juices", items: ["Orange", "Mango", "Strawberry", "Guava", "Sugarcane"] },
+      { t: "Special Blends", items: ["Tamarind with Fruits", "Sobia with Milk", "Fruit Cocktail with Honey"] }
+    ],
+    dessert: [
+      { t: "Oriental Sweets", items: ["Kunafa with Nuts (1 kg)", "Baklava (1 kg)", "Basbousa with Cream"] },
+      { t: "Western Sweets", items: ["Eclair", "Mille-feuille", "Cheesecake"] }
+    ],
+    bakery: [
+      { t: "Bakery", items: ["Whole Wheat Sourdough", "Butter Croissant", "French Baguette"] },
+      { t: "Sweet Bakes", items: ["Cinnamon Roll", "Chocolate Cookies"] }
+    ],
+    cafe: [
+      { t: "Coffee", items: ["Espresso", "Latte", "Cappuccino", "Turkish Coffee"] },
+      { t: "Cakes & Sweets", items: ["Chocolate Cake Slice", "Strawberry Cheesecake"] }
     ]
   };
   var RESTAURANTS = [
@@ -22447,14 +22496,222 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "zaki-elsammak", name: "\u0632\u0643\u064A \u0627\u0644\u0633\u0645\u0627\u0643", area: "downtown", cat: "seafood", cuisine: "seafood", rating: 4.2, reviews: 4329, addr: "1 \u0628\u0648\u0644\u0627\u0642 \u0627\u0644\u062C\u062F\u064A\u062F\u060C \u062A\u0642\u0627\u0637\u0639 26 \u064A\u0648\u0644\u064A\u0648", price: 1 },
     { id: "fish-time", name: "\u0641\u064A\u0634 \u062A\u0627\u064A\u0645", area: "maadi", cat: "seafood", cuisine: "seafood", rating: 4.9, reviews: 602, addr: "22 \u0634\u0627\u0631\u0639 \u0627\u0644\u0646\u0635\u0631\u060C \u0627\u0644\u0645\u0639\u0627\u062F\u064A \u0627\u0644\u062C\u062F\u064A\u062F\u0629", price: 2 },
     { id: "seagull-nc", name: "\u0633\u064A \u062C\u0627\u0644", area: "newcairo", cat: "seafood", cuisine: "seafood", rating: 4.8, reviews: 3486, addr: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u0623\u0648\u0644", price: 2, phone: "01212333311" },
-    { id: "shrimp-anatomy", name: "\u0634\u0631\u064A\u0645\u0628 \u0623\u0646\u0627\u062A\u0648\u0645\u064A", area: "newcairo", cat: "seafood", cuisine: "seafood", rating: 4.7, reviews: 3940, addr: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633", price: 3, phone: "01288880123" }
+    { id: "shrimp-anatomy", name: "\u0634\u0631\u064A\u0645\u0628 \u0623\u0646\u0627\u062A\u0648\u0645\u064A", area: "newcairo", cat: "seafood", cuisine: "seafood", rating: 4.7, reviews: 3940, addr: "\u0627\u0644\u062A\u062C\u0645\u0639 \u0627\u0644\u062E\u0627\u0645\u0633", price: 3, phone: "01288880123" },
+    // عصائر
+    { id: "farghaly", name: "\u0641\u0631\u063A\u0644\u064A", area: "mohandessin", cat: "juice", cuisine: "juice", addr: "71 \u062C\u0627\u0645\u0639\u0629 \u0627\u0644\u062F\u0648\u0644 \u0627\u0644\u0639\u0631\u0628\u064A\u0629", price: 1 },
+    { id: "sindbad", name: "\u0627\u0644\u0633\u0646\u062F\u0628\u0627\u062F", area: "downtown", cat: "juice", cuisine: "juice", addr: "33 \u0634\u0627\u0631\u0639 \u0642\u0635\u0631 \u0627\u0644\u0646\u064A\u0644\u060C \u062A\u0642\u0627\u0637\u0639 \u0634\u0631\u064A\u0641", price: 1 },
+    { id: "elmadina", name: "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629", area: "heliopolis", cat: "juice", cuisine: "juice", addr: "31 \u0634\u0627\u0631\u0639 \u0634\u0645\u0633 \u0627\u0644\u062F\u064A\u0646 \u0627\u0644\u0630\u0647\u0628\u064A\u060C \u0623\u0631\u0636 \u0627\u0644\u062C\u0648\u0644\u0641", price: 1 },
+    { id: "city-drink", name: "\u0633\u064A\u062A\u064A \u062F\u0631\u064A\u0646\u0643", area: "nasr", cat: "juice", cuisine: "juice", addr: "5 \u0639\u0645\u0627\u0631\u0627\u062A \u0631\u0627\u0628\u0639\u0629 \u0627\u0644\u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u060C \u0623\u0645\u0627\u0645 \u0627\u0644\u062C\u0627\u0645\u0639\u0629 \u0627\u0644\u0639\u0645\u0627\u0644\u064A\u0629", price: 1 },
+    { id: "family-drink", name: "\u0641\u0627\u0645\u064A\u0644\u064A \u062F\u0631\u064A\u0646\u0643", area: "maadi", cat: "juice", cuisine: "juice", addr: "5 \u0623\u0628\u0631\u0627\u062C \u0628\u062F\u0631\u060C \u0623\u0645\u0627\u0645 \u0643\u0627\u0631\u0641\u0648\u0631 \u0627\u0644\u0645\u0639\u0627\u062F\u064A", price: 1 },
+    // حلويات
+    { id: "elabd", name: "\u062D\u0644\u0648\u0627\u0646\u064A \u0627\u0644\u0639\u0628\u062F", area: "downtown", cat: "dessert", cuisine: "dessert", addr: "35 \u0634\u0627\u0631\u0639 \u0637\u0644\u0639\u062A \u062D\u0631\u0628", price: 1, phone: "17111", hours: "\u064A\u0648\u0645\u064A\u064B\u0627 9 \u0635\u0628\u0627\u062D\u064B\u0627 \u2013 12 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644" },
+    { id: "tseppas", name: "\u062D\u0644\u0648\u0627\u0646\u064A \u062A\u0633\u064A\u0628\u0627\u0633", area: "nasr", cat: "dessert", cuisine: "dessert", addr: "9 \u0634\u0627\u0631\u0639 \u0627\u0644\u0628\u0637\u0631\u0627\u0648\u064A\u060C \u062C\u0646\u064A\u0646\u0629 \u0645\u0648\u0644", price: 1, phone: "0220820710" },
+    { id: "lapoire", name: "\u0644\u0627 \u0628\u0648\u0627\u0631", area: "heliopolis", cat: "dessert", cuisine: "dessert", addr: "17 \u0634\u0627\u0631\u0639 \u0628\u063A\u062F\u0627\u062F\u060C \u0627\u0644\u0643\u0648\u0631\u0628\u0629", price: 2 },
+    { id: "nola", name: "\u0646\u0648\u0644\u0627 \u0643\u0628 \u0643\u064A\u0643\u0633", area: "zamalek", cat: "dessert", cuisine: "dessert", addr: "5 \u0634\u0627\u0631\u0639 \u0645\u062D\u0645\u062F \u0645\u0638\u0647\u0631", price: 2 },
+    // مخابز
+    { id: "ratios", name: "\u0631\u064A\u0634\u064A\u0648\u0632 (Ratios)", area: "maadi", cat: "bakery", cuisine: "bakery", addr: "13B \u0634\u0627\u0631\u0639 232\u060C \u062F\u062C\u0644\u0629", price: 2, hours: "\u064A\u0648\u0645\u064A\u064B\u0627 7:30 \u0635\u0628\u0627\u062D\u064B\u0627 \u2013 6 \u0645\u0633\u0627\u0621\u064B" },
+    { id: "nude", name: "\u0646\u0648\u062F \u0628\u064A\u0643\u0631\u064A", area: "newcairo", cat: "bakery", cuisine: "bakery", addr: "\u0628\u0631\u0648\u0645\u064A\u0646\u0627\u062F \u0645\u0648\u0644\u060C \u0646\u0631\u062C\u0633\u060C \u0634\u0627\u0631\u0639 79", price: 2 },
+    // كافيهات
+    { id: "groppi", name: "\u062C\u0631\u0648\u0628\u064A", area: "downtown", cat: "cafe", cuisine: "cafe", addr: "7 \u0645\u064A\u062F\u0627\u0646 \u0637\u0644\u0639\u062A \u062D\u0631\u0628", price: 2 },
+    { id: "left-bank", name: "\u0644\u064A\u0641\u062A \u0628\u0627\u0646\u0643", area: "zamalek", cat: "cafe", cuisine: "cafe", addr: "53 \u0634\u0627\u0631\u0639 \u0623\u0628\u0648 \u0627\u0644\u0641\u062F\u0627", price: 3 },
+    { id: "cheesecake-factory", name: "\u0630\u0627 \u062A\u0634\u064A\u0632 \u0643\u064A\u0643 \u0641\u0627\u0643\u062A\u0648\u0631\u064A", area: "newcairo", cat: "cafe", cuisine: "cafe", addr: "\u0630\u0627 \u0643\u0627\u0641\u064A\u0647\u060C \u0645\u0648\u0644 5A", price: 3 },
+    // Cairo360 verified listings (name, address, area; phone only if printed)
+    { id: "abou-el-sid", name: "Abou El Sid", area: "maadi", cat: "general", cuisine: "general", addr: "45, Road Seven", price: 0, phone: "0223805050" },
+    { id: "kfc", name: "KFC", area: "dokki", cat: "general", cuisine: "general", addr: "9 El Sad El Aly St. ( off Viny Sq. )", price: 0, phone: "19019" },
+    { id: "steaks", name: "Steaks", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Four Seasons Nile Plaza", price: 0, phone: "0227917000" },
+    { id: "mcdonald-s", name: "McDonald\u2019s", area: "dokki", cat: "general", cuisine: "general", addr: "36 Nadi El Seid St.", price: 0, phone: "0233375829" },
+    { id: "momento", name: "Momento", area: "dokki", cat: "general", cuisine: "general", addr: "37 Amman St. ( close to Shooting Club )", price: 0, phone: "0237629486" },
+    { id: "gad", name: "GAD", area: "dokki", cat: "general", cuisine: "general", addr: "97 El Tahrir St.", price: 0, phone: "0237622667" },
+    { id: "mcdonald-s-2", name: "McDonald\u2019s", area: "dokki", cat: "general", cuisine: "general", addr: "10 El Messaha Sq.", price: 0, phone: "19991" },
+    { id: "pizza-rito", name: "Pizza Rito", area: "dokki", cat: "general", cuisine: "general", addr: "5 El Dokki St. ( opp. the German School )", price: 0, phone: "0233385552" },
+    { id: "pizza-hut", name: "Pizza Hut", area: "dokki", cat: "general", cuisine: "general", addr: "10, Hussein Wassef St.", price: 0, phone: "19000" },
+    { id: "sapporo", name: "Sapporo", area: "dokki", cat: "hotel", cuisine: "general", addr: "Sheraton Cairo Hotel, Towers & Casino, El Galaa Sq.", price: 0, phone: "0233369800" },
+    { id: "the-palm-s-coffee-shop", name: "The Palm\u2019s Coffee Shop", area: "dokki", cat: "hotel", cuisine: "general", addr: "Safir Hotel Cairo, El Messaha Sq.", price: 0, phone: "0237482424" },
+    { id: "cortigiano", name: "Cortigiano", area: "dokki", cat: "general", cuisine: "general", addr: "44, Michel Bakhoum St.", price: 0, phone: "0233374838" },
+    { id: "abou-el-sid-2", name: "Abou El Sid", area: "dokki", cat: "general", cuisine: "general", addr: "8 Amman Sq. ( close to shooting Club )", price: 0, phone: "0237497326" },
+    { id: "chicken-tikka", name: "Chicken Tikka", area: "dokki", cat: "general", cuisine: "general", addr: "7 El Sad El Aly St. ( off Viny Sq. )", price: 0, phone: "19099" },
+    { id: "al-tazaj-fakieh", name: "Al Tazaj Fakieh", area: "downtown", cat: "general", cuisine: "general", addr: "30 Talaat Harb St.", price: 0, phone: "19018" },
+    { id: "bon-appetit", name: "Bon Appetit", area: "downtown", cat: "general", cuisine: "general", addr: "20 Mohamed Mahmoud St.", price: 0, phone: "0227950664" },
+    { id: "cook-door", name: "Cook Door", area: "downtown", cat: "general", cuisine: "general", addr: "44 El Falaky St.", price: 0, phone: "16999" },
+    { id: "cook-door-2", name: "Cook Door", area: "shobra", cat: "general", cuisine: "general", addr: "162 Shoubra St.", price: 0, phone: "16999" },
+    { id: "el-tabei-el-domyati", name: "El Tabei El Domyati", area: "downtown", cat: "general", cuisine: "general", addr: "31 Orabi St., El Tawfikya", price: 0, phone: "0225754211" },
+    { id: "el-tabei-el-domyati-2", name: "El Tabei El Domyati", area: "downtown", cat: "general", cuisine: "general", addr: "Inside Talaat Harb Mall", price: 0, phone: "0225761166" },
+    { id: "el-tabei-el-domyati-3", name: "El Tabei El Domyati", area: "downtown", cat: "general", cuisine: "general", addr: "30 El Gueish St.", price: 0, phone: "0225938787" },
+    { id: "gad-2", name: "Gad", area: "downtown", cat: "general", cuisine: "general", addr: "13, 26th of July St.", price: 0, phone: "0225777962" },
+    { id: "kfc-2", name: "KFC", area: "downtown", cat: "general", cuisine: "general", addr: "21 Abdel Khaleq Tharwat St.", price: 0, phone: "19019" },
+    { id: "kfc-3", name: "KFC", area: "downtown", cat: "general", cuisine: "general", addr: "9 El Tahrir Sq.", price: 0, phone: "0225772707" },
+    { id: "kfc-4", name: "KFC", area: "downtown", cat: "general", cuisine: "general", addr: "17 Mansheyet El Mahrany St.,", price: 0, phone: "0227951144" },
+    { id: "kfc-5", name: "KFC", area: "downtown", cat: "general", cuisine: "general", addr: "8 Talaat Harb St.", price: 0, phone: "19019" },
+    { id: "kfc-6", name: "KFC", area: "downtown", cat: "general", cuisine: "general", addr: "42 Roushdy St.", price: 0, phone: "19019" },
+    { id: "mcdonald-s-3", name: "McDonald\u2019s", area: "downtown", cat: "general", cuisine: "general", addr: "42 Talaat Harb St.", price: 0, phone: "0225799738" },
+    { id: "kowloon", name: "Kowloon", area: "downtown", cat: "hotel", cuisine: "general", addr: "Cleopatra Palace Hotel, 1st Floor", price: 0, phone: "0225759831" },
+    { id: "mcdonald-s-4", name: "McDonald\u2019s", area: "downtown", cat: "hotel", cuisine: "general", addr: "Inside Ramses Hilton Commercial Annex", price: 0, phone: "0225742574" },
+    { id: "mcdonald-s-5", name: "McDonald\u2019s", area: "downtown", cat: "general", cuisine: "general", addr: "6 El Amir Kadadar St. (opp. AUC )", price: 0, phone: "0227958131" },
+    { id: "nile-fish", name: "Nile Fish", area: "downtown", cat: "general", cuisine: "general", addr: "25 Abdel Hady Bldg., El Bostan St.,", price: 0, phone: "0227940336" },
+    { id: "la-chesa", name: "La Chesa", area: "downtown", cat: "general", cuisine: "general", addr: "21 Adly St.", price: 0, phone: "0223935768" },
+    { id: "lounge-restaurant", name: "Lounge Restaurant", area: "downtown", cat: "hotel", cuisine: "general", addr: "Inside Hilton Cairo World Trade Center Hotel", price: 0, phone: "0225802000" },
+    { id: "ms-scarab-e", name: "MS Scarab\xE9e", area: "gardencity", cat: "general", cuisine: "general", addr: "MS Scarab\xE9e", price: 0, phone: "0227943198" },
+    { id: "revolving-restaurant", name: "Revolving Restaurant", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Inside Grand Hyatt Cairo Hotel", price: 0, phone: "0223651234" },
+    { id: "the-caravan", name: "The Caravan", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Inside the Shepheard Hotel", price: 0, phone: "0227921000" },
+    { id: "bella", name: "Bella", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Four Seasons Nile Plaza", price: 0, phone: "0227916875" },
+    { id: "la-famiglia", name: "La Famiglia", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Inside Grand Hyatt Cairo Hotel", price: 0, phone: "0223651234" },
+    { id: "abou-shakra-2", name: "Abou Shakra", area: "gardencity", cat: "general", cuisine: "general", addr: "69 Kasr El Aini St.", price: 0, phone: "0225316111" },
+    { id: "khan-el-khalili", name: "Khan El Khalili", area: "downtown", cat: "hotel", cuisine: "general", addr: "Oberoi Hotels Egypt", price: 0, phone: "0225903788" },
+    { id: "le-grillon-restaurant-garden-cafe", name: "LE Grillon Restaurant & Garden Cafe", area: "downtown", cat: "general", cuisine: "general", addr: "8 Kasr El Nil St., El Tahrir", price: 0, phone: "0225743114" },
+    { id: "the-terrace", name: "The Terrace", area: "gardencity", cat: "hotel", cuisine: "general", addr: "Inside Shepheard Hotel", price: 0, phone: "0227921000" },
+    { id: "makani", name: "Makani", area: "dokki", cat: "general", cuisine: "general", addr: "47, Michel Bakhoum St.", price: 0, phone: "16669" },
+    { id: "mori-sushi", name: "Mori Sushi", area: "heliopolis", cat: "general", cuisine: "general", addr: "46 A El Orouba St.", price: 0, phone: "0224177725" },
+    { id: "mcdonald-s-6", name: "McDonald\u2019s", area: "downtown", cat: "general", cuisine: "general", addr: "28 Sherif St.", price: 0, phone: "0223921073" },
+    { id: "pizza-hut-2", name: "Pizza Hut", area: "downtown", cat: "general", cuisine: "general", addr: "1,El Tahrir Sq.", price: 0, phone: "19000" },
+    { id: "al-baik", name: "Al Baik", area: "heliopolis", cat: "general", cuisine: "general", addr: "105 El Nozha St.", price: 0, phone: "0226905257" },
+    { id: "al-baik-2", name: "Al Baik", area: "heliopolis", cat: "general", cuisine: "general", addr: "Inside City Stars, Phase 2, 1st Floor, Pyramids Food Court", price: 0, phone: "0224802378" },
+    { id: "pizza-hut-3", name: "Pizza Hut", area: "shobra", cat: "general", cuisine: "general", addr: "265, Shoubra St.", price: 0, phone: "19000" },
+    { id: "al-tazaj-fakieh-2", name: "Al Tazaj Fakieh", area: "heliopolis", cat: "general", cuisine: "general", addr: "36 El Hegaz St.", price: 0, phone: "19018" },
+    { id: "arabiata-el-shabrawy", name: "Arabiata El Shabrawy", area: "heliopolis", cat: "general", cuisine: "general", addr: "39 El Khalifa El Ma'moun St.,", price: 0, phone: "16919" },
+    { id: "arabiata-el-shabrawy-2", name: "Arabiata El Shabrawy", area: "heliopolis", cat: "general", cuisine: "general", addr: "10 Ibrahim St. ,", price: 0, phone: "16919" },
+    { id: "asian-corner", name: "Asian Corner", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 2, Pyramids Food Court", price: 0, phone: "0224802644" },
+    { id: "bistro", name: "Bistro", area: "heliopolis", cat: "general", cuisine: "general", addr: "15 El Shahid Sayed Zakaria Khalil St.,", price: 0, phone: "0222674745" },
+    { id: "bon-appetit-2", name: "Bon Appetit", area: "heliopolis", cat: "general", cuisine: "general", addr: "229 El Hegaz St.", price: 0, phone: "0226242218" },
+    { id: "bon-appetit-3", name: "Bon Appetit", area: "heliopolis", cat: "general", cuisine: "general", addr: "32 Nabil El Wakkad St.,", price: 0, phone: "0224188287" },
+    { id: "cook-door-3", name: "Cook Door", area: "heliopolis", cat: "general", cuisine: "general", addr: "80 Abou Bakr El Seddik St.", price: 0, phone: "0224183778" },
+    { id: "cook-door-4", name: "Cook Door", area: "heliopolis", cat: "general", cuisine: "general", addr: "6 El Merghany St.", price: 0, phone: "16999" },
+    { id: "cook-door-5", name: "Cook Door", area: "heliopolis", cat: "general", cuisine: "general", addr: "71 El Horreya St.", price: 0, phone: "16999" },
+    { id: "cook-door-6", name: "Cook Door", area: "heliopolis", cat: "general", cuisine: "general", addr: "City Stars,", price: 0, phone: "0224802348" },
+    { id: "domino-s-pizza", name: "Domino\u2019s Pizza", area: "heliopolis", cat: "general", cuisine: "general", addr: "26 Ibrahim El Laqqany St.", price: 0, phone: "19223" },
+    { id: "domino-s-pizza-2", name: "Domino\u2019s Pizza", area: "heliopolis", cat: "general", cuisine: "general", addr: "18 Ahmed Mostafa St., New Nozha", price: 0, phone: "19223" },
+    { id: "gad-3", name: "Gad", area: "heliopolis", cat: "general", cuisine: "general", addr: "63 Farid Semeka St.", price: 0, phone: "0226354535" },
+    { id: "gad-4", name: "Gad", area: "heliopolis", cat: "general", cuisine: "general", addr: "7 Haroun St.,", price: 0, phone: "0226420016" },
+    { id: "kfc-7", name: "KFC", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Pase 1, Zodiac Food Court", price: 0, phone: "19019" },
+    { id: "kfc-8", name: "KFC", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "10th of Ramadan City,", price: 0, phone: "015412915" },
+    { id: "kfc-9", name: "KFC", area: "heliopolis", cat: "general", cuisine: "general", addr: "93 a Gesr El Suez St.", price: 0, phone: "19019" },
+    { id: "kfc-10", name: "KFC", area: "heliopolis", cat: "general", cuisine: "general", addr: "59 Ain Shams St.", price: 0, phone: "19019" },
+    { id: "kfc-11", name: "KFC", area: "heliopolis", cat: "general", cuisine: "general", addr: "1 Misr El Gedida Bldgs. , Block #1236, 2nd Zone", price: 0, phone: "19019" },
+    { id: "magnum-45-pizza", name: "Magnum 45 Pizza", area: "heliopolis", cat: "general", cuisine: "general", addr: "La Casetta", price: 0, phone: "0222913995" },
+    { id: "maison-thomas", name: "Maison Thomas", area: "heliopolis", cat: "general", cuisine: "general", addr: "2 A Hassouna El Nawawy St. Off Abou Bakr El Seddik St. - Safir Square - Heliopolis", price: 0, phone: "01222962236" },
+    { id: "manchow-wok", name: "Manchow Wok", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, Zodiac Food Court", price: 0, phone: "01009715077" },
+    { id: "mercato-italiano", name: "Mercato Italiano", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, Zodiac Food Court", price: 0, phone: "0224802024" },
+    { id: "panda-house-express", name: "Panda House Express", area: "heliopolis", cat: "general", cuisine: "general", addr: "Citystars, Phase 2, Pyramids Food Court", price: 0, phone: "01005287276" },
+    { id: "papa-john-s", name: "Papa John\u2019s", area: "heliopolis", cat: "general", cuisine: "general", addr: "31 Abdel Hamid Badawy St.,", price: 0, phone: "0226214445" },
+    { id: "papa-john-s-2", name: "Papa John\u2019s", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 2, Pyramids Food Court", price: 0, phone: "0224802353" },
+    { id: "pizza-hut-4", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "38 El Ahram St., Roxy", price: 0, phone: "19000" },
+    { id: "pizza-hut-5", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "102, El Sebaq St.", price: 0, phone: "19000" },
+    { id: "pizza-hut-6", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "63 Osman Ibn Affan St.,", price: 0, phone: "0224188007" },
+    { id: "pizza-hut-7", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "41, Abdel Hamid Badawy St.", price: 0, phone: "19000" },
+    { id: "pizza-hut-8", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "7 Sayed Abdel Wahed St.", price: 0, phone: "19000" },
+    { id: "pizza-hut-9", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "68 El Mo'arekh Mohamed Refaat St.,", price: 0, phone: "19000" },
+    { id: "pizza-hut-10", name: "Pizza Hut", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "10th of Ramadan City,", price: 0, phone: "19000" },
+    { id: "pizza-hut-11", name: "Pizza Hut", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, 4th Floor", price: 0, phone: "19000" },
+    { id: "pizza-king", name: "Pizza King", area: "heliopolis", cat: "general", cuisine: "general", addr: "51 Abdel Hamid Badawy St.", price: 0, phone: "0226241242" },
+    { id: "pizza-king-2", name: "Pizza King", area: "heliopolis", cat: "general", cuisine: "general", addr: "Osman Bldgs. , Roxy", price: 0, phone: "19519" },
+    { id: "pizza-station", name: "Pizza Station", area: "heliopolis", cat: "general", cuisine: "general", addr: "58 Abou Bakr El Sediq St.,", price: 0, phone: "0226443839" },
+    { id: "roma-pizza-2-go", name: "Roma Pizza 2 Go", area: "heliopolis", cat: "general", cuisine: "general", addr: "83 Nabil El Waqqad St.,", price: 0, phone: "19914" },
+    { id: "steak-gyros", name: "Steak & Gyros", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1 , Zodiac Food Court", price: 0, phone: "0224802171" },
+    { id: "ya-mal-el-sham", name: "Ya Mal El Sham", area: "heliopolis", cat: "general", cuisine: "general", addr: "218, El Hegaz St.", price: 0, phone: "0226208881" },
+    { id: "sushi-bar", name: "Sushi Bar", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "JW Marriott Hotel Cairo,", price: 0, phone: "0224115588" },
+    { id: "arabiata-el-shabrawy-3", name: "Arabiata El Shabrawy", area: "heliopolis", cat: "general", cuisine: "general", addr: "10 Ibrahim St., El Korba", price: 0, phone: "16919" },
+    { id: "alle-botti", name: "Alle Botti", area: "heliopolis", cat: "general", cuisine: "general", addr: "147 El Merghany St.", price: 0, phone: "0224156230" },
+    { id: "blue-lagoon", name: "Blue Lagoon", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Fairmont Heliopolis & Towers", price: 0, phone: "0222677730" },
+    { id: "fuddruckers", name: "Fuddruckers", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, 1st Floor", price: 0, phone: "16226" },
+    { id: "la-pergola", name: "La Pergola", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Novotel Cairo Airport Hotel", price: 0, phone: "0222918520" },
+    { id: "la-primavera", name: "La Primavera", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Novotel Cairo Airport Hotel", price: 0, phone: "0222918520" },
+    { id: "la-veranda", name: "La Veranda", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Concorde El Salam Hotel Cairo", price: 0, phone: "0226226000" },
+    { id: "palmeraie-grill", name: "Palmeraie Grill", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Le Meridien Heliopolis Hotel", price: 0, phone: "0222901819" },
+    { id: "planet-africa", name: "Planet Africa", area: "heliopolis", cat: "general", cuisine: "general", addr: "94 Osman Ibn Afan St.,", price: 0, phone: "0226421117" },
+    { id: "ruby-tuesday", name: "Ruby Tuesday", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, 5th Floor", price: 0, phone: "0224802272" },
+    { id: "st-germain", name: "St.Germain", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Le Meridien Heliopolis Hotel", price: 0, phone: "0222901819" },
+    { id: "t-g-i-fridays", name: "T.G.I. Fridays", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, 5th Floor", price: 0, phone: "0224802627" },
+    { id: "t-g-i-fridays-2", name: "T.G.I. Fridays", area: "heliopolis", cat: "general", cuisine: "general", addr: "Showland,", price: 0, phone: "0224508090" },
+    { id: "the-lake-promenade", name: "The Lake Promenade", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "JW Marriott Hotel Cairo", price: 0, phone: "0224115588" },
+    { id: "tr-s-bon", name: "Tr\xE9s Bon", area: "heliopolis", cat: "general", cuisine: "general", addr: "14 Ghernata St.", price: 0, phone: "0224517656" },
+    { id: "the-terrace-by-c-g", name: "The Terrace By C&G", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, 2nd Floor", price: 0, phone: "0224802410" },
+    { id: "windows", name: "Windows", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Holiday Inn Cairo CityStars,", price: 0, phone: "0224803000" },
+    { id: "cortigiano-2", name: "Cortigiano", area: "heliopolis", cat: "general", cuisine: "general", addr: "14 Samir Mokhtar St.", price: 0, phone: "0224142402" },
+    { id: "cucina", name: "Cucina", area: "newcairo", cat: "hotel", cuisine: "general", addr: "Inside JW Marriott Hotel Cairo,", price: 0, phone: "0224115588" },
+    { id: "il-giardino", name: "Il Giardino", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Iberotel Cairo Hotel & Casino", price: 0, phone: "0222929623" },
+    { id: "maestro", name: "Maestro", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Intercontinental Citystars Cairo Hotel", price: 0, phone: "0224800100" },
+    { id: "romano-s-macaroni-grill", name: "Romano\u2019s Macaroni Grill", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 2, 4th Floor,", price: 0, phone: "0224802620" },
+    { id: "abou-auof-caf", name: "Abou Auof Caf\xE9", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Concorde El Salam Hotel Cairo", price: 0, phone: "0226226000" },
+    { id: "abou-el-sid-3", name: "Abou El Sid", area: "heliopolis", cat: "general", cuisine: "general", addr: "CityStars, Phase 1, 6th Floor", price: 0, phone: "0224802231" },
+    { id: "chicken-tikka-2", name: "Chicken Tikka", area: "heliopolis", cat: "general", cuisine: "general", addr: "44 El Hegaz St.", price: 0, phone: "19099" },
+    { id: "abou-shakra-3", name: "Abou Shakra", area: "heliopolis", cat: "general", cuisine: "general", addr: "84 El Merghany St.", price: 0, phone: "0224197225" },
+    { id: "chicken-tikka-3", name: "Chicken Tikka", area: "heliopolis", cat: "general", cuisine: "general", addr: "13 Al Rashdan Bldg.,", price: 0, phone: "19099" },
+    { id: "fayruz", name: "Fayruz", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Intercontinental Citystars Cairo", price: 0, phone: "0224800100" },
+    { id: "kan-zaman", name: "Kan Zaman", area: "heliopolis", cat: "general", cuisine: "general", addr: "80a El Thawra St.", price: 0, phone: "0224170955" },
+    { id: "shaker", name: "Shaker", area: "heliopolis", cat: "general", cuisine: "general", addr: "44 Abdel Aziz Fahmy St.", price: 0, phone: "0226389378" },
+    { id: "cook-door-7", name: "Cook Door", area: "maadi", cat: "general", cuisine: "general", addr: "8 /2 El Nasr St.", price: 0, phone: "0225201300" },
+    { id: "studio-misr", name: "Studio Misr", area: "heliopolis", cat: "general", cuisine: "general", addr: "58 El Thawra St.", price: 0, phone: "19139" },
+    { id: "grand-caf", name: "Grand Caf\xE9", area: "maadi", cat: "general", cuisine: "general", addr: "Corniche Maadi, at 2nd Entrance", price: 0, phone: "0223807042" },
+    { id: "domino-s-pizza-3", name: "Domino\u2019s Pizza", area: "maadi", cat: "general", cuisine: "general", addr: "14, Road 210", price: 0, phone: "0225166394" },
+    { id: "el-tabei-el-domyati-4", name: "El Tabei El Domyati", area: "maadi", cat: "general", cuisine: "general", addr: "87, Road Nine", price: 0, phone: "0223800701" },
+    { id: "gad-5", name: "Gad", area: "maadi", cat: "general", cuisine: "general", addr: "1/7 El Nasr St.,", price: 0, phone: "0227538923" },
+    { id: "gad-6", name: "Gad", area: "helwan", cat: "general", cuisine: "general", addr: "38 Mohamed Sayed Ahmed St.", price: 0, phone: "0225578991" },
+    { id: "hardee-s", name: "Hardee\u2019s", area: "maadi", cat: "general", cuisine: "general", addr: "8/2 El Nasr St.", price: 0, phone: "19066" },
+    { id: "hardee-s-2", name: "Hardee\u2019s", area: "maadi", cat: "general", cuisine: "general", addr: "Maadi Sporting Club,", price: 0, phone: "19066" },
+    { id: "kfc-12", name: "KFC", area: "maadi", cat: "general", cuisine: "general", addr: "Maadi City Centre/ Carrefour", price: 0, phone: "0222708402" },
+    { id: "kfc-13", name: "KFC", area: "maadi", cat: "general", cuisine: "general", addr: "9/2 El Nasr St.", price: 0, phone: "0225168423" },
+    { id: "kfc-14", name: "KFC", area: "maadi", cat: "general", cuisine: "general", addr: "93, Road Nine", price: 0, phone: "0223597604" },
+    { id: "kfc-15", name: "KFC", area: "helwan", cat: "general", cuisine: "general", addr: "38 Ragheb Pacha St.", price: 0, phone: "19019" },
+    { id: "l-stop-lucille-s-burgers", name: "L.Stop (Lucille\u2019s Burgers)", area: "maadi", cat: "general", cuisine: "general", addr: "40 Road 9", price: 0, phone: "0223781530" },
+    { id: "maadi-caf", name: "Maadi Caf\xE9", area: "maadi", cat: "hotel", cuisine: "general", addr: "Sofitel Cairo Maadi Towers & Casino Hotel", price: 0, phone: "0225260602" },
+    { id: "makani-2", name: "Makani", area: "maadi", cat: "general", cuisine: "general", addr: "Across from Maadi Grand Mall", price: 0, phone: "16669" },
+    { id: "magnum-45-pizza-2", name: "Magnum 45 Pizza", area: "maadi", cat: "hotel", cuisine: "general", addr: "La Casetta, Residence Hotel", price: 0, phone: "01004019993" },
+    { id: "al-tazaj-fakieh-3", name: "Al Tazaj Fakieh", area: "maadi", cat: "general", cuisine: "general", addr: "8/2 El Nasr St.", price: 0, phone: "0227058321" },
+    { id: "papa-john-s-3", name: "Papa John\u2019s", area: "maadi", cat: "general", cuisine: "general", addr: "8/2 El Nasr St.", price: 0, phone: "0225173300" },
+    { id: "pizza-hut-12", name: "Pizza Hut", area: "maadi", cat: "general", cuisine: "general", addr: "9/2 El Nasr St.", price: 0, phone: "19000" },
+    { id: "pizza-hut-13", name: "Pizza Hut", area: "maadi", cat: "general", cuisine: "general", addr: "Maadi City Centre", price: 0, phone: "0225204418" },
+    { id: "pizza-hut-14", name: "Pizza Hut", area: "maadi", cat: "general", cuisine: "general", addr: "Road 9", price: 0, phone: "19000" },
+    { id: "pizza-hut-15", name: "Pizza Hut", area: "helwan", cat: "general", cuisine: "general", addr: "30 Borhan St.", price: 0, phone: "19000" },
+    { id: "pizza-king-3", name: "Pizza King", area: "maadi", cat: "general", cuisine: "general", addr: "8/2 El Nasr St.", price: 0, phone: "19519" },
+    { id: "the-deli", name: "The Deli", area: "maadi", cat: "general", cuisine: "general", addr: "9b Road 216,", price: 0, phone: "0225202117" },
+    { id: "dragon-house", name: "Dragon House", area: "maadi", cat: "general", cuisine: "general", addr: "84, Road Nine", price: 0, phone: "01005414823" },
+    { id: "fusion", name: "Fusion", area: "maadi", cat: "general", cuisine: "general", addr: "Corniche El Maadi", price: 0, phone: "01222133135" },
+    { id: "bon-appetit-4", name: "Bon Appetit", area: "maadi", cat: "general", cuisine: "general", addr: "3/1 intersection of El Laselky & Palestine St.", price: 0, phone: "0227547962" },
+    { id: "sakura-sushi", name: "Sakura Sushi", area: "maadi", cat: "general", cuisine: "general", addr: "38, Road 231", price: 0, phone: "01221404984" },
+    { id: "shanghai-family-chinese", name: "Shanghai Family Chinese", area: "maadi", cat: "general", cuisine: "general", addr: "24 Road 231,", price: 0, phone: "01002472857" },
+    { id: "gandofli", name: "Gandofli", area: "maadi", cat: "general", cuisine: "general", addr: "22, El Nasr St.", price: 0, phone: "0225202250" },
+    { id: "sea-horse-club", name: "Sea Horse Club", area: "maadi", cat: "general", cuisine: "general", addr: "Corniche El Nil", price: 0, phone: "0225272300" },
+    { id: "bon-appetit-5", name: "Bon Appetit", area: "mokattam", cat: "general", cuisine: "general", addr: "El Nafoura Sq.", price: 0, phone: "0225079252" },
+    { id: "cook-door-8", name: "Cook Door", area: "maadi", cat: "general", cuisine: "general", addr: "5 Ali El Kordy St.", price: 0, phone: "16999" },
+    { id: "fuddruckers-2", name: "Fuddruckers", area: "maadi", cat: "general", cuisine: "general", addr: "10, Road 263", price: 0, phone: "0225200484" },
+    { id: "cook-door-9", name: "Cook Door", area: "helwan", cat: "general", cuisine: "general", addr: "17 Abdel Rahman Pasha St.", price: 0, phone: "16999" },
+    { id: "max-s-restaurant", name: "Max\u2019s Restaurant", area: "maadi", cat: "general", cuisine: "general", addr: "17 Road 263", price: 0, phone: "01224759226" },
+    { id: "scores", name: "Scores", area: "maadi", cat: "general", cuisine: "general", addr: "17 Road 213,", price: 0, phone: "0225160603" },
+    { id: "smoky", name: "Smoky", area: "maadi", cat: "general", cuisine: "general", addr: "99 El Nasr St.", price: 0, phone: "0227057277" },
+    { id: "t-g-i-fridays-3", name: "T.G.I Fridays", area: "maadi", cat: "general", cuisine: "general", addr: "Corniche El Nil,", price: 0, phone: "0223599925" },
+    { id: "pizza-hut-16", name: "Pizza Hut", area: "maadi", cat: "general", cuisine: "general", addr: "73 Road 9", price: 0, phone: "19000" },
+    { id: "mermaid", name: "Mermaid", area: "maadi", cat: "general", cuisine: "general", addr: "77 Road 9", price: 0, phone: "0223583964" },
+    { id: "abou-shakra-4", name: "Abou Shakra", area: "maadi", cat: "general", cuisine: "general", addr: "74 El Nasr St.", price: 0, phone: "01003441184" },
+    { id: "chicken-tikka-4", name: "Chicken Tikka", area: "maadi", cat: "general", cuisine: "general", addr: "8/2 El Nasr St.", price: 0, phone: "19099" },
+    { id: "man-oucheh", name: "Man\u2019oucheh", area: "heliopolis", cat: "general", cuisine: "general", addr: "36 Abu Bakr El Seddik St.,", price: 0, phone: "0222409020" },
+    { id: "manchow-wok-2", name: "Manchow Wok", area: "maadi", cat: "general", cuisine: "general", addr: "Maadi City Centre", price: 0, phone: "0229705558" },
+    { id: "makani-3", name: "Makani", area: "mohandessin", cat: "general", cuisine: "general", addr: "9 Amr St.", price: 0, phone: "16669" },
+    { id: "cook-door-10", name: "Cook Door", area: "mohandessin", cat: "general", cuisine: "general", addr: "57 Gamaet El Dewal El Arabeya St.", price: 0, phone: "01003426308" },
+    { id: "bon-appetit-6", name: "Bon Appetit", area: "mohandessin", cat: "general", cuisine: "general", addr: "21 Wadi El Nil St.", price: 0, phone: "19101" },
+    { id: "domino-s-pizza-4", name: "Domino\u2019s Pizza", area: "mohandessin", cat: "general", cuisine: "general", addr: "20, El Gehad St.", price: 0, phone: "19223" },
+    { id: "kfc-16", name: "KFC", area: "mohandessin", cat: "general", cuisine: "general", addr: "52 Mohy El Din Abou El Ezz St.", price: 0, phone: "0237491108" },
+    { id: "gad-7", name: "Gad", area: "mohandessin", cat: "general", cuisine: "general", addr: "47 Gamaet El Dewal El Arabeya St.", price: 0, phone: "0237495206" },
+    { id: "el-omda", name: "El Omda", area: "mohandessin", cat: "general", cuisine: "general", addr: "6 El Gazaer St.", price: 0, phone: "0233462701" },
+    { id: "kfc-17", name: "KFC", area: "mohandessin", cat: "general", cuisine: "general", addr: "47 El Batal Ahmed Abdel Aziz St.", price: 0, phone: "0233448673" },
+    { id: "kfc-18", name: "KFC", area: "mohandessin", cat: "general", cuisine: "general", addr: "1 Lebanon Sq.", price: 0, phone: "19019" },
+    { id: "africano", name: "Africano", area: "heliopolis", cat: "general", cuisine: "general", addr: "10 Mohamed El Mahdy St.,", price: 0, phone: "0224147078" },
+    { id: "kfc-19", name: "KFC", area: "mohandessin", cat: "general", cuisine: "general", addr: "128 Sudan St.", price: 0, phone: "0237496451" },
+    { id: "makani-4", name: "Makani", area: "heliopolis", cat: "general", cuisine: "general", addr: "27 Hassan Sadeq St.,", price: 0, phone: "16669" },
+    { id: "mei-shi", name: "Mei Shi", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Iberotel Cairo Hotel & Casino", price: 0, phone: "0222929623" },
+    { id: "azure", name: "Azure", area: "heliopolis", cat: "hotel", cuisine: "general", addr: "Iberotel Cairo Hotel & Casino", price: 0, phone: "0222919400" },
+    { id: "nile-peking", name: "Nile Peking", area: "maadi", cat: "general", cuisine: "general", addr: "Corniche El Nile", price: 0, phone: "0225323755" },
+    { id: "red-onion", name: "Red Onion", area: "maadi", cat: "general", cuisine: "general", addr: "27a Road 276", price: 0, phone: "0225200240" },
+    { id: "man-oucheh-2", name: "Man\u2019oucheh", area: "mohandessin", cat: "general", cuisine: "general", addr: "4 El Thimar St.", price: 0, phone: "0237623576" },
+    { id: "pizza-hut-17", name: "Pizza Hut", area: "mohandessin", cat: "general", cuisine: "general", addr: "59 Lebanon St.", price: 0, phone: "19000" },
+    { id: "mega-sandwiches", name: "Mega Sandwiches", area: "mohandessin", cat: "general", cuisine: "general", addr: "71 Gamaet El Dewal El Arabeya St.", price: 0, phone: "0237622799" },
+    { id: "papa-john-s-4", name: "Papa John\u2019s", area: "mohandessin", cat: "hotel", cuisine: "general", addr: "Atlas Zamalek Hotel", price: 0, phone: "0233022091" },
+    { id: "pizza-hut-18", name: "Pizza Hut", area: "mohandessin", cat: "general", cuisine: "general", addr: "49 El Batal Ahmed Abdel Aziz St.", price: 0, phone: "19000" }
   ];
   var areaOf = (id2) => AREAS.find((a) => a.id === id2);
   var catOf = (id2) => CATS.find((c) => c.id === id2);
   var inArea = (areaId) => RESTAURANTS.filter((r) => r.area === areaId);
   var inCat = (catId) => RESTAURANTS.filter((r) => r.cat === catId);
-  var topRated = (n) => [...RESTAURANTS].sort((a, b) => b.reviews - a.reviews).slice(0, n);
-  var elite = () => RESTAURANTS.filter((r) => r.price === 3).sort((a, b) => b.rating - a.rating);
+  var topRated = (n) => [...RESTAURANTS].sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0)).slice(0, n);
+  var elite = () => RESTAURANTS.filter((r) => r.price === 3).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   var FEATURED = [
     { dish: "\u0643\u0634\u0631\u064A \u0633\u0648\u0628\u0631 \u0628\u0627\u0644\u0644\u064A\u0641", rid: "abou-tarek", note: "85 \u062C.\u0645" },
     { dish: "\u0645\u0634\u0627\u0648\u064A \u0645\u0634\u0643\u0644\u0629 (\u0643\u064A\u0644\u0648)", rid: "eldahan", note: "520 \u062C.\u0645" },
@@ -22579,7 +22836,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           const c = COORDS[r.id];
           if (!c) continue;
           L3.marker(c, { icon: icon2 }).addTo(map).bindPopup(
-            `<div class="mtm-pop"><b>${r.name}</b><br>\u2605 ${r.rating.toFixed(1)} \xB7 ${areaOf(r.area).name}<br><a href="#/restaurant/${r.id}">\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u2190</a></div>`
+            `<div class="mtm-pop"><b>${r.name}</b><br>${r.rating != null ? `\u2605 ${r.rating.toFixed(1)} \xB7 ` : ""}${areaOf(r.area).name}<br><a href="#/restaurant/${r.id}">\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u2190</a></div>`
           );
         }
       })();
@@ -22607,7 +22864,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mtm-tag", children: "\u062F\u0644\u064A\u0644 \u0627\u0644\u0623\u0643\u0644 \u0627\u0644\u0645\u0635\u0631\u064A \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629: \u0645\u0646 \u0627\u0644\u0643\u0634\u0631\u064A \u0648\u0627\u0644\u0645\u0634\u0648\u064A\u0627\u062A \u0627\u0644\u0628\u0644\u062F\u064A \u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0641\u0646\u0627\u062F\u0642 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "mtm-fact", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: RESTAURANTS.length }),
-          " \u0645\u0637\u0639\u0645 \xB7 ",
+          " \u0645\u0637\u0639\u0645 \u0648\u0645\u062D\u0644 \xB7 ",
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: AREAS.length }),
           " \u0645\u0646\u0627\u0637\u0642 \xB7 ",
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: CATS.length }),
@@ -22633,14 +22890,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           areaOf(r.area).name,
           " \xB7 ",
           PRICE_WORDS[r.price],
-          " \xB7 ",
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: r.reviews.toLocaleString("en-US") }),
-          " \u062A\u0642\u064A\u064A\u0645"
+          r.reviews != null && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+            " \xB7 ",
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("bdi", { children: r.reviews.toLocaleString("en-US") }),
+            " \u062A\u0642\u064A\u064A\u0645"
+          ] })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "sofra-rrow-side", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FavButton, { id: r.id }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "sofra-rrow-rating", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("bdi", { children: [
+        r.rating != null && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "sofra-rrow-rating", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("bdi", { children: [
           "\u2605 ",
           r.rating.toFixed(1)
         ] }) })
@@ -22714,7 +22973,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function ShareButton({ r }) {
     const [done, setDone] = (0, import_react30.useState)(false);
-    const text = `${r.name} \u2014 ${catOf(r.cat).name} \u0641\u064A ${areaOf(r.area).name}. \u2605 ${r.rating.toFixed(1)} \xB7 \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 MATAM`;
+    const text = `${r.name} \u2014 ${catOf(r.cat).name} \u0641\u064A ${areaOf(r.area).name}.${r.rating != null ? ` \u2605 ${r.rating.toFixed(1)} \xB7` : ""} \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 MATAM`;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
       const url = location.origin + location.pathname + "#/restaurant/" + r.id;
       void (navigator.share ? navigator.share({ title: r.name, text, url }).catch(() => {
@@ -22735,10 +22994,10 @@ ${url}`).then(() => {
   }
   var applySort = (list, sort) => {
     const l2 = [...list];
-    if (sort === "rating") l2.sort((a, b) => b.rating - a.rating);
-    else if (sort === "priceAsc") l2.sort((a, b) => a.price - b.price || b.reviews - a.reviews);
-    else if (sort === "priceDesc") l2.sort((a, b) => b.price - a.price || b.reviews - a.reviews);
-    else l2.sort((a, b) => b.reviews - a.reviews);
+    if (sort === "rating") l2.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    else if (sort === "priceAsc") l2.sort((a, b) => (a.price || 9) - (b.price || 9) || (b.reviews ?? 0) - (a.reviews ?? 0));
+    else if (sort === "priceDesc") l2.sort((a, b) => b.price - a.price || (b.reviews ?? 0) - (a.reviews ?? 0));
+    else l2.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0));
     return l2;
   };
   function useNearMe() {
@@ -22877,7 +23136,7 @@ ${url}`).then(() => {
               r.addr
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-elite-rating", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("bdi", { children: [
+          r.rating != null && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-elite-rating", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("bdi", { children: [
             "\u2605 ",
             r.rating.toFixed(1)
           ] }) })
@@ -22885,7 +23144,7 @@ ${url}`).then(() => {
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-elite-note", children: "\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0633\u0628 \u0641\u0626\u0629 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0641\u0627\u062E\u0631\u0629\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u0623\u0634\u0647\u0631 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629", heading: `${topRated(6).length} \u0645\u0637\u0627\u0639\u0645 \u0639\u0644\u064A\u0647\u0627 \u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645\u0627\u062A`, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-rlist", children: topRated(6).map((r) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RRow, { r }, r.id)) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0639\u0646\u062F\u0643 \u0645\u0637\u0639\u0645\u061F", tone: "note", children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629\u060C \u0645\u0646 \u063A\u064A\u0631 \u0639\u0645\u0648\u0644\u0629 \u0639\u0644\u0649 \u0643\u0644 \u0637\u0644\u0628. \u062A\u062D\u062A \u0647\u062A\u0644\u0627\u0642\u064A \u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0648\u0646\u0645\u0648\u0630\u062C \u0627\u0644\u062A\u0633\u062C\u064A\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0639\u0646\u062F\u0643 \u0645\u0637\u0639\u0645\u061F", tone: "note", children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629. \u062A\u062D\u062A \u0647\u062A\u0644\u0627\u0642\u064A \u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0648\u0646\u0645\u0648\u0630\u062C \u0627\u0644\u062A\u0633\u062C\u064A\u0644." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-owners", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(JoinBody, {}) })
     ] });
   }
@@ -22977,7 +23236,7 @@ ${lines.join("\n")}
     const remove2 = (n) => setCart((c) => ({ ...c, [n]: Math.max(0, (c[n] ?? 0) - 1) }));
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: r.name, fact: `\u2605 ${r.rating.toFixed(1)} \u0645\u0646 ${r.reviews.toLocaleString("en-US")} \u062A\u0642\u064A\u064A\u0645`, intro: `${catOf(r.cat).name} \u0641\u064A ${areaOf(r.area).name}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: r.name, fact: r.rating != null ? `\u2605 ${r.rating.toFixed(1)} \u0645\u0646 ${(r.reviews ?? 0).toLocaleString("en-US")} \u062A\u0642\u064A\u064A\u0645` : `${areaOf(r.area).name} \xB7 ${PRICE_WORDS[r.price]}`, intro: `${catOf(r.cat).name} \u0641\u064A ${areaOf(r.area).name}` }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-actions", children: [
         r.phone && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "mtm-act is-call", href: telUrl(r.phone), children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(UIcon, { k: "phone" }),
@@ -23005,6 +23264,7 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: `mtm-langbtn ${menuLang === "en" ? "is-on" : ""}`, onClick: () => setMenuLang("en"), children: "English" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: menuLang === "ar" ? "\u0627\u0644\u0645\u0646\u064A\u0648" : "Menu", heading: menuLang === "ar" ? `\u0627\u0637\u0644\u0628 \u0645\u0646 ${r.name}` : `Order from ${r.name}`, children: [
+        menu.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0645\u0646\u064A\u0648 \u0644\u0633\u0647 \u0645\u0634 \u0645\u062A\u0627\u062D \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0637\u0639\u0645. \u0627\u0644\u0645\u0639\u0631\u0648\u0636 \u0647\u0646\u0627 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629." }),
         menu.map((sec, si2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-sec", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-sec-head", children: menuLang === "en" ? MENUS_EN[r.cuisine]?.[si2]?.t ?? sec.t : sec.t }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sofra-menulist", children: sec.items.map((item) => {
@@ -23070,7 +23330,7 @@ ${lines.join("\n")}
     ["\u0625\u0632\u0627\u064A \u0623\u0637\u0644\u0628 \u0645\u0646 \u0645\u0637\u0639\u0645\u061F", "\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0645\u0646 \u0645\u0646\u0637\u0642\u062A\u0643 \u0623\u0648 \u0645\u0646 \u0627\u0644\u0628\u062D\u062B\u060C \u0627\u062E\u062A\u0627\u0631 \u0623\u0635\u0646\u0627\u0641\u0643 \u0645\u0646 \u0627\u0644\u0645\u0646\u064A\u0648\u060C \u0648\u0627\u0636\u063A\u0637 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0637\u0644\u0628. \u0627\u0644\u0637\u0644\u0628 \u0628\u064A\u062A\u062C\u0647\u0632 \u0644\u0644\u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631\u0629."],
     ["\u0647\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0634\u063A\u0627\u0644\u0629 \u0641\u0639\u0644\u064B\u0627\u061F", "\u062F\u064A \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636: \u0627\u0644\u0637\u0644\u0628 \u0628\u064A\u062A\u0633\u062C\u0644 \u0643\u062A\u062C\u0631\u0628\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0631\u0633\u0645\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u064A\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637."],
     ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A \u0623\u0648 \u0645\u062D\u0644\u064A\u061F", "\u0645\u0646 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u0623\u0648 \u0643\u0644\u0645 \u0627\u0644\u062F\u0639\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0641\u0631\u064A\u0642 MATAM \u064A\u062C\u0647\u0632\u0644\u0643 \u0635\u0641\u062D\u062A\u0643 \u0628\u0627\u0644\u0643\u0627\u0645\u0644."],
-    ["\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0643\u0627\u0645 \u0644\u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645\u061F", "\u0627\u0634\u062A\u0631\u0627\u0643 \u062B\u0627\u0628\u062A: 300 \u062C.\u0645 \u0634\u0647\u0631\u064A\u064B\u0627 \u0623\u0648 3,000 \u062C.\u0645 \u0641\u064A \u0627\u0644\u0633\u0646\u0629 (\u0634\u0647\u0631\u064A\u0646 \u0647\u062F\u064A\u0629)\u060C \u0645\u0646 \u063A\u064A\u0631 \u0623\u064A \u0639\u0645\u0648\u0644\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u2014 \u0645\u0643\u0633\u0628\u0643 \u064A\u0641\u0636\u0644 \u0644\u064A\u0643."],
+    ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A\u061F", "\u0627\u0628\u0639\u062A \u0644\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0632\u0631\u0627\u0631 \u0627\u0644\u062F\u0639\u0645 \u0648\u0647\u0646\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u0646\u0641\u0633\u0646\u0627."],
     ["\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u062D\u0642\u064A\u0642\u064A\u0629\u061F", "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u062A\u0642\u064A\u064A\u0645\u0627\u062A\u0647\u0627 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636 \u0628\u062A\u062A\u062D\u062F\u062B \u0645\u0646 \u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0644\u0645\u0627 \u064A\u0646\u0636\u0645\u0648\u0627."],
     ["\u0639\u0646\u062F\u064A \u0645\u0634\u0643\u0644\u0629 \u0623\u0648 \u0627\u0642\u062A\u0631\u0627\u062D\u061F", "\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0627\u0644\u0632\u0631\u0627\u0631 \u0627\u0644\u0644\u064A \u0641\u0648\u0642\u060C \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647."]
   ];
@@ -23156,12 +23416,11 @@ ${lines.join("\n")}
     const finished = ["accepted", "forbidden", "invalid", "conflict", "unavailable"].includes(wake.status);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0644\u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645", heading: "\u0633\u062C\u0651\u0644 \u0645\u0637\u0639\u0645\u0643 \u0641\u064A MATAM", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644\u060C \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644\u060C \u0645\u0646 \u063A\u064A\u0631 \u0639\u0645\u0648\u0644\u0629 \u0639\u0644\u0649 \u0643\u0644 \u0637\u0644\u0628 \u0632\u064A \u062A\u0637\u0628\u064A\u0642\u0627\u062A \u0627\u0644\u062A\u0648\u0635\u064A\u0644." }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644\u060C \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Yo, { items: [
           "\u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u0645\u0637\u0639\u0645\u0643: \u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631\u060C \u0648\u062A\u0642\u064A\u064A\u0645\u0643 \u0648\u0639\u0646\u0648\u0627\u0646\u0643.",
-          "\u0637\u0644\u0628\u0627\u062A \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644 \u0644\u064A\u0643\u060C \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637 \u0648\u0644\u0627 \u0639\u0645\u0648\u0644\u0629 \u0639\u0644\u0649 \u0643\u0644 \u0637\u0644\u0628.",
-          "\u0638\u0647\u0648\u0631 \u0641\u064A \u0642\u0633\u0645\u0643 (\u0634\u0631\u0642\u064A\u060C \u0641\u0627\u0633\u062A \u0641\u0648\u062F\u060C \u0635\u062D\u064A\u060C \u0641\u0646\u062F\u0642\u064A) \u0648\u0641\u064A \u0645\u0646\u0637\u0642\u062A\u0643.",
-          "\u0627\u0634\u062A\u0631\u0627\u0643 \u0634\u0647\u0631\u064A \u062B\u0627\u0628\u062A \u0628\u062F\u0644 \u0646\u0633\u0628\u0629 \u0645\u0646 \u0643\u0644 \u0637\u0644\u0628\u060C \u0641\u0645\u0643\u0633\u0628\u0643 \u064A\u0641\u0636\u0644 \u0644\u064A\u0643."
+          "\u0637\u0644\u0628\u0627\u062A \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644 \u0644\u064A\u0643\u060C \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637.",
+          "\u0638\u0647\u0648\u0631 \u0641\u064A \u0642\u0633\u0645\u0643 (\u0634\u0631\u0642\u064A\u060C \u0641\u0627\u0633\u062A \u0641\u0648\u062F\u060C \u0635\u062D\u064A\u060C \u0641\u0646\u062F\u0642\u064A) \u0648\u0641\u064A \u0645\u0646\u0637\u0642\u062A\u0643."
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0633\u062C\u0651\u0644 \u0627\u0647\u062A\u0645\u0627\u0645\u0643", heading: true, children: [
@@ -23190,6 +23449,7 @@ ${lines.join("\n")}
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "\u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0628\u064A\u062C\u0647\u0632 \u0641\u0631\u064A\u0642 MATAM \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0628\u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u062F\u0644\u064A\u0644 \u0648\u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0639\u062F\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 (cairo360.com)\u060C \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "Owner \xB7 HIND OSMAN" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." })
     ] });
