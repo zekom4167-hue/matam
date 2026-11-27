@@ -23091,6 +23091,15 @@ ${url}`).then(() => {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u062C\u0631\u0651\u0628 \u062D\u0638\u0643" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/partners", className: "mtm-suplink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F91D}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0627\u0639\u0631\u0641 \u0645\u0637\u0639\u0645\u0643" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0644\u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645: \u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u0627\u0639\u0631\u0641" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/support", className: "mtm-suplink", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F4AC}" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
@@ -23274,6 +23283,15 @@ ${lines.join("\n")}
         { label: "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0639\u0645\u0644", value: r.hours ?? "\u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u064B\u0627" },
         { label: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631", value: PRICE_WORDS[r.price] }
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/partners", className: "mtm-suplink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F91D}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u062F\u0647 \u0645\u0637\u0639\u0645\u0643\u061F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0627\u0639\u0631\u0641 \u0645\u0637\u0639\u0645\u0643: \u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u0627\u0639\u0631\u0641" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0648\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u0645\u0646 \u0645\u0635\u0627\u062F\u0631 \u0639\u0627\u0645\u0629 \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631\u060C \u0627\u0644\u0623\u0641\u0636\u0644 \u0627\u0644\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0639\u0645 \u0642\u0628\u0644 \u0627\u0644\u0632\u064A\u0627\u0631\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-langrow", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-langlabel", children: "\u0644\u063A\u0629 \u0627\u0644\u0645\u0646\u064A\u0648" }),
@@ -23380,6 +23398,39 @@ ${lines.join("\n")}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
+  var WHATSAPP_PARTNER = "https://wa.me/201003381110?text=" + encodeURIComponent("\u0623\u0647\u0644\u0627 \u0645\u0639\u0627\u064A\u0627 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645 \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u0623\u0643\u062A\u0631 \u0639\u0646 \u0634\u0631\u0627\u0643\u0629 \u0627\u0644\u0646\u062C\u0627\u062D \u0645\u0639 MATAM");
+  function PartnersPage() {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0627\u0639\u0631\u0641 \u0645\u0637\u0639\u0645\u0643", fact: "\u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621", intro: "\u0645\u0637\u0639\u0645\u0643 \u0645\u0648\u062C\u0648\u062F \u0641\u0639\u0644\u0627 \u0641\u064A MATAM" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0625\u062D\u0646\u0627 \u0645\u064A\u0646", heading: "MATAM \u062F\u0644\u064A\u0644 \u0623\u0643\u0644 \u0645\u0634 \u0634\u0631\u0643\u0629 \u062A\u0648\u0635\u064A\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "MATAM \u0628\u064A\u0639\u0631\u0651\u0641 \u0627\u0644\u0646\u0627\u0633 \u0628\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u062D\u0633\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645. \u0645\u0637\u0639\u0645\u0643 \u0645\u062A\u0633\u062C\u0644 \u0639\u0646\u062F\u0646\u0627 \u0628\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0644\u064A\u0647 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647. \u0625\u062D\u0646\u0627 \u0645\u0634 \u0628\u0646\u0642\u0639\u062F \u0628\u064A\u0646\u0643 \u0648\u0628\u064A\u0646 \u0632\u0628\u0648\u0646\u0643 \u0648\u0628\u0646\u062F\u0648\u0631 \u0639\u0644\u0649 \u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621 \u064A\u0633\u0627\u0639\u062F\u0648\u0646\u0627 \u0646\u0648\u0635\u0644 \u0644\u0646\u0627\u0633 \u0623\u0643\u062A\u0631." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0647\u062A\u0633\u062A\u0641\u064A\u062F \u0625\u064A\u0647", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Yo, { items: [
+        "\u0635\u0641\u062D\u0629 \u0628\u0627\u0633\u0645 \u0645\u0637\u0639\u0645\u0643 \u0648\u0639\u0646\u0648\u0627\u0646\u0647 \u0648\u0645\u0646\u0637\u0642\u062A\u0647 \u062C\u0627\u0647\u0632\u0629 \u0645\u0646 \u062F\u0644\u0648\u0642\u062A\u064A.",
+        "\u062A\u0631\u0648\u064A\u062C \u0644\u0645\u0637\u0639\u0645\u0643 \u062C\u0648\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0644\u0644\u0646\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u062F\u0648\u0631 \u0639\u0644\u0649 \u0623\u0643\u0644 \u0641\u064A \u0645\u0646\u0637\u0642\u062A\u0647.",
+        "\u062A\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0646\u0628\u0646\u064A \u0639\u0631\u0648\u0636 \u0645\u0639 \u0628\u0639\u0636 \u062A\u0646\u0627\u0633\u0628 \u0645\u0637\u0639\u0645\u0643.",
+        "\u062A\u0635\u062D\u062D \u0628\u064A\u0627\u0646\u0627\u062A\u0643 \u0623\u0648 \u062A\u0628\u0639\u062A\u0644\u0646\u0627 \u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u0631\u0633\u0645\u064A \u0648\u0627\u0644\u0644\u0648\u062C\u0648 \u0628\u0645\u0648\u0627\u0641\u0642\u062A\u0643."
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "mtm-wa", href: WHATSAPP_PARTNER, target: "_blank", rel: "noopener noreferrer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F4AC}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-wa-main", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u062C\u0627\u064A\u0629" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631. \u0644\u0648 \u0641\u064A \u0645\u0639\u0644\u0648\u0645\u0629 \u063A\u0644\u0637 \u0628\u0644\u063A\u0646\u0627 \u0648\u0646\u0635\u062D\u062D\u0647\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
+    ] });
+  }
+  function DeepLink() {
+    const ref = import_react30.default.useRef(null);
+    const target = typeof window !== "undefined" ? window.__go || new URLSearchParams(window.location.search).get("go") || "" : "";
+    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick)$/.test(target);
+    import_react30.default.useEffect(() => {
+      if (ok) ref.current?.querySelector("a")?.click();
+    }, []);
+    return ok ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { ref, style: { display: "none" }, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { to: target, children: "go" }) }) : null;
+  }
   var ALL_DISHES = RESTAURANTS.flatMap((r) => (MENUS[r.cuisine] ?? []).flatMap((s) => s.items.map((i) => ({ dish: i.n, price: i.p, rid: r.id }))));
   function PickPage() {
     const [pick, setPick] = (0, import_react30.useState)(null);
@@ -23482,11 +23533,13 @@ ${lines.join("\n")}
   }
   function App() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(DeepLink, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-doodle", style: { backgroundImage: `url(${doodle_default})` }, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Routes, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Home, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/map", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MapPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/support", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SupportPage, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/partners", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PartnersPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/pick", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PickPage, {}) }),
         AREAS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/area/${a.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AreaPage, { area: a }) }, a.id)),
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(CatPage, { cat: c }) }, c.id)),

@@ -6938,4 +6938,13 @@ body,
   gap: 6px;
   margin: 6px 0;
 }
+.mtm-pay {
+  padding: 12px 14px;
+}
+.mtm-pay b {
+  font-size: 16px;
+}
+.mtm-pay p {
+  margin: 4px 0 0;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
