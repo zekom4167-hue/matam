@@ -23418,14 +23418,87 @@ ${lines.join("\n")}
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/pay", className: "mtm-suplink", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F4B3}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0637\u0631\u0642 \u0627\u0644\u062F\u0641\u0639" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0625\u0646\u0633\u062A\u0627\u0628\u0627\u064A \xB7 \u0645\u062D\u0641\u0638\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0629 \xB7 \u062A\u062D\u0648\u064A\u0644 \u0628\u0646\u0643\u064A" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-maplink-cta", children: "\u0634\u0648\u0641" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631. \u0644\u0648 \u0641\u064A \u0645\u0639\u0644\u0648\u0645\u0629 \u063A\u0644\u0637 \u0628\u0644\u063A\u0646\u0627 \u0648\u0646\u0635\u062D\u062D\u0647\u0627." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
+    ] });
+  }
+  function PayPage() {
+    const methods = [
+      {
+        k: "insta",
+        t: "\u0625\u0646\u0633\u062A\u0627\u0628\u0627\u064A",
+        tag: "\u0644\u062D\u0638\u064A",
+        d: "\u062D\u0648\u0651\u0644 \u0641\u064A \u062B\u0648\u0627\u0646\u064A \u0645\u0646 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u0628\u0646\u0643 \u0623\u0648 \u062A\u0637\u0628\u064A\u0642 \u0625\u0646\u0633\u062A\u0627\u0628\u0627\u064A\u060C \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u0631\u0648\u062D \u0623\u064A \u0645\u0643\u0627\u0646.",
+        svg: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("svg", { viewBox: "0 0 24 24", width: "30", height: "30", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M13 2 4 14h7l-1 8 9-12h-7z" }) })
+      },
+      {
+        k: "wallet",
+        t: "\u0645\u062D\u0641\u0638\u0629 \u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0629",
+        tag: "\u0645\u0646 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644",
+        d: "\u0627\u062F\u0641\u0639 \u0645\u0646 \u0623\u064A \u0645\u062D\u0641\u0638\u0629 \u0645\u0648\u0628\u0627\u064A\u0644 \u0639\u0644\u0649 \u0631\u0642\u0645 \u0627\u0644\u0645\u062D\u0641\u0638\u0629\u060C \u0648\u0643\u0644 \u062D\u0627\u062C\u0629 \u0645\u0646 \u062A\u0644\u064A\u0641\u0648\u0646\u0643.",
+        svg: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "0 0 24 24", width: "30", height: "30", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("rect", { x: "7", y: "2.5", width: "10", height: "19", rx: "2.5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M11 18.5h2" })
+        ] })
+      },
+      {
+        k: "bank",
+        t: "\u062A\u062D\u0648\u064A\u0644 \u0628\u0646\u0643\u064A",
+        tag: "\u0631\u0633\u0645\u064A \u0648\u0622\u0645\u0646",
+        d: "\u062D\u0648\u0651\u0644 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0627\u0644\u0628\u0646\u0643\u064A \u0639\u0644\u0649 \u062D\u0633\u0627\u0628 MATAM\u060C \u0648\u0645\u0639\u0627\u0643 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
+        svg: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("svg", { viewBox: "0 0 24 24", width: "30", height: "30", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M3 10 12 4l9 6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" })
+        ] })
+      }
+    ];
+    const steps = ["\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u062C\u0627\u064A\u0629", "\u0646\u0628\u0639\u062A\u0644\u0643 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062F\u0641\u0639 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0646\u0641\u0633\u0646\u0627", "\u062A\u062D\u0648\u0651\u0644 \u0648\u062A\u0628\u0639\u062A\u0644\u0646\u0627 \u0627\u0644\u0625\u064A\u0635\u0627\u0644 \u0648\u0646\u0623\u0643\u062F \u0644\u0643 \u0641\u0648\u0631\u0627"];
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-badge", children: "\u0634\u0631\u0627\u0643\u0629 MATAM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { children: "\u0627\u062F\u0641\u0639 \u0628\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0644\u064A \u062A\u0631\u064A\u062D\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: "\u062B\u0644\u0627\u062B \u0637\u0631\u0642 \u0645\u0636\u0645\u0648\u0646\u0629 \u0648\u0633\u0647\u0644\u0629 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642 \u0645\u0639 \u0641\u0631\u064A\u0642 MATAM" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-grid", children: methods.map((m) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-ico", children: m.svg }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-body", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-t", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: m.t }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: m.tag })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: m.d })
+        ] })
+      ] }, m.k)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0627\u0644\u062E\u0637\u0648\u0627\u062A", heading: "\u0625\u0632\u0627\u064A \u0628\u062A\u062A\u0645 \u0627\u0644\u0639\u0645\u0644\u064A\u0629\u061F", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-steps", children: steps.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-step", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: i + 1 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: s })
+      ] }, s)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("a", { className: "mtm-wa mtm-pay-cta", href: WHATSAPP_PARTNER, target: "_blank", rel: "noopener noreferrer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F4AC}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-wa-main", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0627\u0628\u062F\u0623 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0628\u064A\u0628\u0639\u062A\u0644\u0643 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062F\u0641\u0639" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-note", children: "\u{1F512} \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u062A\u062A\u0628\u0639\u062A \u0644\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642 \u0641\u0642\u0637. \u0627\u0644\u062F\u0641\u0639 \u0628\u064A\u062A\u0645 \u0628\u0631\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0646\u0641\u0633\u0647 \u0645\u0634 \u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0641\u0644\u0648\u0633." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/partners", children: "\u0631\u062C\u0648\u0639" })
     ] });
   }
   function DeepLink() {
     const ref = import_react30.default.useRef(null);
     const target = typeof window !== "undefined" ? window.__go || new URLSearchParams(window.location.search).get("go") || "" : "";
-    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick)$/.test(target);
+    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick|pay)$/.test(target);
     import_react30.default.useEffect(() => {
       if (ok) ref.current?.querySelector("a")?.click();
     }, []);
@@ -23540,6 +23613,7 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/map", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MapPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/support", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SupportPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/partners", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PartnersPage, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/pay", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PayPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/pick", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(PickPage, {}) }),
         AREAS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/area/${a.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AreaPage, { area: a }) }, a.id)),
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(CatPage, { cat: c }) }, c.id)),
