@@ -5223,8 +5223,8 @@ body {
   font-size: 13px;
 }
 .mtm {
-  --mtm-brown: #9B5B8F;
-  --mtm-brown-2: #A86BA0;
+  --mtm-brown: #2A2A2A;
+  --mtm-brown-2: #333333;
   --mtm-gold: #DCC9A2;
   --mtm-gold-deep: #A98F66;
   --mtm-cream: #f7f0e2;
@@ -5261,7 +5261,7 @@ body {
       transparent 62%),
     radial-gradient(
       520px 280px at 4% 112%,
-      rgba(138, 85, 133, .38),
+      rgba(0, 0, 0, .38),
       transparent 62%);
 }
 .mtm-icon-tile {
@@ -5272,7 +5272,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 14px 34px rgba(94, 53, 87, .35), inset 0 0 0 1px rgba(255, 255, 255, .6);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .6);
 }
 .mtm-icon-tile img {
   width: 74px;
@@ -5297,7 +5297,7 @@ body {
   letter-spacing: 6px;
   color: #fff;
   line-height: 1.2;
-  text-shadow: 0 2px 10px rgba(138, 85, 133, .3);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
   padding-inline-start: 6px;
 }
 .mtm-rule {
@@ -5353,7 +5353,7 @@ body {
 .sofra-acard:hover {
   transform: translateY(-2px);
   border-color: var(--mtm-gold);
-  box-shadow: 0 8px 20px rgba(60, 32, 58, .12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
 }
 .sofra-ccard {
   min-height: 172px;
@@ -5362,7 +5362,7 @@ body {
 }
 .sofra-ccard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(60, 32, 58, .22);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .22);
 }
 .sofra-ccard-count {
   position: absolute;
@@ -5425,15 +5425,15 @@ body {
   background:
     linear-gradient(
       180deg,
-      #8A5585,
-      #9B5B8F);
+      #1A1A1A,
+      #2A2A2A);
   border: 1px solid rgba(220, 201, 162, .5);
   color: var(--mtm-cream);
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .mtm-feat:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(60, 32, 58, .25);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .25);
 }
 .mtm-feat-badge {
   color: var(--mtm-gold);
@@ -5468,8 +5468,8 @@ body {
   background:
     linear-gradient(
       180deg,
-      #8A5585,
-      #6E3F6B);
+      #1A1A1A,
+      #111111);
   padding: 20px 18px 16px;
   position: relative;
   overflow: hidden;
@@ -5591,7 +5591,7 @@ body {
 }
 .mtm-act.is-map {
   background: #FBEEE2;
-  color: #9B5B8F;
+  color: #2A2A2A;
 }
 .mtm-nearbtn {
   width: 100%;
@@ -5599,7 +5599,7 @@ body {
   border-radius: 12px;
   border: 1.5px solid #F95702;
   background: #FBEEE2;
-  color: #9B5B8F;
+  color: #2A2A2A;
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
@@ -5609,14 +5609,14 @@ body {
 }
 .mtm-km {
   font-weight: 800;
-  color: #9B5B8F;
+  color: #2A2A2A;
   font-size: 13px;
   white-space: nowrap;
 }
 .mtm-sec-head {
   font-weight: 800;
   font-size: 15px;
-  color: #8A5585;
+  color: #1A1A1A;
   margin: 14px 0 6px;
   padding-inline-start: 4px;
   border-inline-start: 3px solid #F95702;
@@ -5631,14 +5631,14 @@ body {
 .mtm-sticky-btn {
   display: block;
   text-align: center;
-  background: #8A5585;
+  background: #1A1A1A;
   color: #F2D8B8;
   padding: 12px;
   border-radius: 14px;
   font-weight: 700;
   font-size: 14px;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(60, 32, 58, .25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
 }
 body {
   background: #FBF5EE;
@@ -5650,10 +5650,10 @@ body {
   background: #FFFFFF;
   border: 1px solid #F3E3D2;
   border-radius: 18px;
-  box-shadow: 0 2px 8px rgba(94, 53, 87, .05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
 }
 .sofra-acard-count {
-  color: #9B5B8F;
+  color: #2A2A2A;
   background: #FFF1E5;
   align-self: flex-start;
   padding: 2px 10px;
@@ -5661,7 +5661,7 @@ body {
 }
 .sofra-acard:hover {
   border-color: #FFC4A3;
-  box-shadow: 0 10px 24px rgba(155, 91, 143, .14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .14);
 }
 .sofra-ccard {
   min-height: 150px;
@@ -5677,7 +5677,7 @@ body {
 .sofra-ccard-icon {
   font-size: 30px;
   line-height: 1;
-  filter: drop-shadow(0 2px 4px rgba(138, 85, 133, .35));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35));
 }
 .sofra-ccard-name {
   color: #fff;
@@ -5687,7 +5687,7 @@ body {
   color: rgba(255, 244, 235, .94);
 }
 .sofra-ccard-count {
-  background: rgba(94, 53, 87, .4);
+  background: rgba(0, 0, 0, .4);
   color: #F6DDBE;
 }
 .sofra-ccard:hover {
@@ -5725,7 +5725,7 @@ body {
 }
 .mtm-catbanner-icon {
   font-size: 40px;
-  filter: drop-shadow(0 3px 6px rgba(138, 85, 133, .35));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
 }
 .mtm-catbanner-name {
   font-size: 24px;
@@ -5747,20 +5747,20 @@ body {
   border-bottom: 1px solid #F3E3D2;
   border-radius: 16px;
   padding: 13px 14px;
-  box-shadow: 0 2px 8px rgba(94, 53, 87, .05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
 }
 .sofra-rrow:hover {
   border-color: #FFC4A3;
-  box-shadow: 0 8px 18px rgba(155, 91, 143, .12);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
 }
 .sofra-rrow-rating {
   background: #FFF1E5;
-  color: #9B5B8F;
+  color: #2A2A2A;
 }
 .sofra-chip {
   background: #FFFFFF;
   border-color: #EFD9C4;
-  color: #6E3F6B;
+  color: #111111;
 }
 .sofra-chip.is-on {
   background: #F95702;
@@ -5772,10 +5772,10 @@ body {
   border: 1px solid #F3E3D2;
   border-radius: 18px;
   padding: 4px 14px;
-  box-shadow: 0 2px 8px rgba(94, 53, 87, .05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
 }
 .mtm-sec-head {
-  color: #8A5585;
+  color: #1A1A1A;
 }
 .leaflet-pane,
 .leaflet-tile,
@@ -6117,7 +6117,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 .leaflet-control-layers-expanded {
   padding: 6px 10px 6px 6px;
-  color: #4A1E5A;
+  color: #111111;
   background: #fff;
 }
 .leaflet-control-layers-scrollbar {
@@ -6148,7 +6148,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-control-attribution,
 .leaflet-control-scale-line {
   padding: 0 5px;
-  color: #4A1E5A;
+  color: #111111;
   line-height: 1.4;
 }
 .leaflet-control-attribution a {
@@ -6244,7 +6244,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: white;
-  color: #4A1E5A;
+  color: #111111;
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
 }
 .leaflet-container a.leaflet-popup-close-button {
@@ -6372,7 +6372,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid #F3E3D2;
-  box-shadow: 0 4px 14px rgba(94, 53, 87, .08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
   position: relative;
   z-index: 0;
 }
@@ -6387,7 +6387,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       #FFB38A,
       #D04802);
   border: 2px solid #fff;
-  box-shadow: 0 3px 8px rgba(138, 85, 133, .4);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
 }
 .mtm-pop {
   direction: rtl;
@@ -6397,7 +6397,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   font-size: 14px;
 }
 .mtm-pop a {
-  color: #9B5B8F;
+  color: #2A2A2A;
   font-weight: 700;
 }
 .leaflet-control-attribution {
@@ -6429,7 +6429,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   color: rgba(255, 244, 235, .92);
 }
 .mtm-maplink .mtm-maplink-cta {
-  background: rgba(94, 53, 87, .35);
+  background: rgba(0, 0, 0, .35);
   color: #F6DDBE;
   border-radius: 999px;
   padding: 6px 14px;
@@ -6459,7 +6459,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   border-radius: 50%;
   border: 1.5px solid #FFD0B8;
   background: #FFF8F2;
-  color: #9B5B8F;
+  color: #2A2A2A;
   cursor: pointer;
   flex: none;
 }
@@ -6475,7 +6475,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 .mtm-act.is-share {
   background: #FBEEE2;
-  color: #9B5B8F;
+  color: #2A2A2A;
   cursor: pointer;
   font-family: inherit;
 }
@@ -6492,10 +6492,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   background:
     linear-gradient(
       120deg,
-      #8A5585,
-      #A86BA0);
+      #1A1A1A,
+      #333333);
   border: 1px solid rgba(220, 201, 162, .55);
-  box-shadow: 0 10px 24px rgba(138, 85, 133, .22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
 }
 .mtm-owner-badge {
   font-size: 26px;
@@ -6560,8 +6560,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   inset: 0;
   background-repeat: repeat;
   background-size: 380px;
-  color: #9B5B8F;
-  opacity: .22;
+  color: #2A2A2A;
+  opacity: .15;
   pointer-events: none;
   z-index: 0;
 }
@@ -6688,13 +6688,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mtm-spin-flash {
   font-size: 26px;
   font-weight: 800;
-  color: #9B5B8F;
+  color: #2A2A2A;
   min-height: 40px;
 }
 .mtm-spin-dish {
   font-size: 30px;
   font-weight: 900;
-  color: #8A5585;
+  color: #1A1A1A;
 }
 .mtm-spin-rest {
   font-size: 15px;
@@ -6738,7 +6738,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   border-radius: 999px;
   border: 1.5px solid #F95702;
   background: #FFF9F2;
-  color: #9B5B8F;
+  color: #2A2A2A;
   font-weight: 800;
   font-size: 13.5px;
   cursor: pointer;
@@ -6748,12 +6748,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   color: #fff;
 }
 :root {
-  --ds-ink: #4A1E5A;
-  --ds-ink-2: #7A4585;
+  --ds-ink: #111111;
+  --ds-ink-2: #222222;
 }
 body,
 .mtm {
-  color: #4A1E5A;
+  color: #111111;
 }
 .mtm {
   font-weight: 700;
@@ -6817,15 +6817,97 @@ body,
 .sofra-rrow-meta,
 .sofra-acard-blurb,
 .sofra-menurow-price {
-  color: #4A1E5A;
+  color: #111111;
 }
 .mtm h1,
 .mtm h2,
 .mtm h3 {
-  color: #4A1E5A;
+  color: #111111;
 }
 .mtm-hero h1,
 .mtm-hero .mtm-word {
   color: #fff;
+}
+.mtm {
+  font-size: 18px;
+}
+.mtm-sec-head {
+  font-size: 19.5px;
+}
+.sofra-rrow-name {
+  font-size: 18.5px;
+}
+.sofra-acard-name,
+.sofra-ccard-name {
+  font-size: 18.5px;
+}
+.sofra-menurow-name {
+  font-size: 18px;
+}
+.sofra-menurow-price {
+  font-size: 16px;
+}
+.sofra-rrow-meta,
+.sofra-acard-blurb {
+  font-size: 15px;
+}
+.mtm-elite-title {
+  font-size: 26px;
+}
+.mtm-feat-dish {
+  font-size: 20px;
+}
+.sofra-chip {
+  font-size: 15.5px;
+}
+.mtm-act,
+.mtm-nearbtn,
+.mtm-langbtn {
+  font-size: 16.5px;
+}
+.mtm-fact,
+.mtm-tag {
+  font-weight: 700;
+}
+.mtm {
+  font-size: 19px;
+}
+.mtm-sec-head {
+  font-size: 21px;
+  letter-spacing: .2px;
+}
+.sofra-rrow-name {
+  font-size: 20px;
+}
+.sofra-acard-name,
+.sofra-ccard-name {
+  font-size: 20px;
+}
+.sofra-menurow-name {
+  font-size: 19.5px;
+}
+.sofra-menurow-price {
+  font-size: 17px;
+}
+.sofra-rrow-meta,
+.sofra-acard-blurb {
+  font-size: 16px;
+}
+.mtm-elite-title {
+  font-size: 28px;
+}
+.mtm-feat-dish {
+  font-size: 21px;
+}
+.sofra-chip {
+  font-size: 16.5px;
+}
+.mtm-act,
+.mtm-nearbtn,
+.mtm-langbtn {
+  font-size: 17.5px;
+}
+.mtm-detail-title {
+  font-size: 26px;
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
