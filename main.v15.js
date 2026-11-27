@@ -23465,11 +23465,19 @@ ${lines.join("\n")}
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-pay-orb o1", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-pay-orb o2", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-badge", children: "\u0634\u0631\u0627\u0643\u0629 MATAM" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { children: "\u0627\u062F\u0641\u0639 \u0628\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0644\u064A \u062A\u0631\u064A\u062D\u0643" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: "\u062B\u0644\u0627\u062B \u0637\u0631\u0642 \u0645\u0636\u0645\u0648\u0646\u0629 \u0648\u0633\u0647\u0644\u0629 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642 \u0645\u0639 \u0641\u0631\u064A\u0642 MATAM" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-grid", children: methods.map((m) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-trust", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F512} \u0628\u064A\u0627\u0646\u0627\u062A \u0622\u0645\u0646\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u26A1 \u0631\u062F \u0633\u0631\u064A\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F9FE} \u0625\u064A\u0635\u0627\u0644 \u0644\u0643\u0644 \u062A\u062D\u0648\u064A\u0644" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u{1F91D} \u0641\u0631\u064A\u0642 \u062D\u0642\u064A\u0642\u064A" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-grid", children: methods.map((m) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-card", style: { animationDelay: `${0.12 * (methods.indexOf(m) + 1)}s` }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-ico", children: m.svg }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-body", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-pay-t", children: [
@@ -23491,6 +23499,14 @@ ${lines.join("\n")}
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0623\u0645\u0627\u0646", heading: "\u0623\u0633\u0626\u0644\u0629 \u0633\u0631\u064A\u0639\u0629 \u0642\u0628\u0644 \u0645\u0627 \u062A\u062D\u0648\u0651\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-faq", children: [
+        ["\u0623\u062D\u0648\u0651\u0644 \u0644\u0645\u064A\u0646\u061F", "\u0645\u062A\u062D\u0648\u0644\u0634 \u0644\u0623\u064A \u0631\u0642\u0645 \u063A\u064A\u0631 \u0627\u0644\u0644\u064A \u0641\u0631\u064A\u0642 MATAM \u064A\u0628\u0639\u062A\u0647\u0648\u0644\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0646\u0641\u0633\u0647 \u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642."],
+        ["\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u064A\u0627\u062E\u062F \u0641\u0644\u0648\u0633\u061F", "\u0644\u0623. \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0634 \u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0623\u064A \u062F\u0641\u0639\u060C \u0648\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0628\u064A\u062A\u0645 \u0628\u0631\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642."],
+        ["\u0625\u0632\u0627\u064A \u0623\u062A\u0623\u0643\u062F \u0625\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u0635\u0644\u061F", "\u0627\u0628\u0639\u062A\u0644\u0646\u0627 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0647\u0646\u0623\u0643\u062F \u0644\u0643 \u0639\u0644\u0649 \u0637\u0648\u0644."]
+      ].map(([q2, ans]) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("details", { className: "mtm-faq-item", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("summary", { children: q2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { children: ans })
+      ] }, q2)) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-pay-note", children: "\u{1F512} \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062D\u0633\u0627\u0628 \u0628\u062A\u062A\u0628\u0639\u062A \u0644\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642 \u0641\u0642\u0637. \u0627\u0644\u062F\u0641\u0639 \u0628\u064A\u062A\u0645 \u0628\u0631\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0646\u0641\u0633\u0647 \u0645\u0634 \u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0641\u0644\u0648\u0633." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/partners", children: "\u0631\u062C\u0648\u0639" })
     ] });
