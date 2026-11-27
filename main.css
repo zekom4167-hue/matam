@@ -6758,4 +6758,74 @@ body,
 .mtm {
   font-weight: 700;
 }
+.mtm {
+  font-size: 16.5px;
+}
+.mtm h1,
+.mtm h2,
+.mtm h3,
+.mtm-sec-head {
+  font-weight: 900;
+}
+.mtm-sec-head {
+  font-size: 17.5px;
+}
+.sofra-rrow-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+.sofra-acard-name,
+.sofra-ccard-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+.sofra-menurow-name {
+  font-size: 16.5px;
+  font-weight: 800;
+}
+.sofra-menurow-price {
+  font-size: 15px;
+  font-weight: 700;
+}
+.sofra-rrow-meta,
+.sofra-acard-blurb {
+  font-size: 14px;
+}
+.mtm-elite-title {
+  font-size: 24px;
+  font-weight: 900;
+}
+.mtm-feat-dish {
+  font-size: 19px;
+}
+.sofra-chip {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.mtm-act,
+.mtm-nearbtn,
+.mtm-langbtn {
+  font-size: 15.5px;
+}
+.mtm-detail-title {
+  font-weight: 900;
+}
+.mtm {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.sofra-rrow-meta,
+.sofra-acard-blurb,
+.sofra-menurow-price {
+  color: #4A1E5A;
+}
+.mtm h1,
+.mtm h2,
+.mtm h3 {
+  color: #4A1E5A;
+}
+.mtm-hero h1,
+.mtm-hero .mtm-word {
+  color: #fff;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
