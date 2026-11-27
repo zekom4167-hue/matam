@@ -1,0 +1,31 @@
+{
+  "name": "مطعمنا MATAM — دليل الأكل المصري في القاهرة",
+  "short_name": "مطعمنا MATAM",
+  "description": "53 مطعم في 8 مناطق و5 أقسام، مع طلب مباشر من كل مطعم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FA5803",
+  "background_color": "#FFF8F3",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
