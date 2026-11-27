@@ -12834,9 +12834,6 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var restOf = (id2) => RESTAURANTS.find((r) => r.id === id2);
 
-  // src/photos/hero.png
-  var hero_default = "./assets/KS54IYM5.png";
-
   // src/photos/icon.jpg
   var icon_default = "./assets/LE6QFPQ6.jpg";
 
@@ -12863,11 +12860,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
   function BrandHero() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "mtm-hero", "aria-label": "\u0645\u0637\u0639\u0645\u0646\u0627", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-hero-bg", style: { backgroundImage: `url(${hero_default})` } }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-hero-shade" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-hero-glow" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-hero-inner", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Logo, { size: 78 }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "mtm-word", children: "\u0645\u0637\u0639\u0645\u0646\u0627" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-icon-tile", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { src: icon_default, alt: "\u0634\u0639\u0627\u0631 \u0645\u0637\u0639\u0645\u0646\u0627" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "mtm-word", dir: "ltr", children: "MATAM" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-rule" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mtm-tag", children: "\u062F\u0644\u064A\u0644 \u0627\u0644\u0623\u0643\u0644 \u0627\u0644\u0645\u0635\u0631\u064A \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629: \u0645\u0646 \u0627\u0644\u0643\u0634\u0631\u064A \u0648\u0627\u0644\u0645\u0634\u0648\u064A\u0627\u062A \u0627\u0644\u0628\u0644\u062F\u064A \u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0641\u0646\u0627\u062F\u0642 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "mtm-fact", children: [
@@ -12884,7 +12880,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   function BrandBar() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-bar", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Logo, { size: 30 }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bar-word", children: "\u0645\u0637\u0639\u0645\u0646\u0627" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bar-word", dir: "ltr", children: "MATAM" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bar-rule" })
     ] });
   }
@@ -13161,7 +13157,8 @@ ${lines.join("\n")}
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "\u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0628\u064A\u062C\u0647\u0632 \u0641\u0631\u064A\u0642 \u0645\u0637\u0639\u0645\u0646\u0627 \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0628\u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u062F\u0644\u064A\u0644 \u0648\u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "Owner \xB7 Hind Nabil Aboud" })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "Owner \xB7 Hind Nabil Aboud" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 Hind Nabil Aboud. All rights reserved." })
     ] });
   }
   function App() {
@@ -13174,7 +13171,8 @@ ${lines.join("\n")}
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u062A\u0642\u064A\u064A\u0645\u0627\u062A\u0647\u0627 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026. \u0627\u0644\u0645\u0646\u064A\u0648 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "\u0645\u0637\u0639\u0645\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\u0645\u0637\u0639\u0645\u0646\u0627 \xB7 Owned by Hind Nabil Aboud" })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "MATAM \xB7 Owned by Hind Nabil Aboud" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 Hind Nabil Aboud. All rights reserved." })
     ] }) });
   }
 

@@ -5240,27 +5240,45 @@ body {
 }
 .mtm-hero {
   position: relative;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
   margin: 4px 0 8px;
-  border: 1px solid rgba(212, 169, 92, .45);
+  background:
+    linear-gradient(
+      160deg,
+      #FF7A26 0%,
+      var(--mtm-orange) 48%,
+      var(--mtm-orange-deep) 100%);
+  box-shadow: 0 14px 34px rgba(250, 88, 3, .28);
 }
-.mtm-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.03);
-}
-.mtm-hero-shade {
+.mtm-hero-glow {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgba(24, 13, 6, .85),
-      rgba(24, 13, 6, .55) 45%,
-      rgba(24, 13, 6, .9));
+    radial-gradient(
+      560px 300px at 88% -12%,
+      rgba(255, 255, 255, .30),
+      transparent 62%),
+    radial-gradient(
+      520px 280px at 4% 112%,
+      rgba(120, 22, 0, .38),
+      transparent 62%);
+}
+.mtm-icon-tile {
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  background: #FFF8F3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 34px rgba(90, 20, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+.mtm-icon-tile img {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  display: block;
 }
 .mtm-hero-inner {
   position: relative;
@@ -5269,16 +5287,18 @@ body {
   align-items: center;
   text-align: center;
   gap: 12px;
-  padding: 46px 22px 36px;
-  color: var(--mtm-cream);
+  padding: 44px 22px 38px;
+  color: #FFF8F3;
 }
 .mtm-word {
   margin: 4px 0 0;
-  font-size: 46px;
+  font-size: 44px;
   font-weight: 800;
-  letter-spacing: .5px;
+  letter-spacing: 6px;
   color: #fff;
   line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(120, 22, 0, .3);
+  padding-inline-start: 6px;
 }
 .mtm-rule {
   width: 74px;
@@ -5287,21 +5307,21 @@ body {
   background:
     linear-gradient(
       90deg,
-      var(--mtm-orange),
+      #fff,
       var(--mtm-gold));
 }
 .mtm-tag {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.85;
-  color: rgba(247, 240, 226, .93);
+  color: rgba(255, 248, 243, .96);
   max-width: 36ch;
 }
 .mtm-fact {
   margin: 4px 0 0;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--mtm-gold);
+  color: #FFE3C2;
   letter-spacing: .2px;
 }
 .mtm-bar {
@@ -5539,5 +5559,12 @@ body {
   font-weight: 700;
   letter-spacing: .8px;
   color: var(--mtm-gold-deep, #a87b24);
+}
+.mtm-copy {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: .3px;
+  color: var(--ds-ink-2);
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
