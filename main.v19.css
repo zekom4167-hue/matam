@@ -7537,4 +7537,143 @@ input:focus-visible {
   box-shadow: 0 8px 22px rgba(249, 87, 2, .4);
   text-decoration: none;
 }
+.mtm-doodle {
+  opacity: .06;
+  background-size: 460px;
+}
+.mtm {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.mtm h1,
+.mtm h2 {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.mtm-tabbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 250, 245, .92);
+  border-top: 1px solid rgba(220, 201, 162, .5);
+  box-shadow: 0 -6px 24px rgba(90, 45, 25, .08);
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+.mtm-tab {
+  min-height: 48px;
+  transition: transform .15s ease, background .15s ease;
+}
+.mtm-tab:active {
+  transform: scale(.94);
+}
+.mtm-maplink,
+.mtm-suplink,
+.mtm-picklink,
+.sofra-rrow {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.mtm-maplink:active,
+.mtm-suplink:active,
+.mtm-picklink:active,
+.sofra-rrow:active {
+  transform: scale(.985);
+}
+.mtm-maplink,
+.mtm-suplink,
+.mtm-picklink {
+  margin: 10px 0;
+  padding: 16px 18px;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(90, 45, 25, .08);
+}
+.mtm-maplink-cta {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mtm-sec-head {
+  margin: 22px 0 10px;
+}
+.mtm-actions {
+  gap: 10px;
+  margin: 14px 0;
+}
+.mtm-act {
+  min-height: 46px;
+  border-radius: 16px;
+}
+input,
+textarea {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(220, 201, 162, .9) !important;
+  background: #fff;
+  font-size: 16px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #8a7b6a;
+  opacity: 1;
+}
+input:focus,
+textarea:focus {
+  border-color: #F95702 !important;
+  box-shadow: 0 0 0 4px rgba(249, 87, 2, .14);
+  outline: none;
+}
+.sofra-chip {
+  min-height: 40px;
+}
+.sofra-rlist {
+  gap: 10px;
+}
+.mtm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 36px 20px;
+  margin: 14px 0;
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      160deg,
+      #FFF6E8,
+      #FBEEE2);
+  border: 1px dashed rgba(220, 201, 162, .9);
+}
+.mtm-empty-ic {
+  font-size: 44px;
+  line-height: 1;
+  color: #F95702;
+}
+.mtm-empty b {
+  font-size: 19px;
+  font-weight: 900;
+}
+.mtm-empty span {
+  font-size: 14.5px;
+  color: var(--ds-ink-2);
+  max-width: 280px;
+}
+.mtm-empty .mtm-act {
+  margin-top: 8px;
+  padding: 0 24px;
+}
+.mtm-tabpad {
+  height: calc(84px + env(safe-area-inset-bottom));
+}
+.mtm-chatfab {
+  bottom: calc(86px + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
