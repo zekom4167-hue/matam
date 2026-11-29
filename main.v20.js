@@ -22334,6 +22334,398 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     cafe: [
       { t: "\u0627\u0644\u0642\u0647\u0648\u0629", items: [{ n: "\u0625\u0633\u0628\u0631\u064A\u0633\u0648", p: 45 }, { n: "\u0644\u0627\u062A\u064A\u0647", p: 70 }, { n: "\u0643\u0627\u0628\u062A\u0634\u064A\u0646\u0648", p: 70 }, { n: "\u0642\u0647\u0648\u0629 \u062A\u0631\u0643\u064A", p: 35 }] },
       { t: "\u0643\u064A\u0643 \u0648\u062D\u0644\u0627", items: [{ n: "\u0642\u0637\u0639\u0629 \u0643\u064A\u0643 \u0627\u0644\u0634\u0648\u0643\u0648\u0644\u0627\u062A\u0629", p: 85 }, { n: "\u062A\u0634\u064A\u0632 \u0643\u064A\u0643 \u0628\u0627\u0644\u0641\u0631\u0627\u0648\u0644\u0629", p: 95 }] }
+    ],
+    "8-2": [
+      30.0352355,
+      31.2314859
+    ],
+    "abd-el-wahab": [
+      30.0568014,
+      31.225282
+    ],
+    "abdel-wahab-2": [
+      30.0738016,
+      31.3439109
+    ],
+    "abo-ammar-el-soury-2": [
+      30.0933775,
+      31.3227099
+    ],
+    "abou-el-sid-4": [
+      30.0594437,
+      31.2242493
+    ],
+    "abou-tarek-2": [
+      30.0501949,
+      31.237953
+    ],
+    "al-aaelaat-2": [
+      30.1039274,
+      31.3301023
+    ],
+    "al-americaine": [
+      30.0505563,
+      31.2405103
+    ],
+    "alfi-bek": [
+      30.0536142,
+      31.2443639
+    ],
+    "am-ali": [
+      30.1181757,
+      31.3132079
+    ],
+    "amo-hosny": [
+      30.0751476,
+      31.3187277
+    ],
+    "arabiata": [
+      30.0417491,
+      31.2243597
+    ],
+    "asian-corner-3": [
+      30.073699,
+      31.3465573
+    ],
+    "asian-corner-5": [
+      29.9611421,
+      31.2596893
+    ],
+    "bab-tooma": [
+      30.0249117,
+      31.482694
+    ],
+    "baraka-20": [
+      30.0611341,
+      31.2228817
+    ],
+    "beeja": [
+      30.0667379,
+      31.2161252
+    ],
+    "bistro-paris": [
+      30.0125365,
+      31.2898309
+    ],
+    "blaze-3": [
+      30.0202578,
+      31.4947185
+    ],
+    "bob-sushi-2": [
+      30.0981101,
+      31.3258101
+    ],
+    "breezes-lounge-grill": [
+      30.0505484,
+      31.2318298
+    ],
+    "buffalo-burger": [
+      30.0902736,
+      31.3201963
+    ],
+    "buffalo-burger-2": [
+      29.9748005,
+      31.2792973
+    ],
+    "buffalo-burger-3": [
+      30.0639047,
+      31.2206333
+    ],
+    "burdogz": [
+      29.9612158,
+      31.2776615
+    ],
+    "chipstix-2": [
+      30.0510522,
+      31.2227101
+    ],
+    "cook-door-13": [
+      30.0655923,
+      31.2160769
+    ],
+    "cook-door-14": [
+      30.050238,
+      31.3883852
+    ],
+    "diet-house-2": [
+      30.0931691,
+      31.2680547
+    ],
+    "dirty-byrd": [
+      30.0785799,
+      31.3480496
+    ],
+    "dodz-fried-chicken-egypt": [
+      30.0446663,
+      31.3783032
+    ],
+    "egyptian-nights": [
+      30.0568907,
+      31.2241321
+    ],
+    "el-hawawshi-el-asly": [
+      30.1039274,
+      31.3301023
+    ],
+    "el-omda-3": [
+      30.0444917,
+      31.2383319
+    ],
+    "enab-beirut-2": [
+      30.0279706,
+      31.4098036
+    ],
+    "feteera": [
+      30.0692343,
+      31.2198292
+    ],
+    "fish-market-3": [
+      30.0859175,
+      31.3370337
+    ],
+    "grand-cafe-7": [
+      30.058824,
+      31.4901715
+    ],
+    "hadramout-sammar": [
+      29.9845325,
+      31.2711223
+    ],
+    "hana": [
+      30.0615202,
+      31.2221223
+    ],
+    "hardees-15": [
+      30.0838824,
+      31.3265515
+    ],
+    "hardees-4": [
+      30.0868991,
+      31.3089936
+    ],
+    "hosny": [
+      30.0568232,
+      31.3517786
+    ],
+    "ichiban-asian-food": [
+      30.0832512,
+      31.3377077
+    ],
+    "japanese-restaurant-makino-\u65E5\u672C\u98DF\u30EC\u30B9\u30C8\u30E9\u30F3\u7267\u91CE": [
+      30.0604967,
+      31.2233373
+    ],
+    "just-smash": [
+      30.0608165,
+      31.3461015
+    ],
+    "karvin-massala-2": [
+      30.0057794,
+      31.5377123
+    ],
+    "kazoku": [
+      30.0759556,
+      31.4637657
+    ],
+    "kfc-2-2": [
+      30.0723566,
+      31.2526188
+    ],
+    "kfc-35": [
+      30.0626428,
+      31.3259535
+    ],
+    "lan-noodles-bar": [
+      29.9604557,
+      31.276904
+    ],
+    "le-chantilly": [
+      30.0899383,
+      31.3233015
+    ],
+    "mahraja": [
+      30.0639636,
+      31.2194668
+    ],
+    "maison-thomas-3": [
+      30.0591691,
+      31.2241754
+    ],
+    "masrawy": [
+      30.0456779,
+      31.2386688
+    ],
+    "masterpiece": [
+      30.1077544,
+      31.365505
+    ],
+    "mcdonalds-17": [
+      30.0968241,
+      31.320701
+    ],
+    "mcdonalds-23": [
+      30.0655633,
+      31.215743
+    ],
+    "mcdonalds-8": [
+      30.0723566,
+      31.2526188
+    ],
+    "melodies-2": [
+      30.0173394,
+      31.4124637
+    ],
+    "mirai": [
+      30.0667379,
+      31.2161252
+    ],
+    "mokai": [
+      30.0249117,
+      31.482694
+    ],
+    "os-pasta-2-2": [
+      30.0595562,
+      31.2240956
+    ],
+    "pane-vino": [
+      30.0428649,
+      31.2322607
+    ],
+    "pasto": [
+      30.0609275,
+      31.3321505
+    ],
+    "paul-heliopolis": [
+      30.0897978,
+      31.3226858
+    ],
+    "peking-lodge": [
+      30.0634598,
+      31.2193037
+    ],
+    "piccolino": [
+      30.0039584,
+      31.4011998
+    ],
+    "pizza-hut-22": [
+      30.0664872,
+      31.3364074
+    ],
+    "pizza-hut-24": [
+      30.0590724,
+      31.4882969
+    ],
+    "pizzinia": [
+      29.9616797,
+      31.2950619
+    ],
+    "ragu": [
+      29.9839469,
+      31.5600209
+    ],
+    "raspberry-2": [
+      30.0680628,
+      31.3465157
+    ],
+    "rithmo": [
+      30.0428649,
+      31.2322607
+    ],
+    "roof-bar": [
+      30.1031938,
+      31.386345
+    ],
+    "royal-deck-steak-house": [
+      30.0454853,
+      31.2286107
+    ],
+    "runz-pizza": [
+      29.977043,
+      31.2892188
+    ],
+    "sabaya": [
+      30.0428649,
+      31.2322607
+    ],
+    "sequoia": [
+      30.0733055,
+      31.2224985
+    ],
+    "shawarmaji-4": [
+      30.0202578,
+      31.4947185
+    ],
+    "si-omar-ramadan-lounge": [
+      30.0348063,
+      31.2276294
+    ],
+    "simply-potatoes": [
+      30.0611728,
+      31.2227161
+    ],
+    "smileys-grill-4": [
+      30.0595109,
+      31.3239611
+    ],
+    "the-blue-restaurant": [
+      30.0387215,
+      31.2308501
+    ],
+    "the-cellar": [
+      30.0676342,
+      31.2195827
+    ],
+    "the-food-republic": [
+      30.0363022,
+      31.4211273
+    ],
+    "the-garden-3": [
+      29.9565551,
+      31.26708
+    ],
+    "the-mood": [
+      30.093686,
+      31.3266897
+    ],
+    "the-republic": [
+      30.048721,
+      31.2341946
+    ],
+    "the-smith": [
+      30.0824748,
+      31.3364661
+    ],
+    "the-stonegrill": [
+      30.0641413,
+      31.4241343
+    ],
+    "torri-lounge": [
+      30.0249117,
+      31.482694
+    ],
+    "u-bistro-bar": [
+      30.0525462,
+      31.2443083
+    ],
+    "upper-deck-lounge": [
+      30.0307303,
+      31.2307392
+    ],
+    "villa-belle-epoque": [
+      29.9595817,
+      31.2631143
+    ],
+    "welatain-2": [
+      30.0965725,
+      31.3199856
+    ],
+    "yam-yen": [
+      29.9596549,
+      31.2599041
+    ],
+    "zeitouna-lebanese-bistro": [
+      30.0720943,
+      31.2279115
     ]
   };
   var MENUS_EN = {
@@ -42664,7 +43056,7 @@ This typically indicates that your device does not have a healthy Internet conne
     [/(صاحب مطعم|مطعمي|سجل|اسجل|أسجل|شراكة|انضم|أنضم|انضمام)/, "\u0644\u0648 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645\u060C \u0627\u0641\u062A\u062D \u062A\u0627\u0628 \xAB\u0627\u0644\u062F\u0639\u0645\xBB \u0648\u0627\u0628\u0639\u062A \u0644\u0646\u0627. \u0647\u0646\u0643\u0645\u0644 \u0645\u0639\u0627\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628."],
     [/(مواعيد|ساعات|بيفتح|بيقفل|مفتوح|ايه ساعات)/, "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0634 \u0645\u062A\u0633\u062C\u0644\u0629 \u0639\u0646\u062F\u0646\u0627 \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0623\u0641\u0636\u0644 \u062A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0639\u0645 \u0646\u0641\u0633\u0647."],
     [/(شكرا|شكراً|تسلم|متشكر)/, "\u0627\u0644\u0639\u0641\u0648\u060C \u0646\u0648\u0631\u062A\u0646\u0627."],
-    [/^(سلام|مرحبا|مرحبًا|اهلا|أهلا|هاي|هلا|صباح|مساء|السلام)/, "\u0623\u0647\u0644\u0627 \u0628\u064A\u0643 \u0641\u064A MATAM. \u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0628\u062D\u062B \u0623\u0648 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0623\u0648 \u0642\u0627\u0626\u0645\u062A\u064A\u060C \u0623\u0648 \u0627\u0643\u062A\u0628 \u0633\u0624\u0627\u0644\u0643 \u0648\u0641\u0631\u064A\u0642\u0646\u0627 \u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643."]
+    [/^(سلام|مرحبا|مرحبًا|اهلا|أهلا|هاي|هلا|صباح|مساء|السلام)/, "\u0623\u0647\u0644\u0627 \u0628\u064A\u0643 \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627. \u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0628\u062D\u062B \u0623\u0648 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0623\u0648 \u0642\u0627\u0626\u0645\u062A\u064A\u060C \u0623\u0648 \u0627\u0643\u062A\u0628 \u0633\u0624\u0627\u0644\u0643 \u0648\u0641\u0631\u064A\u0642\u0646\u0627 \u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643."]
   ];
   function autoReply(text) {
     for (const [re3, ans] of RULES) {
@@ -42753,7 +43145,7 @@ This typically indicates that your device does not have a healthy Internet conne
       setBusy(false);
     }
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0634\u0627\u062A MATAM", fact: "\u0627\u0633\u0623\u0644 \u0648\u0647\u0646\u0631\u062F", intro: "\u0631\u062F\u0648\u062F \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u0648\u0631\u064A\u0629\u060C \u0648\u0644\u0648 \u0627\u0644\u0633\u0624\u0627\u0644 \u0645\u062D\u062A\u0627\u062C \u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0634\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", fact: "\u0627\u0633\u0623\u0644 \u0648\u0647\u0646\u0631\u062F", intro: "\u0631\u062F\u0648\u062F \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u0648\u0631\u064A\u0629\u060C \u0648\u0644\u0648 \u0627\u0644\u0633\u0624\u0627\u0644 \u0645\u062D\u062A\u0627\u062C \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-note", children: "\u0628\u0646\u062D\u0641\u0638 \u0631\u0633\u0627\u0644\u062A\u0643 \u0648\u0627\u0633\u0645\u0643 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A) \u0648\u0645\u0639\u0631\u0651\u0641 \u0645\u062C\u0647\u0648\u0644 \u0644\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u0645\u0641\u064A\u0634 \u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644 \u0648\u0644\u0627 \u0625\u064A\u0645\u064A\u0644 \u0648\u0644\u0627 \u0645\u0648\u0642\u0639." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat-list", role: "log", "aria-live": "polite", children: [
@@ -42888,7 +43280,7 @@ This typically indicates that your device does not have a healthy Internet conne
     document.head.appendChild(l2);
   }
   function Logo({ size = 64 }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { className: "mtm-logo", src: icon_default, width: size, height: size, alt: "\u0634\u0639\u0627\u0631 MATAM" });
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { className: "mtm-logo", src: icon_default, width: size, height: size, alt: "\u0634\u0639\u0627\u0631 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" });
   }
   function CatIcon({ id: id3, size = 30 }) {
     const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -42998,18 +43390,18 @@ This typically indicates that your device does not have a healthy Internet conne
     const pinned = RESTAURANTS.filter((r81) => COORDS[r81.id]).length;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0644\u062E\u0631\u064A\u0637\u0629", fact: `${pinned} \u0645\u0637\u0639\u0645 \u0628\u062F\u0628\u0627\u0628\u064A\u0633 \u0645\u0648\u062B\u0642\u0629`, intro: "\u062E\u0631\u064A\u0637\u0629 \u062A\u0641\u0627\u0639\u0644\u064A\u0629 \u0628\u0645\u0637\u0627\u0639\u0645 MATAM. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062F\u0628\u0648\u0633 \u062A\u0634\u0648\u0641 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u062A\u0641\u062A\u062D \u0635\u0641\u062D\u062A\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0644\u062E\u0631\u064A\u0637\u0629", fact: `${pinned} \u0645\u0637\u0639\u0645 \u0628\u062F\u0628\u0627\u0628\u064A\u0633 \u0645\u0648\u062B\u0642\u0629`, intro: "\u062E\u0631\u064A\u0637\u0629 \u062A\u0641\u0627\u0639\u0644\u064A\u0629 \u0628\u0645\u0637\u0627\u0639\u0645 \u062D\u0643\u0627\u0648\u064A\u0646\u0627. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062F\u0628\u0648\u0633 \u062A\u0634\u0648\u0641 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u062A\u0641\u062A\u062D \u0635\u0641\u062D\u062A\u0647." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-map", ref }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0627\u0644\u062F\u0628\u0627\u0628\u064A\u0633 \u0641\u0642\u0637 \u0644\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0644\u064A \u0639\u0646\u0648\u0627\u0646\u0647\u0627 \u0627\u062A\u0623\u0643\u062F \u0645\u0643\u0627\u0646\u0647 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 OpenStreetMap (\u0628\u064A\u0627\u0646\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0628\u062F\u0648\u0646 \u062A\u062E\u0645\u064A\u0646). \u0628\u0627\u0642\u064A \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0628\u062A\u062A\u0636\u0627\u0641 \u0644\u0645\u0627 \u0645\u0648\u0642\u0639\u0647\u0627 \u064A\u062A\u0648\u062B\u0642." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
   function BrandHero() {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "mtm-hero", "aria-label": "MATAM", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "mtm-hero", "aria-label": "\u062D\u0643\u0627\u0648\u064A\u0646\u0627", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-hero-glow" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-hero-inner", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-icon-tile", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { src: icon_default, alt: "\u0634\u0639\u0627\u0631 MATAM" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "mtm-word", dir: "ltr", children: "MATAM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-icon-tile", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { src: icon_default, alt: "\u0634\u0639\u0627\u0631 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { className: "mtm-word", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-rule" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "mtm-tag", children: "\u062F\u0644\u064A\u0644 \u0627\u0644\u0623\u0643\u0644 \u0627\u0644\u0645\u0635\u0631\u064A \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629: \u0645\u0646 \u0627\u0644\u0643\u0634\u0631\u064A \u0648\u0627\u0644\u0645\u0634\u0648\u064A\u0627\u062A \u0627\u0644\u0628\u0644\u062F\u064A \u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0641\u0646\u0627\u062F\u0642 \u0627\u0644\u0641\u0627\u062E\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644." }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "mtm-fact", children: [
@@ -43026,7 +43418,7 @@ This typically indicates that your device does not have a healthy Internet conne
   function BrandBar() {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-bar", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Logo, { size: 30 }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-bar-word", dir: "ltr", children: "MATAM" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-bar-word", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-bar-rule" })
     ] });
   }
@@ -43124,7 +43516,7 @@ This typically indicates that your device does not have a healthy Internet conne
   }
   function ShareButton({ r: r81 }) {
     const [done, setDone] = (0, import_react31.useState)(false);
-    const text = `${r81.name} \u2014 ${catOf(r81.cat).name} \u0641\u064A ${areaOf(r81.area).name}.${r81.rating != null ? ` \u2605 ${r81.rating.toFixed(1)} \xB7` : ""} \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r81.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 MATAM`;
+    const text = `${r81.name} \u2014 ${catOf(r81.cat).name} \u0641\u064A ${areaOf(r81.area).name}.${r81.rating != null ? ` \u2605 ${r81.rating.toFixed(1)} \xB7` : ""} \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r81.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 \u062D\u0643\u0627\u0648\u064A\u0646\u0627`;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
       const url = location.origin + location.pathname + "?go=/restaurant/" + r81.id;
       void (navigator.share ? navigator.share({ title: r81.name, text, url }).catch(() => {
@@ -43305,7 +43697,7 @@ ${url}`).then(() => {
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-elite-note", children: "\u0627\u062E\u062A\u064A\u0627\u0631 \u062D\u0633\u0628 \u0641\u0626\u0629 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0641\u0627\u062E\u0631\u0629\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0623\u0634\u0647\u0631 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629", heading: `${topRated(6).length} \u0645\u0637\u0627\u0639\u0645 \u0639\u0644\u064A\u0647\u0627 \u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645\u0627\u062A`, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: topRated(6).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0639\u0646\u062F\u0643 \u0645\u0637\u0639\u0645\u061F", tone: "note", children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629. \u062A\u062D\u062A \u0647\u062A\u0644\u0627\u0642\u064A \u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0648\u0646\u0645\u0648\u0630\u062C \u0627\u0644\u062A\u0633\u062C\u064A\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0639\u0646\u062F\u0643 \u0645\u0637\u0639\u0645\u061F", tone: "note", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629. \u062A\u062D\u062A \u0647\u062A\u0644\u0627\u0642\u064A \u0643\u0644 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0648\u0646\u0645\u0648\u0630\u062C \u0627\u0644\u062A\u0633\u062C\u064A\u0644." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-owners", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(JoinBody, {}) })
     ] });
   }
@@ -43504,11 +43896,11 @@ ${lines.join("\n")}
       ] })
     ] });
   }
-  var WHATSAPP_SUPPORT = "https://wa.me/201003381110?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C+%D9%85%D8%B9%D8%A7%D9%8A%D8%A7+%D8%B3%D8%A4%D8%A7%D9%84+%D8%B9%D9%86+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+MATAM";
+  var WHATSAPP_SUPPORT = "https://wa.me/201003381110?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C+%D9%85%D8%B9%D8%A7%D9%8A%D8%A7+%D8%B3%D8%A4%D8%A7%D9%84+%D8%B9%D9%86+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%AD%D9%83%D8%A7%D9%88%D9%8A%D9%86%D8%A7";
   var FAQS = [
     ["\u0625\u0632\u0627\u064A \u0623\u0637\u0644\u0628 \u0645\u0646 \u0645\u0637\u0639\u0645\u061F", "\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0645\u0646 \u0645\u0646\u0637\u0642\u062A\u0643 \u0623\u0648 \u0645\u0646 \u0627\u0644\u0628\u062D\u062B\u060C \u0627\u062E\u062A\u0627\u0631 \u0623\u0635\u0646\u0627\u0641\u0643 \u0645\u0646 \u0627\u0644\u0645\u0646\u064A\u0648\u060C \u0648\u0627\u0636\u063A\u0637 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0637\u0644\u0628. \u0627\u0644\u0637\u0644\u0628 \u0628\u064A\u062A\u062C\u0647\u0632 \u0644\u0644\u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631\u0629."],
     ["\u0647\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0634\u063A\u0627\u0644\u0629 \u0641\u0639\u0644\u064B\u0627\u061F", "\u062F\u064A \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636: \u0627\u0644\u0637\u0644\u0628 \u0628\u064A\u062A\u0633\u062C\u0644 \u0643\u062A\u062C\u0631\u0628\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0631\u0633\u0645\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u064A\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637."],
-    ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A \u0623\u0648 \u0645\u062D\u0644\u064A\u061F", "\u0645\u0646 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u0623\u0648 \u0643\u0644\u0645 \u0627\u0644\u062F\u0639\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0641\u0631\u064A\u0642 MATAM \u064A\u062C\u0647\u0632\u0644\u0643 \u0635\u0641\u062D\u062A\u0643 \u0628\u0627\u0644\u0643\u0627\u0645\u0644."],
+    ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A \u0623\u0648 \u0645\u062D\u0644\u064A\u061F", "\u0645\u0646 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u0623\u0648 \u0643\u0644\u0645 \u0627\u0644\u062F\u0639\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u064A\u062C\u0647\u0632\u0644\u0643 \u0635\u0641\u062D\u062A\u0643 \u0628\u0627\u0644\u0643\u0627\u0645\u0644."],
     ["\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A\u061F", "\u0627\u0628\u0639\u062A \u0644\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0632\u0631\u0627\u0631 \u0627\u0644\u062F\u0639\u0645 \u0648\u0647\u0646\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u0646\u0641\u0633\u0646\u0627."],
     ["\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0644\u064A \u0641\u064A \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u062D\u0642\u064A\u0642\u064A\u0629\u061F", "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0644\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0644\u064A \u0639\u0644\u064A\u0647\u0627 \u062A\u0642\u064A\u064A\u0645. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0644\u064A \u0644\u064A\u0647\u0627 \u0631\u0627\u0628\u0637 \u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A \u0628\u0646\u0641\u062A\u062D\u0647 \u0645\u0646 \u0645\u0648\u0642\u0639\u0647\u0627."],
     ["\u0639\u0646\u062F\u064A \u0645\u0634\u0643\u0644\u0629 \u0623\u0648 \u0627\u0642\u062A\u0631\u0627\u062D\u061F", "\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0645\u0646 \u0627\u0644\u0632\u0631\u0627\u0631 \u0627\u0644\u0644\u064A \u0641\u0648\u0642\u060C \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647."]
@@ -43516,12 +43908,12 @@ ${lines.join("\n")}
   function SupportPage() {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A", fact: "\u0628\u0646\u0631\u062F \u0628\u0646\u0641\u0633\u0646\u0627", intro: "\u0623\u064A \u0633\u0624\u0627\u0644 \u0639\u0646 MATAM\u060C \u0625\u062D\u0646\u0627 \u0645\u0639\u0627\u0643" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A", fact: "\u0628\u0646\u0631\u062F \u0628\u0646\u0641\u0633\u0646\u0627", intro: "\u0623\u064A \u0633\u0624\u0627\u0644 \u0639\u0646 \u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0625\u062D\u0646\u0627 \u0645\u0639\u0627\u0643" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("a", { className: "mtm-wa", href: WHATSAPP_SUPPORT, target: "_blank", rel: "noopener noreferrer", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F4AC}" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "mtm-wa-main", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0643\u0644\u0645 \u0627\u0644\u062F\u0639\u0645 \u0648\u0627\u062A\u0633\u0627\u0628" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062F\u0639\u0645 \u0641\u0646\u064A \u0645\u0628\u0627\u0634\u0631 \u0645\u0646 \u0641\u0631\u064A\u0642 MATAM \u2014 \u0628\u0646\u0631\u062F \u0628\u0633\u0631\u0639\u0629" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062F\u0639\u0645 \u0641\u0646\u064A \u0645\u0628\u0627\u0634\u0631 \u0645\u0646 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u2014 \u0628\u0646\u0631\u062F \u0628\u0633\u0631\u0639\u0629" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0634\u0627\u062A" })
       ] }),
@@ -43533,19 +43925,19 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F916}" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "mtm-wa-main", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0634\u0627\u062A \u062C\u0648\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A \u0641\u0648\u0631\u064A\u060C \u0648\u0644\u0648 \u0645\u062D\u062A\u0627\u062C \u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A \u0641\u0648\u0631\u064A\u060C \u0648\u0644\u0648 \u0645\u062D\u062A\u0627\u062C \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
-  var WHATSAPP_PARTNER = "https://wa.me/201003381110?text=" + encodeURIComponent("\u0623\u0647\u0644\u0627 \u0645\u0639\u0627\u064A\u0627 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645 \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u0623\u0643\u062A\u0631 \u0639\u0646 \u0634\u0631\u0627\u0643\u0629 \u0627\u0644\u0646\u062C\u0627\u062D \u0645\u0639 MATAM");
+  var WHATSAPP_PARTNER = "https://wa.me/201003381110?text=" + encodeURIComponent("\u0623\u0647\u0644\u0627 \u0645\u0639\u0627\u064A\u0627 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645 \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u0623\u0643\u062A\u0631 \u0639\u0646 \u0634\u0631\u0627\u0643\u0629 \u0627\u0644\u0646\u062C\u0627\u062D \u0645\u0639 \u062D\u0643\u0627\u0648\u064A\u0646\u0627");
   function PartnersPage() {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0639\u0631\u0641 \u0645\u0637\u0639\u0645\u0643", fact: "\u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621", intro: "\u0645\u0637\u0639\u0645\u0643 \u0645\u0648\u062C\u0648\u062F \u0641\u0639\u0644\u0627 \u0641\u064A MATAM" }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0625\u062D\u0646\u0627 \u0645\u064A\u0646", heading: "MATAM \u062F\u0644\u064A\u0644 \u0623\u0643\u0644 \u0645\u0634 \u0634\u0631\u0643\u0629 \u062A\u0648\u0635\u064A\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "MATAM \u0628\u064A\u0639\u0631\u0651\u0641 \u0627\u0644\u0646\u0627\u0633 \u0628\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u062D\u0633\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645. \u0645\u0637\u0639\u0645\u0643 \u0645\u062A\u0633\u062C\u0644 \u0639\u0646\u062F\u0646\u0627 \u0628\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0644\u064A\u0647 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647. \u0625\u062D\u0646\u0627 \u0645\u0634 \u0628\u0646\u0642\u0639\u062F \u0628\u064A\u0646\u0643 \u0648\u0628\u064A\u0646 \u0632\u0628\u0648\u0646\u0643 \u0648\u0628\u0646\u062F\u0648\u0631 \u0639\u0644\u0649 \u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621 \u064A\u0633\u0627\u0639\u062F\u0648\u0646\u0627 \u0646\u0648\u0635\u0644 \u0644\u0646\u0627\u0633 \u0623\u0643\u062A\u0631." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0639\u0631\u0641 \u0645\u0637\u0639\u0645\u0643", fact: "\u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621", intro: "\u0645\u0637\u0639\u0645\u0643 \u0645\u0648\u062C\u0648\u062F \u0641\u0639\u0644\u0627 \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0625\u062D\u0646\u0627 \u0645\u064A\u0646", heading: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u062F\u0644\u064A\u0644 \u0623\u0643\u0644 \u0645\u0634 \u0634\u0631\u0643\u0629 \u062A\u0648\u0635\u064A\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0639\u0631\u0651\u0641 \u0627\u0644\u0646\u0627\u0633 \u0628\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u062D\u0633\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645. \u0645\u0637\u0639\u0645\u0643 \u0645\u062A\u0633\u062C\u0644 \u0639\u0646\u062F\u0646\u0627 \u0628\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0644\u064A\u0647 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647. \u0625\u062D\u0646\u0627 \u0645\u0634 \u0628\u0646\u0642\u0639\u062F \u0628\u064A\u0646\u0643 \u0648\u0628\u064A\u0646 \u0632\u0628\u0648\u0646\u0643 \u0648\u0628\u0646\u062F\u0648\u0631 \u0639\u0644\u0649 \u0634\u0631\u0643\u0627\u0621 \u0646\u062C\u0627\u062D \u0648\u0648\u0633\u0637\u0627\u0621 \u064A\u0633\u0627\u0639\u062F\u0648\u0646\u0627 \u0646\u0648\u0635\u0644 \u0644\u0646\u0627\u0633 \u0623\u0643\u062A\u0631." }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0647\u062A\u0633\u062A\u0641\u064A\u062F \u0625\u064A\u0647", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Yo, { items: [
         "\u0635\u0641\u062D\u0629 \u0628\u0627\u0633\u0645 \u0645\u0637\u0639\u0645\u0643 \u0648\u0639\u0646\u0648\u0627\u0646\u0647 \u0648\u0645\u0646\u0637\u0642\u062A\u0647 \u062C\u0627\u0647\u0632\u0629 \u0645\u0646 \u062F\u0644\u0648\u0642\u062A\u064A.",
         "\u062A\u0631\u0648\u064A\u062C \u0644\u0645\u0637\u0639\u0645\u0643 \u062C\u0648\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0644\u0644\u0646\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u062F\u0648\u0631 \u0639\u0644\u0649 \u0623\u0643\u0644 \u0641\u064A \u0645\u0646\u0637\u0642\u062A\u0647.",
@@ -43556,7 +43948,7 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F4AC}" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "mtm-wa-main", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u062C\u0627\u064A\u0629" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u062C\u0627\u064A\u0629" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
       ] }),
@@ -43596,7 +43988,7 @@ ${lines.join("\n")}
         k: "bank",
         t: "\u062A\u062D\u0648\u064A\u0644 \u0628\u0646\u0643\u064A",
         tag: "\u0631\u0633\u0645\u064A \u0648\u0622\u0645\u0646",
-        d: "\u062D\u0648\u0651\u0644 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0627\u0644\u0628\u0646\u0643\u064A \u0639\u0644\u0649 \u062D\u0633\u0627\u0628 MATAM\u060C \u0648\u0645\u0639\u0627\u0643 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
+        d: "\u062D\u0648\u0651\u0644 \u0645\u0646 \u062D\u0633\u0627\u0628\u0643 \u0627\u0644\u0628\u0646\u0643\u064A \u0639\u0644\u0649 \u062D\u0633\u0627\u0628 \u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0648\u0645\u0639\u0627\u0643 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644.",
         svg: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("svg", { viewBox: "0 0 24 24", width: "30", height: "30", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: "M3 10 12 4l9 6" }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: "M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" })
@@ -43609,9 +44001,9 @@ ${lines.join("\n")}
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-pay-hero", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-pay-orb o1", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-pay-orb o2", "aria-hidden": "true" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-pay-badge", children: "\u0634\u0631\u0627\u0643\u0629 MATAM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-pay-badge", children: "\u0634\u0631\u0627\u0643\u0629 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { children: "\u0627\u062F\u0641\u0639 \u0628\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0644\u064A \u062A\u0631\u064A\u062D\u0643" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: "\u062B\u0644\u0627\u062B \u0637\u0631\u0642 \u0645\u0636\u0645\u0648\u0646\u0629 \u0648\u0633\u0647\u0644\u0629 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642 \u0645\u0639 \u0641\u0631\u064A\u0642 MATAM" })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: "\u062B\u0644\u0627\u062B \u0637\u0631\u0642 \u0645\u0636\u0645\u0648\u0646\u0629 \u0648\u0633\u0647\u0644\u0629 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642 \u0645\u0639 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-pay-trust", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u{1F512} \u0628\u064A\u0627\u0646\u0627\u062A \u0622\u0645\u0646\u0629" }),
@@ -43637,12 +44029,12 @@ ${lines.join("\n")}
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-icon", children: "\u{1F4AC}" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "mtm-wa-main", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0627\u0628\u062F\u0623 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0628\u064A\u0628\u0639\u062A\u0644\u0643 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062F\u0641\u0639" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0628\u0646\u0641\u0633\u0647 \u0648\u0628\u064A\u0628\u0639\u062A\u0644\u0643 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062F\u0641\u0639" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0628\u062F\u0623" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0623\u0645\u0627\u0646", heading: "\u0623\u0633\u0626\u0644\u0629 \u0633\u0631\u064A\u0639\u0629 \u0642\u0628\u0644 \u0645\u0627 \u062A\u062D\u0648\u0651\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-faq", children: [
-        ["\u0623\u062D\u0648\u0651\u0644 \u0644\u0645\u064A\u0646\u061F", "\u0645\u062A\u062D\u0648\u0644\u0634 \u0644\u0623\u064A \u0631\u0642\u0645 \u063A\u064A\u0631 \u0627\u0644\u0644\u064A \u0641\u0631\u064A\u0642 MATAM \u064A\u0628\u0639\u062A\u0647\u0648\u0644\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0646\u0641\u0633\u0647 \u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642."],
+        ["\u0623\u062D\u0648\u0651\u0644 \u0644\u0645\u064A\u0646\u061F", "\u0645\u062A\u062D\u0648\u0644\u0634 \u0644\u0623\u064A \u0631\u0642\u0645 \u063A\u064A\u0631 \u0627\u0644\u0644\u064A \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u064A\u0628\u0639\u062A\u0647\u0648\u0644\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0646\u0641\u0633\u0647 \u0628\u0639\u062F \u0627\u0644\u0627\u062A\u0641\u0627\u0642."],
         ["\u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0628\u064A\u0627\u062E\u062F \u0641\u0644\u0648\u0633\u061F", "\u0644\u0623. \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0634 \u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0623\u064A \u062F\u0641\u0639\u060C \u0648\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0628\u064A\u062A\u0645 \u0628\u0631\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642."],
         ["\u0625\u0632\u0627\u064A \u0623\u062A\u0623\u0643\u062F \u0625\u0646 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u0635\u0644\u061F", "\u0627\u0628\u0639\u062A\u0644\u0646\u0627 \u0625\u064A\u0635\u0627\u0644 \u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0647\u0646\u0623\u0643\u062F \u0644\u0643 \u0639\u0644\u0649 \u0637\u0648\u0644."]
       ].map(([q2, ans]) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("details", { className: "mtm-faq-item", children: [
@@ -43705,7 +44097,7 @@ ${lines.join("\n")}
     const list = RESTAURANTS.filter((r81) => favs[r81.id]);
     const [pick, setPick] = (0, import_react31.useState)(null);
     const link = location.origin + location.pathname;
-    const text = `\u0642\u0627\u0626\u0645\u062A\u064A \u0645\u0646 MATAM:
+    const text = `\u0642\u0627\u0626\u0645\u062A\u064A \u0645\u0646 \u062D\u0643\u0627\u0648\u064A\u0646\u0627:
 ` + list.map((r81, i) => `${i + 1}. ${r81.name} (${areaOf(r81.area).name})`).join("\n") + `
 ${link}`;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
@@ -43833,8 +44225,8 @@ ${link}`;
     const payload = { type: "matamna.join.v1", demo: true, restaurant: name.trim(), area: area.trim(), phone: phone.trim() };
     const finished = ["accepted", "forbidden", "invalid", "conflict", "unavailable"].includes(wake.status);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0644\u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645", heading: "\u0633\u062C\u0651\u0644 \u0645\u0637\u0639\u0645\u0643 \u0641\u064A MATAM", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "MATAM \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644\u060C \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0644\u0623\u0635\u062D\u0627\u0628 \u0627\u0644\u0645\u0637\u0627\u0639\u0645", heading: "\u0633\u062C\u0651\u0644 \u0645\u0637\u0639\u0645\u0643 \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u062F\u064A \u0643\u0644 \u0645\u0637\u0639\u0645 \u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u064A\u0647 \u0628\u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644\u060C \u0648\u0628\u064A\u0633\u062A\u0642\u0628\u0644 \u0637\u0644\u0628\u0627\u062A\u0647 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644." }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Yo, { items: [
           "\u0635\u0641\u062D\u0629 \u062E\u0627\u0635\u0629 \u0628\u0645\u0637\u0639\u0645\u0643: \u0645\u0646\u064A\u0648 \u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631\u060C \u0648\u062A\u0642\u064A\u064A\u0645\u0643 \u0648\u0639\u0646\u0648\u0627\u0646\u0643.",
           "\u0637\u0644\u0628\u0627\u062A \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u0644\u0639\u0645\u064A\u0644 \u0644\u064A\u0643\u060C \u0645\u0646 \u063A\u064A\u0631 \u0648\u0633\u064A\u0637.",
@@ -43862,11 +44254,11 @@ ${link}`;
           ] }),
           !isOwnerUser && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ne2, { variant: "primary", disabled: !ready || demoDone, onClick: () => setDemoDone(true), children: demoDone ? "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0637\u0644\u0628\u0643 (\u062A\u062C\u0631\u0628\u0629)" : "\u0625\u0631\u0633\u0627\u0644 \u0637\u0644\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645" }),
-            demoDone && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u062F\u064A \u0646\u0633\u062E\u0629 \u0639\u0631\u0636 \u0623\u0648\u0644\u0649: \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0628\u064A\u062A\u0633\u062C\u0644 \u0643\u062A\u062C\u0631\u0628\u0629\u060C \u0648\u0641\u0631\u064A\u0642 MATAM \u0628\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0627\u0643 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629." })
+            demoDone && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u062F\u064A \u0646\u0633\u062E\u0629 \u0639\u0631\u0636 \u0623\u0648\u0644\u0649: \u0627\u0644\u062A\u0633\u062C\u064A\u0644 \u0628\u064A\u062A\u0633\u062C\u0644 \u0643\u062A\u062C\u0631\u0628\u0629\u060C \u0648\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0627\u0643 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629." })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0628\u064A\u062C\u0647\u0632 \u0641\u0631\u064A\u0642 MATAM \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0628\u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u062F\u0644\u064A\u0644 \u0648\u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0628\u064A\u062C\u0647\u0632 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0628\u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u062F\u0644\u064A\u0644 \u0648\u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0639\u062F\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 (cairo360.com)\u060C \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "Owner \xB7 HIND OSMAN" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." })
@@ -43892,8 +44284,8 @@ ${link}`;
         RESTAURANTS.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/restaurant/${r81.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RestaurantPage, { r: r81 }) }, r81.id))
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "MATAM\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "MATAM \xB7 Owned by HIND OSMAN" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 Owned by HIND OSMAN" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-tabpad" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChatFab, {}),
