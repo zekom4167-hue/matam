@@ -11227,7 +11227,7 @@
           return radioFragment.firstChild;
         },
         _addItem: function(obj) {
-          var label2 = document.createElement("label"), checked = this._map.hasLayer(obj.layer), input;
+          var label = document.createElement("label"), checked = this._map.hasLayer(obj.layer), input;
           if (obj.overlay) {
             input = document.createElement("input");
             input.type = "checkbox";
@@ -11242,13 +11242,13 @@
           var name = document.createElement("span");
           name.innerHTML = " " + obj.name;
           var holder = document.createElement("span");
-          label2.appendChild(holder);
+          label.appendChild(holder);
           holder.appendChild(input);
           holder.appendChild(name);
           var container = obj.overlay ? this._overlaysList : this._baseLayersList;
-          container.appendChild(label2);
+          container.appendChild(label);
           this._checkDisabledLayers();
-          return label2;
+          return label;
         },
         _onInputClick: function() {
           if (this._preventClick) {
@@ -11462,8 +11462,8 @@
           }
         },
         _updateMetric: function(maxMeters) {
-          var meters = this._getRoundNum(maxMeters), label2 = meters < 1e3 ? meters + " m" : meters / 1e3 + " km";
-          this._updateScale(this._mScale, label2, meters / maxMeters);
+          var meters = this._getRoundNum(maxMeters), label = meters < 1e3 ? meters + " m" : meters / 1e3 + " km";
+          this._updateScale(this._mScale, label, meters / maxMeters);
         },
         _updateImperial: function(maxMeters) {
           var maxFeet = maxMeters * 3.2808399, maxMiles, miles, feet;
@@ -22152,7 +22152,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     gardencity: [30.0369, 31.2308],
     helwan: [29.8419, 31.3342],
     shobra: [30.1022, 31.245],
-    mokattam: [30.0131, 31.3109]
+    mokattam: [30.0131, 31.3109],
+    giza: [30.0131, 31.2089],
+    october: [29.9285, 30.9188],
+    rehab: [30.0615, 31.4913]
   };
   var COORDS = {
     "tashet-tut": [
@@ -22615,7 +22618,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "gardencity", name: "\u062C\u0627\u0631\u062F\u0646 \u0633\u064A\u062A\u064A", blurb: "\u0641\u0646\u0627\u062F\u0642 \u0648\u0645\u0637\u0627\u0639\u0645 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644" },
     { id: "helwan", name: "\u062D\u0644\u0648\u0627\u0646", blurb: "\u062C\u0646\u0648\u0628 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
     { id: "shobra", name: "\u0634\u0628\u0631\u0627", blurb: "\u0634\u0645\u0627\u0644 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
-    { id: "mokattam", name: "\u0627\u0644\u0645\u0642\u0637\u0645", blurb: "\u0623\u0639\u0644\u0649 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" }
+    { id: "mokattam", name: "\u0627\u0644\u0645\u0642\u0637\u0645", blurb: "\u0623\u0639\u0644\u0649 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
+    { id: "giza", name: "\u0627\u0644\u062C\u064A\u0632\u0629", blurb: "\u0645\u064A\u062F\u0627\u0646 \u0627\u0644\u062C\u064A\u0632\u0629 \u0648\u0627\u0644\u0647\u0631\u0645 \u0648\u0641\u064A\u0635\u0644\u060C \u0623\u0643\u0644 \u0634\u0639\u0628\u064A \u0648\u0643\u0628\u064A\u0631" },
+    { id: "october", name: "6 \u0623\u0643\u062A\u0648\u0628\u0631", blurb: "\u0645\u062F\u064A\u0646\u0629 6 \u0623\u0643\u062A\u0648\u0628\u0631 \u0648\u063A\u0631\u0628 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" },
+    { id: "rehab", name: "\u0627\u0644\u0631\u062D\u0627\u0628", blurb: "\u0627\u0644\u0631\u062D\u0627\u0628 \u0648\u0645\u062F\u064A\u0646\u062A\u064A\u060C \u0645\u0637\u0627\u0639\u0645 \u0648\u0643\u0627\u0641\u064A\u0647\u0627\u062A \u0627\u0644\u0643\u0648\u0645\u0628\u0627\u0648\u0646\u062F\u0627\u062A" }
   ];
   var CATS = [
     { id: "general", name: "\u0645\u0637\u0627\u0639\u0645 \u0645\u062A\u0646\u0648\u0639\u0629", icon: "\u{1F37D}\uFE0F", blurb: "\u0645\u0637\u0627\u0639\u0645 \u0645\u0648\u062B\u0642\u0629 \u0628\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360" },
@@ -23887,7 +23893,418 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     { id: "the-backyard", name: "The Backyard", area: "maadi", cat: "general", cuisine: "general", addr: "62 Road 9 - Maadi", price: 0, phone: "01280216728" },
     { id: "dippys", name: "Dippy's", area: "newcairo", cat: "general", cuisine: "general", addr: "Leven Square mall, Compound, New Cairo 1, Cairo Governorate 4740601 - New Cairo", price: 0, phone: "01096612726" },
     { id: "gabys", name: "Gaby's", area: "heliopolis", cat: "general", cuisine: "general", addr: "City Stars, Ground Floor, Phase Two, - Heliopolis", price: 0, phone: "01008542900" },
-    { id: "andiamo-pizza-bar", name: "Andiamo Pizza Bar", area: "heliopolis", cat: "fast", cuisine: "general", addr: "66 Omar Ebn El Khattab St. - Heliopolis", price: 0, phone: "01005509948" }
+    { id: "andiamo-pizza-bar", name: "Andiamo Pizza Bar", area: "heliopolis", cat: "fast", cuisine: "general", addr: "66 Omar Ebn El Khattab St. - Heliopolis", price: 0, phone: "01005509948" },
+    // Cairo360 venues batch 2 (name, address, area, phone/hours where printed)
+    { id: "139-lounge-terrace", name: "139 Lounge & Terrace", area: "giza", cat: "general", cuisine: "general", addr: "Mena House Hotel, 6 Pyramids Road - Giza", price: 0, phone: "0233773222", hours: "12PM-2AM" },
+    { id: "cairoma", name: "CaiRoma", area: "downtown", cat: "general", cuisine: "italian", addr: "19, Yousef El Gendy - Bab El Louk - Downtown", price: 0, phone: "0223923228" },
+    { id: "tenaya-riverside-dining", name: "Tenaya Riverside Dining", area: "maadi", cat: "general", cuisine: "general", addr: "1, Corniche Al-Maadi, Cairo, Egypt Near Maadi Sporting & Yacht Club", price: 0, phone: "01204377770", hours: "09:00" },
+    { id: "20-grams-specialty-coffee-bar", name: "20 Grams Specialty Coffee Bar", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "Garden 8 Mall, Salah El Din Abdel Karim, New Cairo 1", price: 0, phone: "01000097881" },
+    { id: "24k-bar-restaurant", name: "24K Bar & Restaurant", area: "heliopolis", cat: "general", cuisine: "international", addr: "25 Al Ahram St., Korba - Heliopolis", price: 0, phone: "01224330990", hours: "18:30" },
+    { id: "3-diner", name: "3 Diner", area: "newcairo", cat: "fast", cuisine: "fast-food", addr: "The Drive by The Waterway, New Cairo 3", price: 0, phone: "01032916693" },
+    { id: "30-north", name: "30 North", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Capital Business Park, First Al Sheikh Zayed - 6th of October City", price: 0, phone: "01203823030" },
+    { id: "302labs-coworking-space", name: "302Labs Coworking Space", area: "nasr", cat: "general", cuisine: "general", addr: "7th Wahran St., 2nd right from KFC Eltayaran, Nasr City", price: 0, phone: "01204222265", hours: "00:00" },
+    { id: "360-revolving-restaurant", name: "360 Revolving Restaurant", area: "zamalek", cat: "general", cuisine: "international", addr: "The Cairo Tower, El Hadeka El Zahreya St. - Zamalek", price: 0, phone: "0227365112", hours: "1pm - 11pm" },
+    { id: "3al-ahwa", name: "3al Ahwa", area: "dokki", cat: "cafe", cuisine: "shisha", addr: "5 Amer St. (off El Messaha Sq.) - Dokki", price: 0, phone: "0233826070", hours: "10AM-2AM" },
+    { id: "8back-burgers", name: "8Back Burgers", area: "heliopolis", cat: "fast", cuisine: "burgers", addr: "Omar Ibn El Khattab ST., in front of Tivioli garden - Heliopolis", price: 0, phone: "0" },
+    { id: "9-pyramids-lounge", name: "9 Pyramids Lounge", area: "giza", cat: "oriental", cuisine: "oriental", addr: "Nazlet El-Semman, Al Haram - Giza", price: 0, phone: "01110788866", hours: "09:00" },
+    { id: "9-share3-adly", name: "9 Share3 Adly", area: "downtown", cat: "general", cuisine: "general", addr: "9 Adly Street, Downtown Cairo", price: 0, phone: "01119147401", hours: "09:00" },
+    { id: "99-restaurant-lounge", name: "99 Restaurant & Lounge", area: "october", cat: "general", cuisine: "international", addr: "Next to El Nada Compound - Cairo", price: 0, phone: "01206777781" },
+    { id: "lamericaine", name: "\xC0 L\u2019Americaine", area: "downtown", cat: "general", cuisine: "general", addr: "19, 26th of July Corridor, Marouf, Qasr El Nil - Downtown", price: 0, phone: "0225745344" },
+    { id: "aal-khafeef", name: "Aal Khafeef", area: "nasr", cat: "fast", cuisine: "fast-food", addr: "5A El Shark Lel Ta'meen Bldgs. - Nasr City", price: 0, phone: "01118844110" },
+    { id: "abbys-kitchen", name: "Abby\u2019s Kitchen", area: "october", cat: "general", cuisine: "general", addr: "Delivery-only in Sheikh Zayed and October - 6th of October City", price: 0, phone: "1003200003", hours: "13:00" },
+    { id: "abdel-rahim-koueider", name: "Abdel Rahim Koueider", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "71 Street 9 - Maadi", price: 0, phone: "023806103", hours: "9AM to Midnight" },
+    { id: "abdel-rahim-koueider-2", name: "Abdel Rahim Koueider", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "18 Abbas El Akkad Street - Nasr City", price: 0, phone: "026708414", hours: "9AM to 1AM" },
+    { id: "abdel-rahim-koueider-3", name: "Abdel Rahim Koueider", area: "downtown", cat: "cafe", cuisine: "bakeries-patisseries", addr: "42 Talaat Harb St. - Downtown", price: 0, phone: "0225755189", hours: "9am - 1am" },
+    { id: "abdou-kofta", name: "Abdou Kofta", area: "mohandessin", cat: "oriental", cuisine: "egyptian", addr: "75 Mohy El Din Abul Ezz St. - Mohandiseen", price: 0, phone: "0237626948", hours: "10am - 4am" },
+    { id: "abdou-kofta-2", name: "Abdou Kofta", area: "nasr", cat: "oriental", cuisine: "egyptian", addr: "85 Hafez Ramadan St. - Nasr City", price: 0, phone: "0222728524", hours: "10am - 2am" },
+    { id: "abo-ammar-el-soury", name: "Abo Ammar El Soury", area: "mohandessin", cat: "oriental", cuisine: "syrian", addr: "8 Syria St. - Mohandiseen", price: 0, phone: "0233360887" },
+    { id: "abo-ramez-el-soury", name: "Abo Ramez El Soury", area: "dokki", cat: "oriental", cuisine: "syrian", addr: "62 Mossadak St. - Dokki", price: 0, phone: "01011591119" },
+    { id: "abo-youssef-el-soory", name: "Abo Youssef El Soory", area: "mohandessin", cat: "oriental", cuisine: "oriental", addr: "24 Hegaz St, (off Syria St.), - Mohandiseen", price: 0, phone: "0233452545", hours: "9AM-4AM" },
+    { id: "abou-heidar", name: "Abou Heidar", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "13 Sekket Soliman Pasha St., Roxy - Heliopolis", price: 0, phone: "0222570871" },
+    { id: "abou-laila", name: "Abou Laila", area: "heliopolis", cat: "cafe", cuisine: "juice-shops", addr: "113 El Nozha St. - Heliopolis", price: 0, phone: "0226374001" },
+    { id: "abou-mazen-2", name: "Abou Mazen", area: "mohandessin", cat: "general", cuisine: "international", addr: "71 Gamaet El Dowel Street - Mohandiseen", price: 0, phone: "0233363931" },
+    { id: "abou-shakra-5", name: "Abou Shakra", area: "mohandessin", cat: "oriental", cuisine: "egyptian", addr: "17 Gamaet El Dewal El Arabeya St. - Mohandiseen", price: 0, phone: "0233444767", hours: "noon - 2am" },
+    { id: "abu-khaled", name: "Abu Khaled", area: "october", cat: "oriental", cuisine: "egyptian", addr: "District 5, Golden Mall - Vodafone Square - 6th of October City", price: 0, phone: "01100120244", hours: "12:00 PM" },
+    { id: "adams-caf", name: "Adams Caf\xE9", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "3 Sakr Koreish Bldgs., - Heliopolis", price: 0, phone: "0222663088", hours: "10am- 2am" },
+    { id: "afandina-corner", name: "Afandina Corner", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Sheraton Dreamland Hotel & Conference Center - Cairo", price: 0, phone: "0238595000", hours: "24hrs." },
+    { id: "africano-2", name: "Africano", area: "zayed", cat: "general", cuisine: "general", addr: "Al Rabwa Rd. - Sheikh Zayed", price: 0, phone: "0235858256" },
+    { id: "ahwa-bustan", name: "Ahwa Bustan", area: "downtown", cat: "cafe", cuisine: "shisha", addr: "Bustan Street - Downtown", price: 0, phone: "0223924959" },
+    { id: "ahwak-salon-de-th", name: "Ahwak Salon de Th\xE9", area: "zamalek", cat: "general", cuisine: "general", addr: "10 Zakareya Rizk Street - Zamalek", price: 0, phone: "0227359509" },
+    { id: "ahwet-el-maalem", name: "Ahwet El Ma\u2019alem", area: "mohandessin", cat: "cafe", cuisine: "shisha", addr: "5 Othman Ibn Affan Street - Mohandiseen", price: 0, phone: "0233452142", hours: "10:00 am to 02:00 am" },
+    { id: "ahwet-el-sawaisa", name: "Ahwet El Sawaisa", area: "heliopolis", cat: "cafe", cuisine: "shisha", addr: "5 El Thawra Street - Heliopolis", price: 0, phone: "0224152744" },
+    { id: "al-ahwa", name: "Al Ahwa", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "2 Taha Hussein St. - Zamalek", price: 0, phone: "01091884199", hours: "10AM-3AM" },
+    { id: "al-baik-3", name: "Al Baik", area: "giza", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Merak Center, 158 El Haram St. - Giza", price: 0, phone: "0237719910", hours: "10am - 3am" },
+    { id: "al-bank", name: "Al Bank", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Diamond Mall - Cairo", price: 0, phone: "0238370598", hours: "10am - 3am" },
+    { id: "al-dayaa-2", name: "Al Dayaa", area: "maadi", cat: "oriental", cuisine: "lebanese", addr: "33 Road 231 - Maadi", price: 0, phone: "01020020400", hours: "10am - 12pm" },
+    { id: "al-faqeer", name: "Al Faqeer", area: "giza", cat: "oriental", cuisine: "egyptian", addr: "366 Faisal St. - Giza", price: 0, phone: "0235855248" },
+    { id: "al-jinani", name: "Al Jinani", area: "october", cat: "oriental", cuisine: "syrian", addr: "Ali-din Mall, in front of El Hussary mosque, 6th of October. - Cairo", price: 0, phone: "01202367712" },
+    { id: "al-khan", name: "Al Khan", area: "maadi", cat: "general", cuisine: "moroccan", addr: "Armada Boat - Maadi", price: 0, phone: "0225283562", hours: "10am - 2am" },
+    { id: "al-khawaga-carlos", name: "Al Khawaga Carlos", area: "maadi", cat: "general", cuisine: "international", addr: "22 9 Street, Mady El Khabiry El Sharkaia, El Maadi, Egypt Cairo, Egypt", price: 0, phone: "01001911792", hours: "10:00" },
+    { id: "elmadina-elmonawara", name: "ElMadina ElMonawara", area: "maadi", cat: "cafe", cuisine: "dairy-ice-cream", addr: "7/1, El Laselky St., New Maadi", price: 0, phone: "0225169311", hours: "8 AM - 2 AM" },
+    { id: "al-mousa-pastry", name: "Al Mousa Pastry", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "58 Zaker Hussein St. - Nasr City", price: 0, phone: "0224050315", hours: "9am - midnight" },
+    { id: "al-mousa-pastry-2", name: "Al Mousa Pastry", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "El Benyan Mall - Heliopolis", price: 0, phone: "0222576776", hours: "9am - midnight" },
+    { id: "al-nahar-drama", name: "Al Nahar Drama", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "al-ouda", name: "Al Ouda", area: "nasr", cat: "oriental", cuisine: "oriental", addr: "Corner of Abdel Rahman El Rifaey St. & Ahmed El Saify St. - Nasr City", price: 0, phone: "0222746431" },
+    { id: "al-rowda", name: "Al Rowda", area: "heliopolis", cat: "oriental", cuisine: "egyptian", addr: "62 Hegaz St. - Heliopolis", price: 0, phone: "0226371381", hours: "12PM-12AM" },
+    { id: "al-rubayyat", name: "Al Rubayyat", area: "giza", cat: "general", cuisine: "international", addr: "Mena House Oberoi - Giza", price: 0, phone: "0233773222", hours: "7:30pm - 10:45pm" },
+    { id: "al-samadi", name: "Al Samadi", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "93, Road Nine - Maadi", price: 0, phone: "0223585432", hours: "9am - 1am" },
+    { id: "al-samadi-2", name: "Al Samadi", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "47 El Batal Ahmed Abdel Aziz St. - Mohandiseen", price: 0, phone: "0233023074", hours: "9am - 2am" },
+    { id: "al-samadi-3", name: "Al Samadi", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "6a Ismail Mohamed St. - Zamalek", price: 0, phone: "0227381770", hours: "9am - 1am" },
+    { id: "al-samadi-4", name: "Al Samadi", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "11 Abbas El Akkad St. - Nasr City", price: 0, phone: "0222630352", hours: "9am - 2am" },
+    { id: "al-samadi-5", name: "Al Samadi", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "44 El Hegaz St. - Heliopolis", price: 0, phone: "0226388459", hours: "9am - 1am" },
+    { id: "al-shorfa", name: "Al Shorfa", area: "giza", cat: "general", cuisine: "international", addr: "Pyramids Park Resort Cairo - Giza", price: 0, phone: "0238388300", hours: "6:30am - 11am / 6pm - 11pm" },
+    { id: "alain-le-n-tre", name: "Alain Le N\xF4tre", area: "zayed", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Meeting Point - Sheikh Zayed", price: 0, phone: "0238508934", hours: "noon - 2am" },
+    { id: "alamos-lounge", name: "Alamo\u2019s Lounge", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Hamdy Lada Bldg. , 2nd Floor - Heliopolis", price: 0, phone: "0226212286", hours: "10am - 2am" },
+    { id: "alex", name: "Alex", area: "mokattam", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Road 9 - Mokattam", price: 0, phone: "0225058273", hours: "10am - 2am" },
+    { id: "alex-2", name: "Alex", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "32 Hafez Ramadan St. - Nasr City", price: 0, phone: "0226717515", hours: "9am - 2am" },
+    { id: "alex-top", name: "Alex Top", area: "zamalek", cat: "oriental", cuisine: "egyptian", addr: "2 Dr. Taha Hussein St - Zamalek", price: 0, phone: "0227357601" },
+    { id: "alex-3", name: "Alex", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "76 El Montazah St. - Heliopolis", price: 0, phone: "0226397002", hours: "10am - 2am" },
+    { id: "alhayat-ii", name: "Alhayat II", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "allora-gelateria", name: "Allora Gelateria", area: "maadi", cat: "cafe", cuisine: "dairy-ice-cream", addr: "75 Road 9 - Maadi", price: 0, phone: "0223806661", hours: "9AM-midnight" },
+    { id: "almasriya", name: "Almasriya", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "almer-a", name: "Almer\xEDa", area: "downtown", cat: "general", cuisine: "general", addr: "24 Talaat Harb, Cairo - Downtown", price: 0, phone: "201098580965", hours: "10:00" },
+    { id: "alnahar", name: "Alnahar", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "anas-al-demashky", name: "Anas Al Demashky", area: "nasr", cat: "oriental", cuisine: "syrian", addr: "6 El Emdad & El Tamween Buildings - Nasr City", price: 0, phone: "0223052352", hours: "9AM - 2AM" },
+    { id: "andiamo-pizza-bar-2", name: "Andiamo Pizza Bar", area: "newcairo", cat: "general", cuisine: "italian", addr: "Lake House, New Cairo", price: 0, phone: "01063323333" },
+    { id: "andiamo-pizza-garden-bar", name: "Andiamo Pizza Garden & Bar", area: "zayed", cat: "fast", cuisine: "general", addr: "Guezira Plaza - Sheikh Zayed", price: 0, phone: "01003522666", hours: "13:00" },
+    { id: "andrea", name: "Andrea", area: "maadi", cat: "oriental", cuisine: "egyptian", addr: "Aboard the Memphis Boat, Maadi Corniche", price: 0, phone: "0225265883" },
+    { id: "andrea-maryoutteya", name: "Andrea Maryoutteya", area: "giza", cat: "oriental", cuisine: "egyptian", addr: "59 El Maryoutteya St., Kerdasa Rd. - Giza", price: 0, phone: "0233831133", hours: "noon - midnight" },
+    { id: "andrea-mokattam", name: "Andrea Mokattam", area: "mokattam", cat: "oriental", cuisine: "egyptian", addr: "Road 52 - Mokattam", price: 0, phone: "01227888465", hours: "noon - 2am" },
+    { id: "andrea-2", name: "Andrea", area: "giza", cat: "oriental", cuisine: "egyptian", addr: "60 Marioteya Road (Faisal side) - Giza", price: 0, phone: "0233831133" },
+    { id: "angelica-dessert-bar", name: "Angelica Dessert Bar", area: "maadi", cat: "dessert", cuisine: "bakeries-patisseries", addr: "77 Road 9 - Maadi", price: 0, phone: "01208669162" },
+    { id: "angies-place", name: "Angie\u2019s Place", area: "newcairo", cat: "general", cuisine: "international", addr: "The Spot Mall in front of AUC, Gate 4, New Cairo", price: 0, phone: "01006657705" },
+    { id: "antar-el-kababgy", name: "Antar El Kababgy", area: "dokki", cat: "fast", cuisine: "fast-food", addr: "25 Dokki St.", price: 0, phone: "0237603961" },
+    { id: "antique-khana", name: "Antique Khana", area: "zamalek", cat: "general", cuisine: "international", addr: "8 Brazil St. - Zamalek", price: 0, phone: "01222168458" },
+    { id: "applebees", name: "Applebee\u2019s", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "Citystars, Phase 1 Floor 5, Omar Ibn Khattab St. - Heliopolis", price: 0, phone: "0224801980" },
+    { id: "arabiata-el-shabrawy-4", name: "Arabiata El Shabrawy", area: "nasr", cat: "fast", cuisine: "fast-food", addr: "1 Zaker Hussein St. - Nasr City", price: 0, phone: "16919", hours: "24hrs." },
+    { id: "arabiata-el-shabrawy-5", name: "Arabiata El Shabrawy", area: "rehab", cat: "fast", cuisine: "fast-food", addr: "Al Rehab City , Food Court", price: 0, phone: "0226921919", hours: "24hrs." },
+    { id: "arabica", name: "Arabica", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "20, El Marashly St. - Zamalek", price: 0, phone: "0227365982", hours: "10AM - 2AM" },
+    { id: "arigato-sushi-grill", name: "Arigato Sushi & Grill", area: "zamalek", cat: "general", cuisine: "asian", addr: "22a Taha Hussein, Abu Al Feda, Zamalek, Cairo", price: 0, phone: "16264", hours: "12:00" },
+    { id: "armando", name: "Armando", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "29 Ahmed Tayseer St., - Heliopolis", price: 0, phone: "0224157681", hours: "8:30am - 2am" },
+    { id: "around-the-corner", name: "Around the Corner", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "32 Road 7 - Maadi", price: 0, phone: "0223585829", hours: "9AM-midnight" },
+    { id: "arrous-el-nil", name: "Arrous El Nil", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "Sheraton Cairo Hotel, Towers & Casino, El Galaa Sq. - Dokki", price: 0, phone: "0233369800", hours: "6am - midnight" },
+    { id: "arzaq", name: "Arzaq", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "13 El Somal St. - Heliopolis", price: 0, phone: "0224189219" },
+    { id: "asmak-al-sherif", name: "Asmak Al-Sherif", area: "heliopolis", cat: "seafood", cuisine: "seafood", addr: "42 Anqara St., Masaken Sheraton - Heliopolis", price: 0, phone: "0222677458", hours: "10AM-midnight" },
+    { id: "asmak", name: "Asmak", area: "october", cat: "general", cuisine: "general", addr: "The 16th District, Mazar Mall - 6th of October City", price: 0, phone: "01011110290", hours: "11:00" },
+    { id: "atlantis", name: "Atlantis", area: "october", cat: "general", cuisine: "international", addr: "74 Abdel Aziz Al Seoud St. - Cairo", price: 0, phone: "01200000761", hours: "10AM-2AM" },
+    { id: "atrium-lounge", name: "Atrium Lounge", area: "downtown", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Cairo Conrad Hotel, 1191 Corniche El Nil - Downtown", price: 0, phone: "0225808000", hours: "7AM - 2AM" },
+    { id: "attia-foul-cart", name: "Attia Foul Cart", area: "maadi", cat: "oriental", cuisine: "egyptian", addr: "Road 250, beside Grand Mall - Maadi", price: 0, phone: "01117896501" },
+    { id: "auntie-annes", name: "Auntie Anne\u2019s", area: "maadi", cat: "fast", cuisine: "fast-food", addr: "Inside Courtyard Maadi", price: 0, phone: "16629" },
+    { id: "auntie-annes-2", name: "Auntie Anne\u2019s", area: "newcairo", cat: "general", cuisine: "general", addr: "Inside Cairo Festival City Mall - New Cairo", price: 0, phone: "16629" },
+    { id: "auntie-annes-3", name: "Auntie Anne\u2019s", area: "october", cat: "general", cuisine: "general", addr: "Americana Plaza - Cairo", price: 0, phone: "16629" },
+    { id: "auntie-annes-4", name: "Auntie Anne\u2019s", area: "downtown", cat: "general", cuisine: "general", addr: "Inside Nile City Towers - Downtown", price: 0, phone: "16629" },
+    { id: "auntie-annes-5", name: "Auntie Anne\u2019s", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "City Stars, Phase 2 - Heliopolis", price: 0, phone: "16629" },
+    { id: "auntie-loulou", name: "Auntie LouLou", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Mall of Arabia, Juhayna Square - Cairo", price: 0, phone: "0127000206", hours: "9AM - 12AM" },
+    { id: "auntie-loulou-2", name: "Auntie LouLou", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "11 Ahmed Heshmat St. - Zamalek", price: 0, phone: "0227352514", hours: "9AM-midnight" },
+    { id: "auntie-loulou-3", name: "Auntie LouLou", area: "maadi", cat: "general", cuisine: "general", addr: "49, Road Nine - Maadi", price: 0, phone: "0227508940" },
+    { id: "aura", name: "Aura", area: "giza", cat: "oriental", cuisine: "lebanese", addr: "Four Seasons Hotel Cairo at The First Residence - Giza", price: 0, phone: "0235731212", hours: "11:30am - midnight" },
+    { id: "avatar-caf", name: "Avatar Caf\xE9", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "15a Al Shahid Basem Al Katib - Dokki", price: 0, phone: "0227602510", hours: "9AM - 3AM" },
+    { id: "awel-saaa", name: "Awel Saa\u2019a", area: "zamalek", cat: "oriental", cuisine: "egyptian", addr: "3 Ismael Mohamed - Zamalek", price: 0, phone: "0227355328" },
+    { id: "awlad-tata", name: "Awlad Ta\u2019ta\u2019", area: "maadi", cat: "seafood", cuisine: "seafood", addr: "21 Nasr St. (Intersection of Rd. 263) - Maadi", price: 0, phone: "0225171728" },
+    { id: "awlad-tata-2", name: "Awlad Ta\u2019ta\u2019", area: "helwan", cat: "seafood", cuisine: "seafood", addr: "42 Ragheb St. - Helwan", price: 0, phone: "0225542041" },
+    { id: "awlad-tata-3", name: "Awlad Ta\u2019ta\u2019", area: "nasr", cat: "seafood", cuisine: "seafood", addr: "37, Mostafa El-Nahas St. - Nasr City", price: 0, phone: "026706785" },
+    { id: "ayadina-2", name: "Ayadina", area: "newcairo", cat: "oriental", cuisine: "lebanese", addr: "Point 90 Mall, New Cairo", price: 0, phone: "01023331599" },
+    { id: "ayadina-3", name: "Ayadina", area: "october", cat: "oriental", cuisine: "lebanese", addr: "THE PARK, Mall of Arabia - Cairo", price: 0, phone: "01015211222", hours: "11:00" },
+    { id: "b-yard", name: "B Yard", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "Moustafa Kamel Axis, First Settlement - New Cairo", price: 0, phone: "01004177709", hours: "00:00" },
+    { id: "baalbak", name: "Baalbak", area: "nasr", cat: "oriental", cuisine: "lebanese", addr: "Sonesta Hotel Tower & Casino Cairo - Nasr City", price: 0, phone: "0222628111", hours: "7PM-1:30AM" },
+    { id: "bab-al-qasr", name: "Bab Al Qasr", area: "newcairo", cat: "general", cuisine: "general", addr: "Royal Maxim Kempinski Hotel, First Settlement - New Cairo", price: 0, phone: "23899000" },
+    { id: "bab-el-nil", name: "Bab El Nil", area: "downtown", cat: "oriental", cuisine: "oriental", addr: "Fairmont Nile City, 2005 B, Corniche El Nil, Ramlet Beaulac - Downtown", price: 0, phone: "0224619494", hours: "11:00" },
+    { id: "bab-tooma-2", name: "Bab Tooma", area: "heliopolis", cat: "oriental", cuisine: "syrian", addr: "95 Omar Ibn El Khattab Street, Almaza - Heliopolis", price: 0, phone: "01024288777" },
+    { id: "bab-tooma-3", name: "Bab Tooma", area: "october", cat: "general", cuisine: "general", addr: "6 of october - Capital Business park - Cairo", price: 0, phone: "01000291817" },
+    { id: "babbos-eats", name: "Babbo\u2019s Eats", area: "downtown", cat: "general", cuisine: "general", addr: "Babbo's Eats, The Factory, Al Nabrawi, Marouf, Downtown Cairo, Egypt", price: 0, phone: "01092661144", hours: "17:00" },
+    { id: "bahia-restaurant-bahia-el-nil", name: "Bahia Restaurant \u2013 Bahia el-Nil", area: "giza", cat: "general", cuisine: "general", addr: "Nile Corniche, Dokki, - Giza", price: 0, phone: "01050094206", hours: "10:00" },
+    { id: "baladi", name: "Baladi", area: "newcairo", cat: "general", cuisine: "general", addr: "Dusit Thani Lake View, 90 South Street, New Cairo 1", price: 0, phone: "0226140081", hours: "07:00" },
+    { id: "bambo-caf", name: "Bambo Caf\xE9", area: "mokattam", cat: "cafe", cuisine: "general", addr: "Road 90 (opposite the fountain) - Mokattam", price: 0, phone: "0225079991" },
+    { id: "baogr", name: "Baogr", area: "heliopolis", cat: "general", cuisine: "general", addr: "102 B Al Thawra Almaza Heliopolis", price: 0, phone: "01220999051", hours: "12:00" },
+    { id: "bardo-clubhouse", name: "Bardo Clubhouse", area: "maadi", cat: "general", cuisine: "general", addr: "2, Road 12 - Maadi", price: 0, phone: "000", hours: "09:00" },
+    { id: "barns-egypt", name: "Barn\u2019s Egypt", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Nasr City\u2019s Citystars mall", price: 0, phone: "0" },
+    { id: "barocco-lounge", name: "Barocco Lounge", area: "giza", cat: "oriental", cuisine: "egyptian", addr: "25 El Esraa Street, Off Lebanon Street - Giza", price: 0, phone: "0233052739", hours: "Mon-Sun 8am-2am" },
+    { id: "baron-bistro", name: "Baron Bistro", area: "heliopolis", cat: "general", cuisine: "general", addr: "Baron Hotel Cairo, Heliopolis, Al Qahirah, Egypt", price: 0, phone: "0" },
+    { id: "baron-pastry-shop", name: "Baron Pastry Shop", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Baron Hotel Heliopolis", price: 0, phone: "0222915757", hours: "7am - 11pm" },
+    { id: "barranco", name: "Barranco", area: "october", cat: "general", cuisine: "international", addr: "Cairo - Alexandria Desert Rd, Al Giza Desert, Giza", price: 0, phone: "01208445555", hours: "18:00" },
+    { id: "bascota", name: "Bascota", area: "newcairo", cat: "general", cuisine: "general", addr: "Maison 69, Garden 8, Salah El Din Abdel Karim, New Cairo 1", price: 0, phone: "0" },
+    { id: "basillis-town-lounge", name: "Basilli\u2019s Town Lounge", area: "downtown", cat: "cafe", cuisine: "coffee-places", addr: "61 El Falaky St. - Downtown", price: 0, phone: "01277008626", hours: "11AM - 2AM" },
+    { id: "baskin-robbins", name: "Baskin Robbins", area: "mohandessin", cat: "cafe", cuisine: "dairy-ice-cream", addr: "47, El Batal Ahmed Abdel Aziz St. - Mohandiseen", price: 0, phone: "0233026780" },
+    { id: "baskin-robbins-2", name: "Baskin Robbins", area: "nasr", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Atteya El Sawalhy St., ext Of Makram Ebaid St. - Nasr City", price: 0, phone: "0222760380" },
+    { id: "baskin-robbins-3", name: "Baskin Robbins", area: "maadi", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Inside Maadi City Centre/Carrefour", price: 0, phone: "0225204418", hours: "10AM-11PM" },
+    { id: "basmatio", name: "Basmatio", area: "nasr", cat: "fast", cuisine: "fast-food", addr: "54 Mostafa El Nahhas st. - Nasr City", price: 0, phone: "16400", hours: "11 AM - 1AM" },
+    { id: "batates-and-zalabya", name: "Batates and Zalabya", area: "zayed", cat: "general", cuisine: "general", addr: "Hyper One Supermarket - Sheikh Zayed", price: 0, phone: "01090015808", hours: "9AM-2AM" },
+    { id: "batates-and-zalabya-2", name: "Batates and Zalabya", area: "october", cat: "general", cuisine: "general", addr: "Mall of Arabia, Food Court 2, Gate 2, Juhayna Square - Cairo", price: 0, phone: "01022268550", hours: "9AM-2AM" },
+    { id: "batates-and-zalabya-3", name: "Batates and Zalabya", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Corner of 26th of July St. and Shagaret El Dor St. - Zamalek", price: 0, phone: "01227774895" },
+    { id: "battaw", name: "Battaw", area: "heliopolis", cat: "oriental", cuisine: "egyptian", addr: "120 El Mergahny Street - Heliopolis", price: 0, phone: "0", hours: "14:00" },
+    { id: "b-xters-artisanal-bakery-caf", name: "B\xE4xters Artisanal Bakery & Caf\xE9", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "O1, New Cairo 1, Cairo Governorate 4740310", price: 0, phone: "01286749295" },
+    { id: "bayouki-rotisserie", name: "Bayouki Rotisserie", area: "newcairo", cat: "general", cuisine: "international", addr: "New Cairo, The Drive by the Waterway", price: 0, phone: "0225170672", hours: "12:00" },
+    { id: "be-a-a", name: "be A\xC7A\xCD", area: "heliopolis", cat: "healthy", cuisine: "vegetarian", addr: "The Padel Zone, Almazah, Heliopolis", price: 0, phone: "01208589777" },
+    { id: "be-good-to-you", name: "Be Good To You", area: "october", cat: "healthy", cuisine: "vegetarian", addr: "Capital Business Park - 6th of October City", price: 0, phone: "01280850607", hours: "09:00" },
+    { id: "be-good-to-you-2", name: "Be Good To You", area: "newcairo", cat: "healthy", cuisine: "vegetarian", addr: "Katameya Heights Tennis Club, Ring Road, 5th Compound - New Cairo", price: 0, phone: "01280850607", hours: "09:00" },
+    { id: "beanos", name: "Beano\u2019s", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "73, Road Nine - Maadi", price: 0, phone: "0223594587", hours: "24hrs." },
+    { id: "beanos-2", name: "Beano\u2019s", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "192 El Nil St. - Mohandiseen", price: 0, phone: "0237769844", hours: "7:30am - 9pm" },
+    { id: "beanos-3", name: "Beano\u2019s", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "8 El Sheikh El Marsafy Sq. - Zamalek", price: 0, phone: "0227350576", hours: "7am - 1am" },
+    { id: "beanos-4", name: "Beano\u2019s", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "37 Abbas El Akkad St. - Nasr City", price: 0, phone: "19414", hours: "7am - 3am" },
+    { id: "beanos-5", name: "Beano\u2019s", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "British University in Egypt (BUE) - New Cairo", price: 0, phone: "19414", hours: "7am - 5pm" },
+    { id: "beanos-6", name: "Beano\u2019s", area: "giza", cat: "cafe", cuisine: "coffee-places", addr: "9 Ibn Arhab St. - Giza", price: 0, phone: "0237769844", hours: "8am - 1am" },
+    { id: "beanos-7", name: "Beano\u2019s", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Gate 22, Mall of Arabia, Juhayna Square - Cairo", price: 0, phone: "0112612660", hours: "10AM - midnight" },
+    { id: "beanos-8", name: "Beano\u2019s", area: "downtown", cat: "cafe", cuisine: "coffee-places", addr: "49 El Falaky St. ( off Mohamed Mahmoud St. ) - Downtown", price: 0, phone: "0227922328", hours: "7am - 1am" },
+    { id: "beanos-9", name: "Beano\u2019s", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "15 Baghdad St., El Korba - Heliopolis", price: 0, phone: "0226903484", hours: "24hrs." },
+    { id: "beans-pies-and-cookies", name: "Beans, Pies and Cookies", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Tivoli Dome, Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "223806665", hours: "10 AM - 12PM" },
+    { id: "beau-jardin", name: "Beau Jardin", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "64 Lebanon St., - Mohandiseen", price: 0, phone: "01282450476", hours: "10am - 3am" },
+    { id: "bedouin-tent", name: "Bedouin Tent", area: "giza", cat: "cafe", cuisine: "coffee-places", addr: "Grand Pyramids Hotel - Giza", price: 0, phone: "0233881883", hours: "noon - midnight" },
+    { id: "beit-el-ezz", name: "Beit El Ezz", area: "october", cat: "oriental", cuisine: "lebanese", addr: "Mall of Egypt - Cairo", price: 0, phone: "01027326000", hours: "10:00" },
+    { id: "bel-gelato", name: "Bel Gelato", area: "heliopolis", cat: "dessert", cuisine: "dairy-ice-cream", addr: "128 El Merghany St., Heliopolis", price: 0, phone: "01211866705", hours: "12PM - 1AM" },
+    { id: "bella-figura", name: "Bella Figura", area: "maadi", cat: "general", cuisine: "italian", addr: "85 Mostafa Kamel St. - Maadi", price: 0, phone: "0227515333", hours: "15:00" },
+    { id: "bella-vita", name: "Bella Vita", area: "zamalek", cat: "general", cuisine: "general", addr: "33 Abu El Feda St - Zamalek", price: 0, phone: "01028209292", hours: "9am - 2pm" },
+    { id: "bells", name: "Bell\u2019s", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "12 Mostafa Kamel St. - Maadi", price: 0, phone: "01093077077", hours: "08:00" },
+    { id: "beymen-caf", name: "Beymen Caf\xE9", area: "gardencity", cat: "cafe", cuisine: "coffee-places", addr: "Four Seasons Hotel Cairo at Nile Plaza, 1089 Corniche El Nil - Garden City", price: 0, phone: "0227926679", hours: "10am - 11pm" },
+    { id: "bian-cafe", name: "Bian Cafe", area: "mohandessin", cat: "cafe", cuisine: "general", addr: "6 El Gazaer St., from Gamaet el Dowal St. behind Atlas Hotel, Mohandseen - Mohandiseen", price: 0, phone: "01112506814", hours: "11AM - 11PM" },
+    { id: "bibas-restaurant", name: "Biba\u2019s Restaurant", area: "october", cat: "general", cuisine: "international", addr: "Movenpick Hotel Cairo-Media City", price: 0, phone: "0238555001", hours: "24hrs." },
+    { id: "big-bites", name: "Big Bites", area: "maadi", cat: "general", cuisine: "general", addr: "16 Road 233 - Maadi", price: 0, phone: "01017466622", hours: "9AM - 10PM" },
+    { id: "bikya", name: "Bikya", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "23 Dr Zaki Hassan St. - Nasr City", price: 0, phone: "0224046688", hours: "11 AM - 11 PM" },
+    { id: "blaze", name: "Blaze", area: "mohandessin", cat: "general", cuisine: "international", addr: "1 El Sawra Square - Mohandiseen", price: 0, phone: "01000987633" },
+    { id: "blaze-mall-of-arabia", name: "Blaze Mall of Arabia", area: "zayed", cat: "general", cuisine: "general", addr: "Mall Of Arabia The Park extension - Gate 9 cairo - Sheikh Zayed", price: 0, phone: "0216267", hours: "9:00" },
+    { id: "blaze-2", name: "Blaze", area: "heliopolis", cat: "general", cuisine: "burgers", addr: "49 El Nozha Street - Heliopolis", price: 0, phone: "01224915274", hours: "11am-2am" },
+    { id: "blooms-and-beans", name: "Blooms and Beans", area: "october", cat: "general", cuisine: "general", addr: "Arkan Plaza, First Al Sheikh Zayed, Cairo Governorate - 6th of October City", price: 0, phone: "01279160008" },
+    { id: "blue-pool-caf", name: "Blue Pool Caf\xE9", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "Safir Hotel Cairo, El Messaha Sq. - Dokki", price: 0, phone: "0237482424", hours: "10am - 11pm" },
+    { id: "bob-sushi", name: "Bob Sushi", area: "dokki", cat: "general", cuisine: "sushi", addr: "3 El Saad El Aly Sreet - Dokki", price: 0, phone: "0233357467", hours: "11AM - 1AM" },
+    { id: "bocca", name: "Bocca", area: "newcairo", cat: "general", cuisine: "general", addr: "The Waterway - New Cairo", price: 0, phone: "01090141914", hours: "10:00" },
+    { id: "bocca-eatery-social-house", name: "Bocca Eatery & Social House", area: "zayed", cat: "general", cuisine: "international", addr: "Capital Business Park - Sheikh Zayed", price: 0, phone: "01554777777", hours: "10:00" },
+    { id: "bocsha", name: "Bocsha", area: "newcairo", cat: "general", cuisine: "general", addr: "Hyde Park, New Cairo", price: 0, phone: "1221762223" },
+    { id: "bohobun", name: "BohoBun", area: "october", cat: "general", cuisine: "burgers", addr: "Arkan Plaza - Cairo", price: 0, phone: "01032832940" },
+    { id: "bon-appetit-7", name: "Bon Appetit", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Gamgoum Center - Cairo", price: 0, phone: "0239121481", hours: "9am - 2am" },
+    { id: "bon-appetit-8", name: "Bon Appetit", area: "zamalek", cat: "fast", cuisine: "fast-food", addr: "2 Ismail Mohamed St. - Zamalek", price: 0, phone: "0227354382", hours: "9am - 2am" },
+    { id: "bon-bini", name: "Bon Bini", area: "mohandessin", cat: "cafe", cuisine: "shisha", addr: "31 Soliman Abaza Street - Mohandiseen", price: 0, phone: "0237604183", hours: "12pm - 11pm" },
+    { id: "bon-chaux", name: "Bon Chaux", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "67 Makram Ebeid St. - Nasr City", price: 0, phone: "0222737658", hours: "10am - midnight" },
+    { id: "bonsai", name: "Bonsai", area: "zamalek", cat: "general", cuisine: "international", addr: "Villa 10 El Gezira Street, Zamalek", price: 0, phone: "01010210277", hours: "08:00" },
+    { id: "borsa-caf", name: "Borsa Caf\xE9", area: "downtown", cat: "cafe", cuisine: "shisha", addr: "5, Al Sherifayn St. - Downtown", price: 0, phone: "2377575", hours: "3PM-2AM" },
+    { id: "bosporus-2", name: "Bosporus", area: "october", cat: "general", cuisine: "general", addr: "Inside Mall of Egypt - Cairo", price: 0, phone: "01014102405" },
+    { id: "bouch-e", name: "Bouch\xE9e", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "22 Baghdad St, Korba, Heliopolis, Cairo Governorate 4460245", price: 0, phone: "01094722271", hours: "8:00" },
+    { id: "boulangerie", name: "Boulangerie", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "2 Taha Hussein St. (Beside WIF) - Zamalek", price: 0, phone: "01164700311" },
+    { id: "boulangerie-2", name: "Boulangerie", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Le Meridien Heliopolis Hotel", price: 0, phone: "0222901819", hours: "7am - 10pm" },
+    { id: "bouza-roll", name: "Bouza Roll", area: "nasr", cat: "cafe", cuisine: "dairy-ice-cream", addr: "62 Ahmed Fakhry Street - Nasr City", price: 0, phone: "01222449148" },
+    { id: "branzino", name: "Branzino", area: "newcairo", cat: "general", cuisine: "international", addr: "Dusit Thani Lakeview Cairo - New Cairo", price: 0, phone: "0226140000", hours: "24hrs." },
+    { id: "brass-monkey-social", name: "Brass Monkey Social", area: "newcairo", cat: "general", cuisine: "general", addr: "U Venues, New Cairo, Egypt", price: 0, phone: "01114829444" },
+    { id: "bread-basket", name: "Bread Basket", area: "october", cat: "bakery", cuisine: "bakeries-patisseries", addr: "Gardenia Park, Al Wahat Rd. - Cairo", price: 0, phone: "01271206006", hours: "8am - 9pm" },
+    { id: "the-bread-basket-german-bread-sweets", name: "The Bread Basket \u2013 German Bread & Sweets", area: "maadi", cat: "bakery", cuisine: "bakeries-patisseries", addr: "29 Mostafa Kamel St. - Maadi", price: 0, phone: "01119178329" },
+    { id: "breeze-caf", name: "Breeze Caf\xE9", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Inside Intercontinental Citystars Cairo Hotel - Heliopolis", price: 0, phone: "0224800100", hours: "10am - 1am" },
+    { id: "brew-chew", name: "Brew & Chew", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "Inside the Courtyard - Maadi", price: 0, phone: "01152007766" },
+    { id: "brioche-dor-e", name: "Brioche Dor\xE9e", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Dandy Mall - Cairo", price: 0, phone: "01274426650" },
+    { id: "brioche-dor-e-2", name: "Brioche Dor\xE9e", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Citystars - Heliopolis", price: 0, phone: "01274427736" },
+    { id: "brioche-dor-e-3", name: "Brioche Dor\xE9e", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside City Centre Maadi", price: 0, phone: "0127294337" },
+    { id: "brioche-doree", name: "Brioche Doree", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Cairo Festival City Mall - New Cairo", price: 0, phone: "01274425574" },
+    { id: "brisk-brew", name: "Brisk & Brew", area: "newcairo", cat: "general", cuisine: "general", addr: "Open Air Mall - Madinaty Building A - New Cairo", price: 0, phone: "01103351688", hours: "09:00" },
+    { id: "brisk", name: "Brisk", area: "newcairo", cat: "fast", cuisine: "fast-food", addr: "Marakez District 5, Cairo Governorate Desert - New Cairo", price: 0, phone: "201012420130" },
+    { id: "bros", name: "Bros", area: "newcairo", cat: "general", cuisine: "burgers", addr: "Concord Plaza Mall, Road 90, Fifth Settlement - New Cairo", price: 0, phone: "01010123072", hours: "9AM-1AM" },
+    { id: "brown-nose-caf", name: "Brown Nose Caf\xE9", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "5A by The Waterway, New Cairo 3", price: 0, phone: "01050868132" },
+    { id: "brunch-cake-egypt", name: "Brunch & Cake Egypt", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Lake House The Club, New Cairo", price: 0, phone: "201100501101", hours: "09:00" },
+    { id: "bubblicious", name: "Bubblicious", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "6A, Ismail Mohamed St. - Zamalek", price: 0, phone: "01223399909" },
+    { id: "burger-factory", name: "Burger Factory", area: "zamalek", cat: "fast", cuisine: "burgers", addr: "114, 26th of July St. (On Hassan Sabry) - Zamalek", price: 0, phone: "01001759085" },
+    { id: "burger-republic", name: "Burger Republic", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "Tivoli Dome Garden, Omar Ibn El-Khattab St, Almaza, Heliopolis", price: 0, phone: "15879" },
+    { id: "buttercrust", name: "Buttercrust", area: "newcairo", cat: "general", cuisine: "general", addr: "Hyde Out, New Cairo 1", price: 0, phone: "201282111719" },
+    { id: "cactus-bar", name: "Cactus Bar", area: "newcairo", cat: "general", cuisine: "international", addr: "JW Marriott Hotel Cairo, Ring Rd. - New Cairo", price: 0, phone: "0224115588", hours: "7pm - 1am" },
+    { id: "caf-complet", name: "Caf\xE9 Complet", area: "dokki", cat: "cafe", cuisine: "general", addr: "Sheraton Cairo Hotel Towers & Casino - Dokki", price: 0, phone: "0233369700", hours: "8am - 2am" },
+    { id: "caf-corniche", name: "Caf\xE9 Corniche", area: "gardencity", cat: "cafe", cuisine: "coffee-places", addr: "InterContinental Cairo Semiramis - Garden City", price: 0, phone: "0227988000", hours: "24 hours" },
+    { id: "caf-de-paris", name: "Caf\xE9 De Paris", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "10 Mohamed Thakeb Pasha St. - Zamalek", price: 0, phone: "0227368980", hours: "4pm - 2am" },
+    { id: "caf-del-doge", name: "Caf\xE9 Del Doge", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "British University in Egypt (BUE) - New Cairo", price: 0, phone: "01223833880", hours: "9am - 6pm" },
+    { id: "cafe-etoile", name: "Cafe Etoile", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "70 Omar Ebn El Khattab St. - Heliopolis", price: 0, phone: "0222900854", hours: "9AM - 2AM" },
+    { id: "caf-greco", name: "Caf\xE9 Greco", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "64 Rd 9, Maadi Al Khabiri Ash Sharqeyah", price: 0, phone: "01222419405", hours: "06:30" },
+    { id: "caf-heliopolis", name: "Caf\xE9 Heliopolis", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Inside The Fairmont Towers Hotel - Heliopolis", price: 0, phone: "0226960000", hours: "9am - 6pm" },
+    { id: "caf-madrid", name: "Caf\xE9 Madrid", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "128 Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "0224152135", hours: "noon - 1am" },
+    { id: "caf-noir", name: "Caf\xE9 Noir", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "51 El Horreya St. - Heliopolis", price: 0, phone: "0222901507", hours: "7am - 1am" },
+    { id: "caf-onile", name: "Caf\xE9 O\u2019Nile", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "Blue Nile Boat - Zamalek", price: 0, phone: "0227353114", hours: "24hrs." },
+    { id: "caf-pain-des-rois", name: "Caf\xE9 Pain des Rois", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "13 Brazil St. Zamalek, Cairo, Egypt", price: 0, phone: "01222289000", hours: "07:00" },
+    { id: "caf-riche", name: "Caf\xE9 Riche", area: "downtown", cat: "cafe", cuisine: "general", addr: "17 Talaat Harb St. - Downtown", price: 0, phone: "0223918873", hours: "10am - midnight" },
+    { id: "caf-sud", name: "Caf\xE9 Sud", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "Sofitel El Gezirah - Zamalek", price: 0, phone: "0227373737", hours: "24hrs." },
+    { id: "caf-supreme", name: "Caf\xE9 Supreme", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "Maadi City Centre/Carrefour, Unit #58", price: 0, phone: "0105492747" },
+    { id: "cafe-supreme", name: "Cafe Supreme", area: "heliopolis", cat: "cafe", cuisine: "shisha", addr: "13 El Thawra Street - Heliopolis", price: 0, phone: "01090014563", hours: "7Am - 2AM" },
+    { id: "cafe-supreme-2", name: "Cafe Supreme", area: "october", cat: "general", cuisine: "international", addr: "Inside Mall of Arabia - Cairo", price: 0, phone: "01114360461", hours: "9AM - 12AM" },
+    { id: "cafe-supreme-4", name: "Cafe Supreme", area: "newcairo", cat: "general", cuisine: "international", addr: "Inside Cairo Festival City Mall - New Cairo", price: 0, phone: "01005587819", hours: "9AM - 2AM" },
+    { id: "caf-supreme-2", name: "Caf\xE9 Supreme", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "City Stars, Phase 2, 1st Floor - Heliopolis", price: 0, phone: "01225331792", hours: "8am - 2am" },
+    { id: "caf-versailles", name: "Caf\xE9 Versailles", area: "zamalek", cat: "cafe", cuisine: "shisha", addr: "10 Mohamed Ibn Thakib St. - Zamalek", price: 0, phone: "0227353739", hours: "5pm - 1:30am" },
+    { id: "caf", name: "Caf\xE9", area: "gardencity", cat: "cafe", cuisine: "coffee-places", addr: "Shepheard Hotel,Courniche El Nil - Garden City", price: 0, phone: "0227921000", hours: "9am - 11 pm" },
+    { id: "cafelluca", name: "Cafelluca", area: "dokki", cat: "cafe", cuisine: "general", addr: "106 Nile Street - Dokki", price: 0, phone: "01155610000" },
+    { id: "caf-s-frais", name: "Caf\xE9s Frais", area: "zamalek", cat: "cafe", cuisine: "general", addr: "Novotel Cairo El Borg, 3 Saraya El Gezira - Zamalek", price: 0, phone: "0227356725", hours: "11 AM to 12AM" },
+    { id: "caff-del-doge", name: "Caff\xE9 Del Doge", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "City Stars, Phase 2, 1st Floor - Heliopolis", price: 0, phone: "01113666411", hours: "9am - 1am" },
+    { id: "caff-trombetta", name: "Caff\xE9 Trombetta", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "1A, El Sayed El Bakry St. - Zamalek", price: 0, phone: "0227366130", hours: "7AM-1AM" },
+    { id: "cairo-capital-club", name: "Cairo Capital Club", area: "gardencity", cat: "general", cuisine: "international", addr: "9 Rostom St. - Garden City", price: 0, phone: "0227953999", hours: "10 AM - 3 AM" },
+    { id: "cakes-house", name: "Cakes House", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "42 Ezzat Salama St. - Nasr City", price: 0, phone: "0226712354", hours: "10am - 1am" },
+    { id: "cakes-house-2", name: "Cakes House", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "9 Fakhry Pasha St. - Heliopolis", price: 0, phone: "0222562600", hours: "10am - 1am" },
+    { id: "cakes-land-egypt", name: "Cakes Land Egypt", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "37 Kamel El Harouny - Nasr City", price: 0, phone: "01006990708", hours: "1PM-11PM" },
+    { id: "cannero", name: "Cannero", area: "zayed", cat: "general", cuisine: "international", addr: "Twin Towers, next to Capital Business Park - Sheikh Zayed", price: 0, phone: "01150855336" },
+    { id: "capricci-egypt", name: "Capricci Egypt", area: "maadi", cat: "general", cuisine: "italian", addr: "9B, Street 216 Degla, Maadi", price: 0, phone: "0225169009", hours: "7:30 am to 11:30 pm" },
+    { id: "caribou-coffee", name: "Caribou Coffee", area: "october", cat: "cafe", cuisine: "general", addr: "Inside Mall of Egypt - Cairo", price: 0, phone: "0225364003" },
+    { id: "carlos-cafe-restaurant", name: "Carlos Cafe & Restaurant", area: "heliopolis", cat: "cafe", cuisine: "general", addr: "70 Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "0222903115", hours: "9am-1am" },
+    { id: "carmel-california", name: "Carmel California", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "13 Street 18, Maadi as Sarayat Al Gharbeyah", price: 0, phone: "01550067619" },
+    { id: "carousel", name: "Carousel", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "57 El Horreya Street - Heliopolis", price: 0, phone: "01016446688", hours: "10.30AM-11PM" },
+    { id: "carusos", name: "Caruso\u2019s", area: "zamalek", cat: "general", cuisine: "general", addr: "4 Ismail Mohamed St. - Zamalek", price: 0, phone: "01149435257", hours: "10AM-11PM" },
+    { id: "carvel", name: "Carvel", area: "maadi", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Ring Road - Maadi", price: 0, phone: "0225204011" },
+    { id: "carvel-2", name: "Carvel", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "102 B El Merghany St. - Heliopolis", price: 0, phone: "0226909499" },
+    { id: "carvel-3", name: "Carvel", area: "rehab", cat: "cafe", cuisine: "bakeries-patisseries", addr: "13, Food Court - Rehab City", price: 0, phone: "0226073222" },
+    { id: "carvel-4", name: "Carvel", area: "zayed", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Extension Of 26th of July Spine - Sheikh Zayed", price: 0, phone: "0238505751" },
+    { id: "casa-talia", name: "Casa Talia", area: "zayed", cat: "general", cuisine: "international", addr: "Arkan Plaza, First Al Sheikh Zayed", price: 0, phone: "01029565960", hours: "10:00" },
+    { id: "cassata", name: "Cassata", area: "giza", cat: "cafe", cuisine: "juice-shops", addr: "Sharawy St. - Giza", price: 0, phone: "01095242535" },
+    { id: "cbc-drama", name: "CBC Drama", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "123" },
+    { id: "cbc-extra", name: "CBC Extra", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "cbc-sofra", name: "CBC Sofra", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "cbc", name: "CBC", area: "giza", cat: "general", cuisine: "general", addr: "123 - Giza", price: 0, phone: "111" },
+    { id: "cereals-flakes", name: "Cereals & Flakes", area: "maadi", cat: "general", cuisine: "general", addr: "Street 233, Degla - Maadi", price: 0, phone: "000", hours: "06:00" },
+    { id: "chacho", name: "Chacho", area: "maadi", cat: "general", cuisine: "general", addr: "22, 83 Street, off of Road Nine - Maadi", price: 0, phone: "023591398", hours: "Sunday - Thursday 8AM - 1AM Weekends 9AM - 1AM" },
+    { id: "charl-restaurant", name: "Charl Restaurant", area: "october", cat: "general", cuisine: "general", addr: "360 Mall, Palm Hills, First 6th of October - Cairo", price: 0, phone: "01222223788", hours: "09:00" },
+    { id: "charlies", name: "Charlie\u2019s", area: "heliopolis", cat: "general", cuisine: "general", addr: "13 El-Thawra St, El-Montaza, Heliopolis", price: 0, phone: "01552735204" },
+    { id: "chequered-flag-caf", name: "Chequered Flag Caf\xE9", area: "rehab", cat: "cafe", cuisine: "coffee-places", addr: "Al Rehab City", price: 0, phone: "0226922257", hours: "10am - 2am" },
+    { id: "cherry-on-top", name: "Cherry On Top", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "62 Road 9, (Beside Just Falafel) - Maadi", price: 0, phone: "01146160714", hours: "10AM-11PM" },
+    { id: "cherry-on-top-2", name: "Cherry On Top", area: "heliopolis", cat: "general", cuisine: "general", addr: "Concorde El Salam Hotel - Heliopolis", price: 0, phone: "0226226000", hours: "10AM - 4PM" },
+    { id: "chewy", name: "Chewy", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "48 Asmaa Fahmy St. - Heliopolis", price: 0, phone: "01116767626", hours: "10AM - 11PM, Fri. 1PM - 11PM" },
+    { id: "chez-edy", name: "Chez Edy", area: "nasr", cat: "cafe", cuisine: "shisha", addr: "Genena Mall, El Batrawy St. - Nasr City", price: 0, phone: "0224048076", hours: "10am - 2am" },
+    { id: "chick-shack", name: "Chick Shack", area: "zamalek", cat: "oriental", cuisine: "egyptian", addr: "26th of July Street - Zamalek", price: 0, phone: "19253", hours: "12:00 pm to 2:00 am" },
+    { id: "chicken-fil-a-2", name: "Chicken Fil-A", area: "october", cat: "fast", cuisine: "fast-food", addr: "Center Axis, Family Mall - Cairo", price: 0, phone: "19803", hours: "11:00" },
+    { id: "chicken-fil-a-3", name: "Chicken Fil-A", area: "newcairo", cat: "fast", cuisine: "fast-food", addr: "Emerald Twin Plaza - New Cairo", price: 0, phone: "19803" },
+    { id: "chicken-fil-a-4", name: "Chicken Fil-A", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "Inside Tivoli Dome Plaza - Heliopolis", price: 0, phone: "19803" },
+    { id: "chicken-n-ribs", name: "Chicken N Ribs", area: "heliopolis", cat: "fast", cuisine: "fast-food", addr: "Ramses, Heliopolis, Cairo Governorate", price: 0, phone: "01211113300" },
+    { id: "chicken-ribs", name: "Chicken & Ribs", area: "zamalek", cat: "fast", cuisine: "fast-food", addr: "Inside Iconia - Marashly Street - Zamalek", price: 0, phone: "01211113300" },
+    { id: "chicken-ribs-2", name: "Chicken & Ribs", area: "october", cat: "fast", cuisine: "burgers", addr: "Westown Hub, SODIC West, Km.38 Alexandria Desert Road, Sheikh Zayed Cairo, Cairo Governorate, Egypt 11211", price: 0, phone: "01211113300", hours: "09:00" },
+    { id: "chicken-tikka-5", name: "Chicken Tikka", area: "mohandessin", cat: "fast", cuisine: "fast-food", addr: "47 El Batal Ahmed Abdel Aziz St. - Mohandiseen", price: 0, phone: "19099", hours: "noon - 3am" },
+    { id: "chicken-tikka-7", name: "Chicken Tikka", area: "rehab", cat: "fast", cuisine: "fast-food", addr: "Al Rehab Mall, Food Court - Rehab City", price: 0, phone: "19099", hours: "noon - 3am" },
+    { id: "chimney-cone-factory", name: "Chimney Cone Factory", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "22 Rd 9, Maadi Al Khabiri Ash Sharqeyah, Al Maadi", price: 0, phone: "01024850299", hours: "12:00" },
+    { id: "chip-me", name: "Chip Me", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside Arkan Mall - 6th of October City", price: 0, phone: "01012600973", hours: "10:00" },
+    { id: "choco-falls", name: "Choco Falls", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Mall of Arabia, Foodcourt - Cairo", price: 0, phone: "01001947777" },
+    { id: "choco-falls-2", name: "Choco Falls", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "CityStars, Phase 2, Level 0 ,Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "01001947777" },
+    { id: "chocolate-bar", name: "Chocolate Bar", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "13 Al Souedia Buildings - Nasr City", price: 0, phone: "01100605060" },
+    { id: "chocolate-lounge", name: "Chocolate Lounge", area: "gardencity", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Kempinski Nile Hotel, 12 Ahmed Ragheb Street, Garden City", price: 0, phone: "227980000", hours: "06:30" },
+    { id: "chocolate-mania", name: "Chocolate Mania", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "76, Street 9, Maadi", price: 0, phone: "01211118602" },
+    { id: "chocolate-shawerma", name: "Chocolate Shawerma", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "City Stars Mall, Food Court, Ground Floor - Nasr City", price: 0, phone: "01114566588" },
+    { id: "christiane", name: "Christiane", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "34 Baghdad St., El Kobra - Heliopolis", price: 0, phone: "0224199302", hours: "10:30am - 11pm" },
+    { id: "ciccio", name: "Ciccio", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "15 Syria St. - Mohandiseen", price: 0, phone: "0233471573", hours: "9am - 3am" },
+    { id: "cilantro", name: "Cilantro", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "90, Road Nine - Maadi", price: 0, phone: "0223583395", hours: "24hrs." },
+    { id: "cilantro-2", name: "Cilantro", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "2 Wadi El Nil St. - Mohandiseen", price: 0, phone: "0233030645", hours: "24hrs." },
+    { id: "cilantro-3", name: "Cilantro", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "157, 26th Of July St. - Zamalek", price: 0, phone: "0227361115", hours: "24hrs." },
+    { id: "cilantro-4", name: "Cilantro", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "39 Abbas El Akkad St. - Nasr City", price: 0, phone: "0222620028", hours: "7am - midnight" },
+    { id: "cilantro-5", name: "Cilantro", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Diamond Mall - Cairo", price: 0, phone: "0238371290", hours: "7am - 2am" },
+    { id: "cilantro-6", name: "Cilantro", area: "zayed", cat: "cafe", cuisine: "coffee-places", addr: "Hyper 1 - Sheikh Zayed", price: 0, phone: "0238505705", hours: "10am - 1am" },
+    { id: "cilantro-7", name: "Cilantro", area: "downtown", cat: "cafe", cuisine: "coffee-places", addr: "31 Mohamed Mahmoud St. (opp. AUC) - Downtown", price: 0, phone: "0227922821", hours: "7am - 11pm" },
+    { id: "cilantro-8", name: "Cilantro", area: "rehab", cat: "cafe", cuisine: "coffee-places", addr: "Al Rehab City, Food Court", price: 0, phone: "0226926140", hours: "24hrs." },
+    { id: "cilantro-9", name: "Cilantro", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "Total, Fifth Settlement - New Cairo", price: 0, phone: "01117514854", hours: "24hrs." },
+    { id: "cilantro-10", name: "Cilantro", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "4 Ibrahim Street - Heliopolis", price: 0, phone: "16313", hours: "24 hours" },
+    { id: "cilantro-11", name: "Cilantro", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "10 El Messaha Sq. - Dokki", price: 0, phone: "0233352482", hours: "7am - midnight" },
+    { id: "cinnabon", name: "Cinnabon", area: "zayed", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Hyper 1 Market - Sheikh Zayed", price: 0, phone: "01066641283", hours: "10AM -1AM" },
+    { id: "cinnabon-2", name: "Cinnabon", area: "dokki", cat: "cafe", cuisine: "bakeries-patisseries", addr: "52, Mosaddak St. - Dokki", price: 0, phone: "0225222221", hours: "8AM - 1AM" },
+    { id: "cinnabon-3", name: "Cinnabon", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "67, Road Nine - Maadi", price: 0, phone: "0223588730", hours: "11AM - 11PM" },
+    { id: "cinnabon-4", name: "Cinnabon", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Sun City Mall, Autostrad Road, Sheraton Bldgs - Heliopolis", price: 0, phone: "16720", hours: "10AM-1AM" },
+    { id: "cinnabon-5", name: "Cinnabon", area: "mokattam", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Inside of Metro Market - Mokattam", price: 0, phone: "5089076", hours: "10AM - Midnight" },
+    { id: "cinnabon-6", name: "Cinnabon", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "5, Gamaat El Dowal El Arabia St. - Mohandiseen", price: 0, phone: "0233454424", hours: "10AM - 1AM" },
+    { id: "cinnabon-7", name: "Cinnabon", area: "rehab", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Al Rehab City", price: 0, phone: "0225222221", hours: "10AM - 1AM" },
+    { id: "cinnabon-8", name: "Cinnabon", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Metro Market - Nasr City", price: 0, phone: "0222636678", hours: "10AM - 1AM" },
+    { id: "cinnzeo", name: "Cinnzeo", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Gate 3, Mall of Arabia, Juhayna Square - Cairo", price: 0, phone: "0195357533", hours: "10AM - midnight" },
+    { id: "cinnzeo-2", name: "Cinnzeo", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Citystars,Level 1 - Heliopolis", price: 0, phone: "0224148888", hours: "9AM \u2013 Midnight" },
+    { id: "city-caf", name: "City Caf\xE9", area: "downtown", cat: "cafe", cuisine: "shisha", addr: "45 Champillion St. - Downtown", price: 0, phone: "0225757818" },
+    { id: "city-drink-2", name: "City Drink", area: "dokki", cat: "cafe", cuisine: "juice-shops", addr: "126 Tahrir Street (by El Tahrir Cinema) - Dokki", price: 0, phone: "0237611575" },
+    { id: "cloud-9", name: "Cloud 9", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "59 El Kods El Sharif St. - Mohandiseen", price: 0, phone: "0233468459", hours: "24hrs." },
+    { id: "coffee-shop-company", name: "Coffee Shop Company", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "Genena Mall, Ground Floor - Nasr City", price: 0, phone: "0224047901" },
+    { id: "coffee-shop-company-2", name: "Coffee Shop Company", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Inside Concorde El Salam Hotel Cairo - Heliopolis", price: 0, phone: "0226224000", hours: "9AM - 3AM" },
+    { id: "coffee-shop-company-3", name: "Coffee Shop Company", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Gate 21, Mall of Arabia, Juhayna Square - Cairo", price: 0, phone: "010624214", hours: "10AM - 10PM" },
+    { id: "coffee-shop-company-4", name: "Coffee Shop Company", area: "newcairo", cat: "cafe", cuisine: "general", addr: "Downtown Katameya Mall, Ground Floor, Area A-City Center, Road 90, Fifth Settlement - New Cairo", price: 0, phone: "01006770400" },
+    { id: "cold-stone-creamery", name: "Cold Stone Creamery", area: "heliopolis", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Sun City Mall, Autostrad Rd. Sheraton Bldgs. - Heliopolis", price: 0, phone: "0222687265", hours: "9AM-11PM" },
+    { id: "cold-stone-creamery-2", name: "Cold Stone Creamery", area: "newcairo", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Cairo Festival City - New Cairo", price: 0, phone: "01227692211", hours: "10AM - 12AM" },
+    { id: "cold-stone-creamery-3", name: "Cold Stone Creamery", area: "october", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Mall of Arabia (Gate 3), Juhayna Square - Cairo", price: 0, phone: "0222757610" },
+    { id: "columbus-caf", name: "Columbus Caf\xE9", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Concorde El Salam Hotel Cairo - Heliopolis", price: 0, phone: "0226211153", hours: "9am - 3am" },
+    { id: "conut", name: "Conut", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "74 El Horreya St. (off El Nozha St.) - Heliopolis", price: 0, phone: "01002586950", hours: "10:00" },
+    { id: "cook-rock-caf", name: "Cook Rock Caf\xE9", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "15 Gameat El Dowal El Arabia St. - Mohandiseen", price: 0, phone: "0233034303", hours: "24hrs." },
+    { id: "cookies-n-more", name: "Cookies \u2018N More", area: "giza", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Haram - Giza", price: 0, phone: "01091433740", hours: "9am-10pm" },
+    { id: "copenhagen", name: "Copenhagen", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "26th of July Street - Zamalek", price: 0, phone: "0227374796", hours: "07:00" },
+    { id: "coppermelt", name: "Coppermelt", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "1 Wadi El-Nile St., Mohandessin - Mohandiseen", price: 0, phone: "01028000445", hours: "08:00" },
+    { id: "coppermelt-2", name: "Coppermelt", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "279 Memmar buildings - New Cairo", price: 0, phone: "01028000445", hours: "9AM - 12AM" },
+    { id: "corporate-cafe", name: "Corporate Cafe", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "Safir Hotel Cairo - Dokki", price: 0, phone: "0237482424", hours: "7 am - 11 pm" },
+    { id: "costa-coffee", name: "Costa Coffee", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "35-38 Gameat El Dowal El Arabia St. - Mohandiseen", price: 0, phone: "0233049386", hours: "7am - 2am" },
+    { id: "costa-coffee-2", name: "Costa Coffee", area: "zamalek", cat: "cafe", cuisine: "coffee-places", addr: "15 El Maraashly St. - Zamalek", price: 0, phone: "0227382080", hours: "7am - 2am" },
+    { id: "costa-coffee-3", name: "Costa Coffee", area: "nasr", cat: "cafe", cuisine: "coffee-places", addr: "37 Abbas El Akkad St. - Nasr City", price: 0, phone: "0224041220", hours: "7am - 2am" },
+    { id: "costa-coffee-4", name: "Costa Coffee", area: "rehab", cat: "cafe", cuisine: "coffee-places", addr: "Al Rehab City", price: 0, phone: "0226923230", hours: "7am - 2am" },
+    { id: "costa-coffee-5", name: "Costa Coffee", area: "zayed", cat: "cafe", cuisine: "coffee-places", addr: "Hyper 1 - Sheikh Zayed", price: 0, phone: "0238505038", hours: "10am - 2am" },
+    { id: "costa-coffee-6", name: "Costa Coffee", area: "downtown", cat: "cafe", cuisine: "coffee-places", addr: "49 El Falaky St. Intersection Of Mohamed Mahmoud St. - Downtown", price: 0, phone: "0227958886" },
+    { id: "costa-coffee-7", name: "Costa Coffee", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Sun City Mall, Autostrad Road, Sheraton Bldgs - Heliopolis", price: 0, phone: "0222689630" },
+    { id: "costa-coffee-8", name: "Costa Coffee", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "73, Road Nine - Maadi", price: 0, phone: "0223804887", hours: "7am - 2am" },
+    { id: "costa-coffee-9", name: "Costa Coffee", area: "dokki", cat: "cafe", cuisine: "coffee-places", addr: "45 Mosaddak St. - Dokki", price: 0, phone: "0237607523", hours: "7am - 2am" },
+    { id: "craffle", name: "Craffle", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "16, 233 Street - Maadi", price: 0, phone: "0110009797" },
+    { id: "creperie-caf-and-bakery", name: "Creperie Caf\xE9 and Bakery", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "3 Masr Lelta'meer Building, - Heliopolis", price: 0, phone: "0222662303", hours: "9AM - 12AM" },
+    { id: "crumbs-cupcakes-more", name: "Crumbs Cupcakes & More", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "82, Road Nine - Maadi", price: 0, phone: "0223584545", hours: "9AM - 11PM" },
+    { id: "crumbs-cupcakes-more-2", name: "Crumbs Cupcakes & More", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "5, Ibn Nabih Street, Across from Posh Boutique - Zamalek", price: 0, phone: "01002115455", hours: "8AM-Midnight" },
+    { id: "crystal-cafe", name: "Crystal Cafe", area: "maadi", cat: "cafe", cuisine: "shisha", addr: "On Nile Crystal Boat - Maadi", price: 0, phone: "0223639021", hours: "10 AM - 12 AM" },
+    { id: "cult-caf", name: "Cult Caf\xE9", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "The Drive, New Cairo", price: 0, phone: "01225652968" },
+    { id: "cult-caf-2", name: "Cult Caf\xE9", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Majjarah Sheikh Zayed - Cairo", price: 0, phone: "01225652968" },
+    { id: "cupcaker-baker", name: "CupCaker Baker", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "21 Shams El Din El Dahabi St. (Inside Sweet Corner) - Heliopolis", price: 0, phone: "0224199738", hours: "9AM-12AM" },
+    { id: "d-waffles", name: "D Waffles", area: "downtown", cat: "cafe", cuisine: "bakeries-patisseries", addr: "4 Hoda Shaarawy St. - Downtown", price: 0, phone: "01011898116", hours: "11AM-4AM" },
+    { id: "dainties", name: "Dainties", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Stella, 9A Mohammed Nagib Axis, New Cairo 1, Cairo Governorate 4740301", price: 0, phone: "01120122241", hours: "08:00" },
+    { id: "dan", name: "Dan", area: "maadi", cat: "cafe", cuisine: "juice-shops", addr: "88 Road Nine - Maadi", price: 0, phone: "0223581952" },
+    // Cairo360 venues batch 2 (name, address, area, phone/hours where printed)
+    { id: "cold-stone-creamery-4", name: "Cold Stone Creamery", area: "maadi", cat: "cafe", cuisine: "dairy-ice-cream", addr: "17 Road 9 (Inside Coffeeshop Company) - Maadi", price: 0, phone: "01202277785" },
+    { id: "daras-ice-cream", name: "Dara\u2019s Ice Cream", area: "newcairo", cat: "dessert", cuisine: "dairy-ice-cream", addr: "Street 90 North, Cairo Governorate - New Cairo", price: 0, phone: "01025532491", hours: "17:00" },
+    { id: "daras-ice-cream-2", name: "Dara\u2019s Ice Cream", area: "zamalek", cat: "dessert", cuisine: "dairy-ice-cream", addr: "106, 26 July Street - Zamalek", price: 0, phone: "01033708942" },
+    { id: "daras-ice-cream-3", name: "Dara\u2019s Ice Cream", area: "october", cat: "dessert", cuisine: "dairy-ice-cream", addr: "Galleria40, Giza Governorate - Cairo", price: 0, phone: "01030919077", hours: "12:00" },
+    { id: "del-sol-caf", name: "Del Sol Caf\xE9", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "The Lane, Palm hills, First 6th of October - 6th of October City", price: 0, phone: "000" },
+    { id: "delices-gourmet-shop", name: "Delices Gourmet Shop", area: "gardencity", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Grand Hyatt Cairo, Corniche El Nil - Garden City", price: 0, phone: "0223651234", hours: "7am - 1am" },
+    { id: "delight", name: "Delight", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "3 Wadi El Nil St. - Mohandiseen", price: 0, phone: "0233032204", hours: "8am - 1am" },
+    { id: "delight-2", name: "Delight", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "1 Mohamed Mazhar St. - Zamalek", price: 0, phone: "0227371991", hours: "10AM-11PM" },
+    { id: "delight-3", name: "Delight", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "2 Port Said Street - Maadi", price: 0, phone: "0227508887", hours: "9:00 am to 12:00 am" },
+    { id: "delight-4", name: "Delight", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "75 El Merghany St. - Heliopolis", price: 0, phone: "0224151595", hours: "9am - 1am" },
+    { id: "desoky-soda", name: "Desoky & Soda", area: "maadi", cat: "general", cuisine: "general", addr: "14, Road 9, Maadi", price: 0, phone: "19128", hours: "09:00" },
+    { id: "desouky-soda", name: "Desouky & Soda", area: "dokki", cat: "general", cuisine: "general", addr: "34 Doctor Michell Bakhoum St. (from Mousadak St.) - Dokki", price: 0, phone: "01025394444", hours: "09:00" },
+    { id: "dessart", name: "DessART", area: "dokki", cat: "cafe", cuisine: "bakeries-patisseries", addr: "9 El Sad El Aley St. - Dokki", price: 0, phone: "01113113166", hours: "8AM - 12AM" },
+    { id: "devour", name: "Devour", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "18 El Fawakeh St., (Off Abdel Hamid Lofty St., Behind Mostafa Mahmoud Mosque) - Mohandiseen", price: 0, phone: "01220806066", hours: "10AM - 12AM" },
+    { id: "di-olivia", name: "Di Olivia", area: "zayed", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Tara Compound - Sheikh Zayed", price: 0, phone: "0238504603", hours: "10am - midnight" },
+    { id: "dimacaron", name: "Di\u2019macaron", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "City Stars, 2nd Phase, 2nd Floor - Heliopolis", price: 0, phone: "01005455518", hours: "10AM-12AM" },
+    { id: "dimacaron-2", name: "Di\u2019macaron", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Cairo Festival City Mall, Level 2 - New Cairo", price: 0, phone: "01005455518", hours: "10AM-11PM" },
+    { id: "dina-cantina", name: "Dina Cantina", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Downtown Katameya Mall, Ground Floor, Area A-City Center, Road 90, Fifth Settlement - New Cairo", price: 0, phone: "01000083807" },
+    { id: "dip-n-dip", name: "Dip n Dip", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "City Stars Mall, Omar Ibn El Khattab Street, Mosaique Dining Zone, 4th floor - Nasr City", price: 0, phone: "01060456314" },
+    { id: "dip-n-dip-2", name: "Dip n Dip", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Americana Plaza - Cairo", price: 0, phone: "01000691020", hours: "10 AM : 12 AM" },
+    { id: "dip-n-dip-3", name: "Dip n\u2019 Dip", area: "newcairo", cat: "general", cuisine: "general", addr: "Inside Cairo Festival City Mall - New Cairo", price: 0, phone: "0226168195", hours: "10AM - 12AM" },
+    { id: "dippie-doo", name: "Dippie Doo", area: "heliopolis", cat: "cafe", cuisine: "dairy-ice-cream", addr: "6 Ankara St., Sheraton Bldgs - Heliopolis", price: 0, phone: "01110905111" },
+    { id: "dixie-cream", name: "Dixie Cream", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Citystars, Pyramid Food Court, Floor 1, Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "01150003331", hours: "10AM-midnight" },
+    { id: "dixie-cream-2", name: "Dixie Cream", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Cairo Festival City, New Cairo", price: 0, phone: "01271111809" },
+    { id: "dolato", name: "Dolato", area: "heliopolis", cat: "cafe", cuisine: "dairy-ice-cream", addr: "Almaza Avenue Mall, Abou Bakr El-Sedeek, Almazah, El Nozha - Heliopolis", price: 0, phone: "01019898080", hours: "11:00" },
+    { id: "donetta", name: "Donetta", area: "rehab", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Rehab 2 (next to Lilac Hall) - Rehab City", price: 0, phone: "01069900004", hours: "10AM-12.30AM" },
+    { id: "donut-factory", name: "Donut Factory", area: "heliopolis", cat: "dessert", cuisine: "general", addr: "Zodiac food court, 4th floor - Heliopolis", price: 0, phone: "01221510058" },
+    { id: "dukes", name: "Dukes", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "51 El Horeya St. - Heliopolis", price: 0, phone: "01155689004", hours: "8AM-midnight" },
+    { id: "dunkin-donuts", name: "Dunkin\u2019 Donuts", area: "dokki", cat: "dessert", cuisine: "bakeries-patisseries", addr: "El Messaha Square - Dokki", price: 0, phone: "0224040381", hours: "07:00" },
+    { id: "dusit-gourmet", name: "Dusit Gourmet", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Dusit Thani Lake View Cairo - New Cairo", price: 0, phone: "0226140000", hours: "7am - 10pm" },
+    { id: "dutch-delights", name: "Dutch Delights", area: "zayed", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Arkan mall, in front of Zayed 2000 - Sheikh Zayed", price: 0, phone: "000000000" },
+    { id: "dutchess", name: "Dutchess", area: "dokki", cat: "cafe", cuisine: "bakeries-patisseries", addr: "24, Abou Bakr El Seddik St. - Dokki", price: 0, phone: "01000300094" },
+    { id: "eagles-nest-bar", name: "Eagle\u2019s Nest Bar", area: "october", cat: "cafe", cuisine: "coffee-places", addr: "Hilton Pyramids Golf Resort, Dream Land - Cairo", price: 0, phone: "0238553333", hours: "noon - 1am" },
+    { id: "eden-bakery-coffeehouse", name: "Eden Bakery & Coffeehouse", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "31 Street 233, Maadi as Sarayat Al Gharbeyah", price: 0, phone: "01024945001", hours: "07:00" },
+    { id: "eduscho-kaffee", name: "Eduscho Kaffee", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "Inside Maadi Grand Mall", price: 0, phone: "0225195358" },
+    { id: "egyptian-gamers-association", name: "Egyptian Gamers Association", area: "maadi", cat: "general", cuisine: "general", addr: "5, Road 256 (in front of the Grand Mall) - Maadi", price: 0, phone: "0225194432" },
+    { id: "einstein-caf", name: "Einstein Caf\xE9", area: "mohandessin", cat: "cafe", cuisine: "coffee-places", addr: "3, Wadi El Nil St. - Mohandiseen", price: 0, phone: "0233032204", hours: "8am - 1am" },
+    { id: "einstein-caf-2", name: "Einstein Caf\xE9", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "95 El Merghany St. - Heliopolis", price: 0, phone: "0224183235", hours: "7am - 1am" },
+    { id: "einstein-kaffee", name: "Einstein Kaffee", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Sun City Mall, 3rd Floor, Autostrad Road, Sheraton Bldgs - Heliopolis", price: 0, phone: "01066686178", hours: "9AM-12AM" },
+    { id: "el-7ara", name: "El 7ara", area: "zamalek", cat: "cafe", cuisine: "shisha", addr: "32 Shagaret El Dor St. - Zamalek", price: 0, phone: "19534", hours: "5PM-2AM" },
+    { id: "el-abd", name: "El Abd", area: "downtown", cat: "cafe", cuisine: "bakeries-patisseries", addr: "46 Sherif St. ( corner of 26th of july St. ) - Downtown", price: 0, phone: "0223937770", hours: "8:30am - 12:30am" },
+    { id: "el-bandar", name: "El Bandar", area: "maadi", cat: "cafe", cuisine: "shisha", addr: "22, Road 233 - Maadi", price: 0, phone: "0225165394", hours: "11AM - 1 AM" },
+    { id: "el-churro", name: "El Churro", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "Citystars, Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "0224800500" },
+    { id: "el-forn", name: "El Forn", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Downtown Mall (Next to Total Gas Station) - Cairo", price: 0, phone: "01095665509", hours: "8AM-11PM" },
+    { id: "el-horeya-caf", name: "El Horeya Caf\xE9", area: "giza", cat: "cafe", cuisine: "general", addr: "4 Abd El Haadi Street, off Tarek Bin Ziad Street - Giza", price: 0, phone: "01117589975", hours: "24 Hours" },
+    { id: "el-karnak", name: "El Karnak", area: "downtown", cat: "cafe", cuisine: "bakeries-patisseries", addr: "48 Magles El Shaab St., (on the corner of Muhammad Fareed St.) - Downtown", price: 0, phone: "0227949930", hours: "24 Hours" },
+    { id: "el-khabaz", name: "El Khabaz", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "46, El Nasr St. - Maadi", price: 0, phone: "0225169695" },
+    { id: "el-khabaz-2", name: "El Khabaz", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "97, Abdel Aziz Fahmy St. - Heliopolis", price: 0, phone: "0226426591" },
+    { id: "el-khabaz-the-baker", name: "El Khabaz (The Baker)", area: "nasr", cat: "cafe", cuisine: "bakeries-patisseries", addr: "9 Makram Ebid St. - Nasr City", price: 0, phone: "0226716380" },
+    { id: "el-khabaz-3", name: "El Khabaz", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "22 Foh St., from El Batal Ahmed Abdel Aziz St. - Mohandiseen", price: 0, phone: "0233452345" },
+    { id: "el-malky", name: "El Malky", area: "october", cat: "cafe", cuisine: "bakeries-patisseries", addr: "7 El Saraya Towers - 7th District - Cairo", price: 0, phone: "19017", hours: "9am - 4am" },
+    { id: "el-malky-2", name: "El Malky", area: "giza", cat: "cafe", cuisine: "bakeries-patisseries", addr: "7 El Arish St., Haram - Giza", price: 0, phone: "0237813777", hours: "9am - 5am" },
+    { id: "el-malky-3", name: "El Malky", area: "heliopolis", cat: "cafe", cuisine: "bakeries-patisseries", addr: "102 El Sebaq St. - Heliopolis", price: 0, phone: "19017", hours: "24hrs" },
+    { id: "el-malky-4", name: "El Malky", area: "maadi", cat: "cafe", cuisine: "bakeries-patisseries", addr: "43, El Nasr St. - Maadi", price: 0, phone: "19017", hours: "24hrs" },
+    { id: "el-malky-5", name: "El Malky", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "19 Gamaet El Dewal El Arabeya St. - Mohandiseen", price: 0, phone: "0233363374", hours: "24hrs" },
+    { id: "el-malky-6", name: "El Malky", area: "zamalek", cat: "cafe", cuisine: "bakeries-patisseries", addr: "15 Omar Zaafan St. - Zamalek", price: 0, phone: "19017", hours: "9am - 5am" },
+    { id: "el-malky-7", name: "El Malky", area: "newcairo", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Future Mall - New Cairo", price: 0, phone: "19017", hours: "10am - 2am" },
+    { id: "el-malky-8", name: "El Malky", area: "shobra", cat: "cafe", cuisine: "bakeries-patisseries", addr: "121 Shoubra St. ( beside El Raey El Saleh Hospital ) - Shobra", price: 0, phone: "19017", hours: "9am - 5am" },
+    { id: "el-qahwa-khan", name: "El Qahwa Khan", area: "maadi", cat: "general", cuisine: "general", addr: "26 Oraby, Maadi as Sarayat Al Gharbeyah", price: 0, phone: "01202512482", hours: "08:00" },
+    { id: "el-shams", name: "El Shams", area: "downtown", cat: "cafe", cuisine: "shisha", addr: "19, 26th July St. - Downtown", price: 0, phone: "0225741017" },
+    { id: "el-tawheed-bakery", name: "El Tawheed Bakery", area: "downtown", cat: "bakery", cuisine: "bakeries-patisseries", addr: "29, Mohamed Farid Street - Downtown", price: 0, phone: "01119061321", hours: "9AM-10PM" },
+    { id: "el-tekia-snack-bar", name: "El Tekia Snack Bar", area: "giza", cat: "cafe", cuisine: "bakeries-patisseries", addr: "Mercure Cairo Le Sphinx - Giza", price: 0, phone: "0233767555", hours: "7am - 11pm" },
+    { id: "el-torero", name: "El Torero", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "128 Omar Ibn El Khattab St. - Heliopolis", price: 0, phone: "0224197557", hours: "noon - 1am" },
+    { id: "elmadina-elmonawara-2", name: "ElMadina ElMonawara", area: "newcairo", cat: "cafe", cuisine: "dairy-ice-cream", addr: "120, Shop 2 - Bank Complex - New Cairo", price: 0, phone: "0228119111" },
+    { id: "elmadina-elmonawara-3", name: "ElMadina ElMonawara", area: "october", cat: "cafe", cuisine: "dairy-ice-cream", addr: "19, Zamzam Mall Towers - 6th of October City", price: 0, phone: "1229720985" },
+    { id: "espresso-lab", name: "Espresso Lab", area: "newcairo", cat: "cafe", cuisine: "coffee-places", addr: "Point 90 Mall, New Cairo", price: 0, phone: "00000000000" },
+    { id: "etman-bakery", name: "Etman Bakery", area: "downtown", cat: "bakery", cuisine: "bakeries-patisseries", addr: "17 Mohamed Mahmoud St. - Downtown", price: 0, phone: "0227949160" },
+    { id: "euro-club-heliopolis", name: "Euro Club Heliopolis", area: "heliopolis", cat: "general", cuisine: "general", addr: "4, Mohamed El Beid St. - Heliopolis", price: 0, phone: "01203663305", hours: "5PM-12AM" },
+    { id: "euro-pain", name: "Euro Pain", area: "mohandessin", cat: "cafe", cuisine: "bakeries-patisseries", addr: "31 Geziret El Arab St. - Mohandiseen", price: 0, phone: "033057673", hours: "9AM-11.30PM" },
+    { id: "extra-time-gaming-caf", name: "Extra Time Gaming Caf\xE9", area: "october", cat: "cafe", cuisine: "general", addr: "Geel 2000 St., near El Hossary Mosque, 2nd district - Cairo", price: 0, phone: "01002995944", hours: "24 hours" },
+    { id: "farah", name: "Farah", area: "heliopolis", cat: "cafe", cuisine: "coffee-places", addr: "3 Samir Mokhtar St. - Heliopolis", price: 0, phone: "0222917996", hours: "10am - 2am" },
+    { id: "farah-2", name: "Farah", area: "maadi", cat: "cafe", cuisine: "coffee-places", addr: "99, El Nasr St. - Maadi", price: 0, phone: "0225203327", hours: "10AM - 2AM" }
   ];
   var areaOf = (id3) => AREAS.find((a) => a.id === id3);
   var catOf = (id3) => CATS.find((c) => c.id === id3);
@@ -23920,6 +24337,69 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   ];
   var menuLinkOf = (r81) => MENU_LINKS.find((m2) => m2.re.test(r81.name.trim()));
   var initialOf = (name) => (name.trim().match(/[\p{L}\p{N}]/u)?.[0] ?? "M").toUpperCase();
+  var AR_CUISINE = {
+    general: "\u0645\u062A\u0646\u0648\u0639",
+    burger: "\u0628\u0631\u062C\u0631",
+    burgers: "\u0628\u0631\u062C\u0631",
+    pizza: "\u0628\u064A\u062A\u0632\u0627",
+    chicken: "\u0641\u0631\u0627\u062E",
+    seafood: "\u0633\u0645\u0643 \u0645\u0623\u0643\u0648\u0644\u0627\u062A \u0628\u062D\u0631\u064A\u0629",
+    koshary: "\u0643\u0634\u0631\u064A",
+    grill: "\u0645\u0634\u0648\u064A\u0627\u062A",
+    oriental: "\u0634\u0631\u0642\u064A",
+    egyptian: "\u0645\u0635\u0631\u064A \u0628\u0644\u062F\u064A",
+    syrian: "\u0633\u0648\u0631\u064A",
+    lebanese: "\u0644\u0628\u0646\u0627\u0646\u064A",
+    turkish: "\u062A\u0631\u0643\u064A",
+    moroccan: "\u0645\u063A\u0631\u0628\u064A",
+    asian: "\u0622\u0633\u064A\u0648\u064A",
+    sushi: "\u0633\u0648\u0634\u064A",
+    italian: "\u0625\u064A\u0637\u0627\u0644\u064A",
+    international: "\u0639\u0627\u0644\u0645\u064A",
+    hotel: "\u0641\u0646\u062F\u0642\u064A",
+    "fast-food": "\u0641\u0627\u0633\u062A \u0641\u0648\u062F \u0633\u0631\u064A\u0639",
+    healthy: "\u0635\u062D\u064A",
+    vegetarian: "\u0646\u0628\u0627\u062A\u064A",
+    diet: "\u062F\u0627\u064A\u062A \u0631\u062C\u064A\u0645",
+    steak: "\u0633\u062A\u064A\u0643 \u0644\u062D\u0648\u0645",
+    brunch: "\u0628\u0631\u0627\u0646\u0634 \u0641\u0637\u0627\u0631",
+    cafe: "\u0643\u0627\u0641\u064A\u0647 \u0642\u0647\u0648\u0629",
+    "coffee-places": "\u0642\u0647\u0648\u0629 \u0643\u0627\u0641\u064A\u0647",
+    "bakeries-patisseries": "\u0645\u062E\u0628\u0648\u0632\u0627\u062A \u062D\u0644\u0648\u064A\u0627\u062A",
+    "dairy-ice-cream": "\u0622\u064A\u0633 \u0643\u0631\u064A\u0645 \u062D\u0644\u0648\u064A\u0627\u062A",
+    dessert: "\u062D\u0644\u0648\u064A\u0627\u062A",
+    juice: "\u0639\u0635\u064A\u0631",
+    "juice-shops": "\u0639\u0635\u064A\u0631",
+    shisha: "\u0634\u064A\u0634\u0629",
+    bakery: "\u0645\u062E\u0628\u0632",
+    hotelItalian: "\u0641\u0646\u062F\u0642\u064A \u0625\u064A\u0637\u0627\u0644\u064A",
+    hotelAsian: "\u0641\u0646\u062F\u0642\u064A \u0622\u0633\u064A\u0648\u064A",
+    home: "\u0628\u064A\u062A \u0623\u0643\u0644 \u0628\u0644\u062F\u064A"
+  };
+  var normAr = (v) => (v || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/ة/g, "\u0647").replace(/ؤ/g, "\u0648").replace(/ئ/g, "\u064A").replace(/[^\p{L}\p{N}\s]/gu, " ").toLowerCase().replace(/\s+/g, " ").trim();
+  var hayCache = /* @__PURE__ */ new Map();
+  var searchHay = (r81) => {
+    let h2 = hayCache.get(r81.id);
+    if (h2 == null) {
+      h2 = normAr([r81.name, r81.cuisine, AR_CUISINE[r81.cuisine] ?? "", areaOf(r81.area)?.name ?? "", catOf(r81.cat)?.name ?? "", r81.addr].join(" "));
+      hayCache.set(r81.id, h2);
+    }
+    return h2;
+  };
+  var matchQuery = (r81, q2) => {
+    const n = normAr(q2);
+    if (!n) return true;
+    const hay = searchHay(r81);
+    return n.split(" ").every((w2) => hay.includes(w2));
+  };
+  var topRating = (n) => RESTAURANTS.filter((r81) => r81.rating != null && (r81.reviews ?? 0) >= 50).sort((a, b2) => (b2.rating ?? 0) - (a.rating ?? 0) || (b2.reviews ?? 0) - (a.reviews ?? 0)).slice(0, n);
+  var nearbyOf = (r81, n = 4) => {
+    const pool = RESTAURANTS.filter((x3) => x3.id !== r81.id);
+    const same = pool.filter((x3) => x3.area === r81.area && x3.cat === r81.cat);
+    const areaOnly = pool.filter((x3) => x3.area === r81.area && x3.cat !== r81.cat);
+    const catOnly = pool.filter((x3) => x3.cat === r81.cat && x3.area !== r81.area);
+    return [...same, ...areaOnly, ...catOnly].slice(0, n);
+  };
 
   // src/chat.tsx
   var import_react30 = __toESM(require_react());
@@ -43438,6 +43918,41 @@ This typically indicates that your device does not have a healthy Internet conne
     }
     return { auth: _auth, db: _db };
   }
+  var SVC = "[[SVC]]";
+  var STS = "[[STS]]";
+  var SERVICES = [
+    { id: "\u062D\u062C\u0632 \u0623\u0648 \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0639\u0646 \u0645\u0637\u0639\u0645", label: "\u062D\u062C\u0632 / \u0627\u0633\u062A\u0641\u0633\u0627\u0631", hint: "\u062A\u062D\u062C\u0632 \u0623\u0648 \u062A\u0633\u0623\u0644 \u0639\u0646 \u0645\u0637\u0639\u0645", icon: "\u{1F37D}\uFE0F" },
+    { id: "\u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0637\u0639\u0645", label: "\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u0627\u0646\u0627\u062A", hint: "\u0627\u0633\u0645 \u0623\u0648 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u063A\u0644\u0637", icon: "\u{1F6E0}\uFE0F" },
+    { id: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0637\u0639\u0645\u064A \u0623\u0648 \u0634\u0631\u0627\u0643\u0629", label: "\u0645\u0637\u0639\u0645\u064A / \u0634\u0631\u0627\u0643\u0629", hint: "\u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645 \u0639\u0627\u064A\u0632 \u064A\u0646\u0636\u0645", icon: "\u{1F91D}" },
+    { id: "\u0627\u0642\u062A\u0631\u0627\u062D", label: "\u0627\u0642\u062A\u0631\u0627\u062D", hint: "\u0641\u0643\u0631\u0629 \u062A\u062D\u0633\u0651\u0646 \u062D\u0643\u0627\u0648\u064A\u0646\u0627", icon: "\u{1F4A1}" },
+    { id: "\u0634\u0643\u0648\u0649", label: "\u0634\u0643\u0648\u0649", hint: "\u062D\u0627\u062C\u0629 \u0645\u0634 \u0639\u0627\u062C\u0628\u062A\u0643", icon: "\u26A0\uFE0F" }
+  ];
+  var STATUS = {
+    new: { label: "\u062C\u062F\u064A\u062F", cls: "is-new" },
+    active: { label: "\u062C\u0627\u0631\u064A", cls: "is-active" },
+    done: { label: "\u062A\u0645", cls: "is-done" }
+  };
+  function statusOf(s) {
+    return STATUS[s || "new"] || STATUS.new;
+  }
+  function parseSvc(text) {
+    if (!text.startsWith(SVC)) return null;
+    try {
+      const o = JSON.parse(text.slice(SVC.length));
+      return { k: String(o.k || ""), t: String(o.t || "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629"), r: String(o.r || ""), d: String(o.d || "") };
+    } catch {
+      return null;
+    }
+  }
+  function parseSts(text) {
+    if (!text.startsWith(STS)) return null;
+    try {
+      const o = JSON.parse(text.slice(STS.length));
+      return { k: String(o.k || ""), s: String(o.s || "") };
+    } catch {
+      return null;
+    }
+  }
   var RULES = [
     [/(سعر|اسعار|أسعار|اشتراك|باقة|باقات|عمولة|عموله|تكلفة|بكام|كام الاشتراك)/, ""],
     [/(ازاي|إزاي|كيف).*(ابحث|أبحث|ادور|أدور|دور)|بحث|ادور|أدور/, "\u062A\u0642\u062F\u0631 \u062A\u062F\u0648\u0651\u0631 \u0645\u0646 \u062A\u0627\u0628 \xAB\u0628\u062D\u062B\xBB: \u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0623\u0648 \u0627\u0644\u0645\u0646\u0637\u0642\u0629\u060C \u0623\u0648 \u0641\u0644\u062A\u0631 \u0628\u0627\u0644\u062A\u0635\u0646\u064A\u0641 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645."],
@@ -43445,10 +43960,10 @@ This typically indicates that your device does not have a healthy Internet conne
     [/(خريطة|خريطه|قريب|مكان|اقرب|أقرب|لوكيشن|موقع)/, "\u062A\u0627\u0628 \xAB\u0627\u0644\u062E\u0631\u064A\u0637\u0629\xBB \u0628\u064A\u0639\u0631\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u0644\u0649 \u0627\u0644\u062E\u0631\u064A\u0637\u0629. \u0643\u0645\u0627\u0646 \u0641\u064A \u0635\u0641\u062D\u0629 \u0643\u0644 \u0645\u0637\u0639\u0645 \u0632\u0631\u0627\u0631 \u0641\u062A\u062D \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0639\u0644\u0649 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644."],
     [/(منيو|قائمة الطعام|المنيو|اكل|أكل)/, "\u0627\u0644\u0645\u0646\u064A\u0648 \u0628\u064A\u062A\u0641\u062A\u062D \u0645\u0646 \u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u0631\u0633\u0645\u064A \u0644\u0644\u0645\u0637\u0639\u0645 \u0644\u0648 \u0645\u062A\u0627\u062D. \u0645\u0641\u064A\u0634 \u0645\u0646\u064A\u0648 \u0645\u062A\u0627\u062D \u0644\u0643\u0644 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062F\u0644\u0648\u0642\u062A\u064A."],
     [/(رقم|تليفون|موبايل|اتصال|اتصل|اكلم|أكلم)/, "\u0631\u0642\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0645\u0648\u062C\u0648\u062F \u0641\u064A \u0635\u0641\u062D\u062A\u0647 \u0644\u0648 \u0645\u062A\u0627\u062D \u0648\u0645\u0639\u0631\u0648\u0641. \u0644\u0648 \u0645\u0634 \u0638\u0627\u0647\u0631 \u064A\u0628\u0642\u0649 \u0645\u0641\u064A\u0634 \u0631\u0642\u0645 \u0645\u0633\u062C\u0644 \u0639\u0646\u062F\u0646\u0627."],
-    [/(صاحب مطعم|مطعمي|سجل|اسجل|أسجل|شراكة|انضم|أنضم|انضمام)/, "\u0644\u0648 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645\u060C \u0627\u0641\u062A\u062D \u062A\u0627\u0628 \xAB\u0627\u0644\u062F\u0639\u0645\xBB \u0648\u0627\u0628\u0639\u062A \u0644\u0646\u0627. \u0647\u0646\u0643\u0645\u0644 \u0645\u0639\u0627\u0643 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628."],
+    [/(صاحب مطعم|مطعمي|سجل|اسجل|أسجل|شراكة|انضم|أنضم|انضمام)/, "\u0644\u0648 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645\u060C \u0627\u062E\u062A\u0627\u0631 \xAB\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\xBB \u062A\u062D\u062A \u0648\u0627\u0628\u0639\u062A\u0644\u0646\u0627 \u0646\u0648\u0639 \u0627\u0644\u0637\u0644\u0628. \u0647\u0646\u0643\u0645\u0644 \u0645\u0639\u0627\u0643 \u0628\u0646\u0641\u0633\u0646\u0627."],
     [/(مواعيد|ساعات|بيفتح|بيقفل|مفتوح|ايه ساعات)/, "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0634 \u0645\u062A\u0633\u062C\u0644\u0629 \u0639\u0646\u062F\u0646\u0627 \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0623\u0641\u0636\u0644 \u062A\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0639\u0645 \u0646\u0641\u0633\u0647."],
     [/(شكرا|شكراً|تسلم|متشكر)/, "\u0627\u0644\u0639\u0641\u0648\u060C \u0646\u0648\u0631\u062A\u0646\u0627."],
-    [/^(سلام|مرحبا|مرحبًا|اهلا|أهلا|هاي|هلا|صباح|مساء|السلام)/, "\u0623\u0647\u0644\u0627 \u0628\u064A\u0643 \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627. \u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0628\u062D\u062B \u0623\u0648 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0623\u0648 \u0642\u0627\u0626\u0645\u062A\u064A\u060C \u0623\u0648 \u0627\u0643\u062A\u0628 \u0633\u0624\u0627\u0644\u0643 \u0648\u0641\u0631\u064A\u0642\u0646\u0627 \u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643."]
+    [/^(سلام|مرحبا|مرحبًا|اهلا|أهلا|هاي|هلا|صباح|مساء|السلام)/, "\u0623\u0647\u0644\u0627 \u0628\u064A\u0643 \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627. \u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0628\u062D\u062B \u0623\u0648 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0623\u0648 \u0642\u0627\u0626\u0645\u062A\u064A\u060C \u0623\u0648 \u0627\u062E\u062A\u0627\u0631 \xAB\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\xBB \u0648\u0641\u0631\u064A\u0642\u0646\u0627 \u0647\u064A\u062A\u0627\u0628\u0639 \u0645\u0639\u0627\u0643."]
   ];
   function autoReply(text) {
     for (const [re3, ans] of RULES) {
@@ -43459,8 +43974,8 @@ This typically indicates that your device does not have a healthy Internet conne
     }
     return { text: "\u0645\u0634 \u0645\u062A\u0623\u0643\u062F \u0645\u0646 \u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0633\u0624\u0627\u0644 \u062F\u0647. \u0648\u0635\u0644\u062A \u0631\u0633\u0627\u0644\u062A\u0643 \u0644\u0644\u0641\u0631\u064A\u0642 \u0648\u0647\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647.", sure: false };
   }
-  function label(from) {
-    return from === "bot" ? "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A" : from === "admin" ? "\u0631\u062F \u0645\u0646 \u0627\u0644\u0641\u0631\u064A\u0642" : "";
+  function who(from) {
+    return from === "bot" ? "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A" : from === "admin" ? "\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : "";
   }
   function fmt(ts3) {
     try {
@@ -43470,10 +43985,78 @@ This typically indicates that your device does not have a healthy Internet conne
       return "";
     }
   }
+  function dayOf(ts3) {
+    try {
+      const d = ts3?.toDate ? ts3.toDate() : null;
+      if (!d) return "";
+      const today = /* @__PURE__ */ new Date();
+      const same = (a, b2) => a.getFullYear() === b2.getFullYear() && a.getMonth() === b2.getMonth() && a.getDate() === b2.getDate();
+      const y = new Date(today.getTime() - 864e5);
+      if (same(d, today)) return "\u0627\u0644\u064A\u0648\u0645";
+      if (same(d, y)) return "\u0623\u0645\u0633";
+      return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
+    } catch {
+      return "";
+    }
+  }
+  function waLink(text) {
+    return "https://wa.me/201003381110?text=" + encodeURIComponent(text.slice(0, 900));
+  }
+  function summaryOf(r81) {
+    return [`\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 \u0645\u0646 \u062A\u0637\u0628\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 (${r81.key})`, `\u0627\u0644\u0646\u0648\u0639: ${r81.type}`, r81.rest ? `\u0627\u0644\u0645\u0637\u0639\u0645: ${r81.rest}` : "", `\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644: ${r81.details}`].filter(Boolean).join("\n");
+  }
+  function requestsOf(msgs) {
+    const out = [];
+    const byKey = {};
+    msgs.forEach((m2) => {
+      const s = parseSvc(m2.text);
+      if (s && m2.from === "user") {
+        const r81 = { key: s.k, type: s.t, rest: s.r, details: s.d, status: "new", ts: m2.ts };
+        byKey[s.k] = r81;
+        out.push(r81);
+      }
+      const st4 = parseSts(m2.text);
+      if (st4 && byKey[st4.k]) byKey[st4.k].status = st4.s;
+    });
+    return out;
+  }
+  function lastReq(msgs) {
+    const all = requestsOf(msgs);
+    return all.length ? all[all.length - 1] : null;
+  }
+  function reqTag(d) {
+    return (d.lastText || "").startsWith("\u0637\u0644\u0628 \u062E\u062F\u0645\u0629") ? d.lastText || "" : "";
+  }
+  function isDemo() {
+    try {
+      const q2 = new URLSearchParams(window.location.search).get("demo") === "1";
+      return q2 || String(window.location.hash || "").includes("demo=1");
+    } catch {
+      return false;
+    }
+  }
+  function ago(min) {
+    return { toDate: () => new Date(Date.now() - min * 6e4) };
+  }
+  var DEMO_MSGS = [
+    { id: "d1", from: "user", text: "\u0639\u0646\u062F\u064A \u0645\u0637\u0639\u0645 \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u0625\u0632\u0627\u064A \u064A\u0646\u0636\u0645 \u0644\u062D\u0643\u0627\u0648\u064A\u0646\u0627", ts: ago(26) },
+    { id: "d2", from: "bot", text: "\u0644\u0648 \u0635\u0627\u062D\u0628 \u0645\u0637\u0639\u0645\u060C \u0627\u062E\u062A\u0627\u0631 \xAB\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\xBB \u062A\u062D\u062A \u0648\u0627\u0628\u0639\u062A\u0644\u0646\u0627 \u0646\u0648\u0639 \u0627\u0644\u0637\u0644\u0628. \u0647\u0646\u0643\u0645\u0644 \u0645\u0639\u0627\u0643 \u0628\u0646\u0641\u0633\u0646\u0627.", ts: ago(26) },
+    { id: "d3", from: "user", text: SVC + JSON.stringify({ k: "HK-48213", t: "\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u0627\u0646\u0627\u062A", r: "\u0645\u0637\u0639\u0645 \u0627\u0644\u0643\u0634\u0631\u064A \u2014 \u0648\u0633\u0637 \u0627\u0644\u0628\u0644\u062F", d: "\u0627\u0644\u0627\u0633\u0645 \u0645\u0643\u062A\u0648\u0628 \u063A\u0644\u0637 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0628\u064A\u0648\u0635\u0644 \u0645\u0643\u0627\u0646 \u062A\u0627\u0646\u064A." }), ts: ago(21) },
+    { id: "d4", from: "bot", text: "\u0627\u0633\u062A\u0644\u0645\u0646\u0627 \u0637\u0644\u0628\u0643 HK-48213 \u0648\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0647\u064A\u062A\u0627\u0628\u0639\u0647 \u0645\u0646 \u0647\u0646\u0627.", ts: ago(21) },
+    { id: "d5", from: "admin", text: "\u0623\u0647\u0644\u0627 \u0645\u062D\u0645\u062F\u060C \u0634\u0643\u0631\u064B\u0627 \u0625\u0646\u0643 \u0642\u0644\u062A\u0644\u0646\u0627. \u0635\u0644\u0651\u062D\u0646\u0627 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u0647\u0646\u0631\u0627\u062C\u0639 \u0628\u0627\u0642\u064A \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629.", ts: ago(9) },
+    { id: "d6", from: "admin", text: STS + JSON.stringify({ k: "HK-48213", s: "active" }), ts: ago(9) }
+  ];
+  var DEMO_CHATS = [
+    { id: "demo1", name: "\u0645\u062D\u0645\u062F", lastText: "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 \xB7 \u062A\u0635\u062D\u064A\u062D \u0628\u064A\u0627\u0646\u0627\u062A \xB7 \u0645\u0637\u0639\u0645 \u0627\u0644\u0643\u0634\u0631\u064A", lastAt: ago(9), unreadAdmin: true },
+    { id: "demo2", name: "\u0633\u0627\u0631\u0629", lastText: "\u0625\u0632\u0627\u064A \u0623\u0636\u064A\u0641 \u0645\u0637\u0639\u0645\u064A\u061F \u0623\u0646\u0627 \u0635\u0627\u062D\u0628\u0629 \u0643\u0627\u0641\u064A\u0647 \u0641\u064A \u0627\u0644\u0645\u0639\u0627\u062F\u064A", lastAt: ago(41), unreadAdmin: true },
+    { id: "demo3", name: "\u0632\u0627\u0626\u0631", lastText: "\u0634\u0643\u0631\u064B\u0627\u060C \u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0627\u062A\u062D\u0644\u062A", lastAt: ago(180), unreadAdmin: false }
+  ];
   function ChatPage() {
+    const demo = (0, import_react30.useMemo)(() => isDemo(), []);
     const [uid, setUid] = (0, import_react30.useState)("");
     const [err, setErr] = (0, import_react30.useState)("");
     const [msgs, setMsgs] = (0, import_react30.useState)([]);
+    const [chat, setChat] = (0, import_react30.useState)({});
     const [text, setText] = (0, import_react30.useState)("");
     const [name, setName] = (0, import_react30.useState)(() => {
       try {
@@ -43483,8 +44066,26 @@ This typically indicates that your device does not have a healthy Internet conne
       }
     });
     const [busy, setBusy] = (0, import_react30.useState)(false);
+    const [pending, setPending] = (0, import_react30.useState)("");
+    const [sheet, setSheet] = (0, import_react30.useState)(false);
+    const [svc, setSvc] = (0, import_react30.useState)(SERVICES[0].id);
+    const [svcRest, setSvcRest] = (0, import_react30.useState)("");
+    const [svcText, setSvcText] = (0, import_react30.useState)("");
+    const [svcErr, setSvcErr] = (0, import_react30.useState)("");
+    const [svcBusy, setSvcBusy] = (0, import_react30.useState)(false);
+    const [online, setOnline] = (0, import_react30.useState)(typeof navigator === "undefined" ? true : navigator.onLine);
     const endRef = (0, import_react30.useRef)(null);
     (0, import_react30.useEffect)(() => {
+      const on4 = () => setOnline(true), off2 = () => setOnline(false);
+      window.addEventListener("online", on4);
+      window.addEventListener("offline", off2);
+      return () => {
+        window.removeEventListener("online", on4);
+        window.removeEventListener("offline", off2);
+      };
+    }, []);
+    (0, import_react30.useEffect)(() => {
+      if (demo) return;
       let un2 = () => {
       };
       try {
@@ -43498,58 +44099,209 @@ This typically indicates that your device does not have a healthy Internet conne
         setErr("\u062A\u0639\u0630\u0631 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0634\u0627\u062A \u062F\u0644\u0648\u0642\u062A\u064A.");
       }
       return () => un2();
-    }, []);
+    }, [demo]);
     (0, import_react30.useEffect)(() => {
-      if (!uid) return;
+      if (demo || !uid) return;
       const { db: db2 } = fb();
       const q2 = OA(jE(db2, "chats", uid, "messages"), xA("ts", "asc"));
       return MA(q2, (s) => setMsgs(s.docs.map((d) => ({ id: d.id, ...d.data() }))), () => setErr("\u062A\u0639\u0630\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0631\u0633\u0627\u0626\u0644."));
+    }, [uid, demo]);
+    (0, import_react30.useEffect)(() => {
+      if (demo || !uid) return;
+      const { db: db2 } = fb();
+      return MA(cd2(db2, "chats", uid), (s) => {
+        try {
+          if (s && s.exists && s.exists()) setChat(s.data() || {});
+        } catch {
+        }
+      }, () => {
+      });
     }, [uid]);
     (0, import_react30.useEffect)(() => {
       endRef.current?.scrollIntoView({ block: "end" });
-    }, [msgs.length]);
+    }, [msgs.length, pending]);
+    async function touch2(extra) {
+      if (demo) return name.trim().slice(0, 30);
+      const { db: db2 } = fb();
+      const n = name.trim().slice(0, 30);
+      try {
+        localStorage.setItem("matam-chat-name", n);
+      } catch {
+      }
+      const base = { name: n, lastAt: ZE(), ...extra };
+      try {
+        await kA(cd2(db2, "chats", uid), base);
+      } catch {
+        await LA(cd2(db2, "chats", uid), { ...base, createdAt: ZE() });
+      }
+      return n;
+    }
     async function send() {
       const t = text.trim().slice(0, 1e3);
       if (!t || !uid || busy) return;
       setBusy(true);
       setErr("");
+      setPending(t);
+      setText("");
       try {
         const { db: db2 } = fb();
-        const n = name.trim().slice(0, 30);
-        try {
-          localStorage.setItem("matam-chat-name", n);
-        } catch {
-        }
-        const chatRef = cd2(db2, "chats", uid);
-        const upd = { name: n, lastAt: ZE(), unreadAdmin: true, lastText: t.slice(0, 80) };
-        try {
-          await kA(chatRef, upd);
-        } catch {
-          await LA(chatRef, { ...upd, createdAt: ZE() });
-        }
+        await touch2({ unreadAdmin: true, lastText: t.slice(0, 80) });
         await VA(jE(db2, "chats", uid, "messages"), { from: "user", text: t, ts: ZE() });
-        setText("");
         const r81 = autoReply(t);
         await VA(jE(db2, "chats", uid, "messages"), { from: "bot", text: r81.text, ts: ZE() });
+        setPending("");
       } catch {
         setErr("\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u0627\u062A\u0628\u0639\u062A\u062A\u0634. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.");
+        setPending("");
+        setText(t);
       }
       setBusy(false);
     }
+    async function submitService() {
+      const body = svcText.trim().slice(0, 800);
+      if (body.length < 5) {
+        setSvcErr("\u0627\u0643\u062A\u0628 \u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0637\u0644\u0628 (\u0665 \u062D\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644).");
+        return;
+      }
+      if (!uid || svcBusy) return;
+      setSvcBusy(true);
+      setSvcErr("");
+      try {
+        const { db: db2 } = fb();
+        const rest = svcRest.trim().slice(0, 60);
+        const key = "HK-" + String(Date.now()).slice(-5);
+        const payload = SVC + JSON.stringify({ k: key, t: svc, r: rest, d: body });
+        await touch2({ unreadAdmin: true, lastText: ("\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 \xB7 " + svc + (rest ? " \xB7 " + rest : "") + " \u2014 " + body).slice(0, 80) });
+        await VA(jE(db2, "chats", uid, "messages"), { from: "user", text: payload, ts: ZE() });
+        await VA(jE(db2, "chats", uid, "messages"), {
+          from: "bot",
+          text: `\u0627\u0633\u062A\u0644\u0645\u0646\u0627 \u0637\u0644\u0628\u0643 ${key} \u0648\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0647\u064A\u062A\u0627\u0628\u0639\u0647 \u0645\u0646 \u0647\u0646\u0627. \u0644\u0648 \u062D\u0627\u0628\u0628 \u062A\u0628\u0639\u062A\u0647 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0643\u0645\u0627\u0646\u060C \u0641\u064A\u0647 \u0632\u0631\u0627\u0631 \u062A\u062D\u062A \u0643\u0627\u0631\u062A \u0627\u0644\u0637\u0644\u0628.`,
+          ts: ZE()
+        });
+        setSheet(false);
+        setSvcText("");
+        setSvcRest("");
+      } catch {
+        setSvcErr("\u0627\u0644\u0637\u0644\u0628 \u0645\u0627\u062A\u0628\u0639\u062A\u0634. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.");
+      }
+      setSvcBusy(false);
+    }
+    const viewMsgs = demo ? DEMO_MSGS : msgs;
+    const groups = (0, import_react30.useMemo)(() => {
+      const out = [];
+      for (const m2 of viewMsgs) {
+        if (parseSts(m2.text)) continue;
+        const d = dayOf(m2.ts);
+        const last = out[out.length - 1];
+        if (last && last.day === d) last.items.push(m2);
+        else out.push({ day: d, items: [m2] });
+      }
+      return out;
+    }, [viewMsgs]);
+    const req = (0, import_react30.useMemo)(() => lastReq(viewMsgs), [viewMsgs]);
+    const reqOpen = !!req && req.status !== "done";
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0634\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", fact: "\u0627\u0633\u0623\u0644 \u0648\u0647\u0646\u0631\u062F", intro: "\u0631\u062F\u0648\u062F \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u0648\u0631\u064A\u0629\u060C \u0648\u0644\u0648 \u0627\u0644\u0633\u0624\u0627\u0644 \u0645\u062D\u062A\u0627\u062C \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0646\u0641\u0633\u0647" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0634\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", fact: "\u062F\u0627\u062E\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", intro: "\u0627\u0633\u0623\u0644\u060C \u0627\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\u060C \u0648\u062A\u0627\u0628\u0639 \u0637\u0644\u0628\u0643 \u2014 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0631\u062F \u0647\u0646\u0627 \u0628\u0646\u0641\u0633\u0647" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-note", children: "\u0628\u0646\u062D\u0641\u0638 \u0631\u0633\u0627\u0644\u062A\u0643 \u0648\u0627\u0633\u0645\u0643 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A) \u0648\u0645\u0639\u0631\u0651\u0641 \u0645\u062C\u0647\u0648\u0644 \u0644\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u0645\u0641\u064A\u0634 \u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644 \u0648\u0644\u0627 \u0625\u064A\u0645\u064A\u0644 \u0648\u0644\u0627 \u0645\u0648\u0642\u0639." }),
+        demo && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-demo", children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u062A\u0635\u0645\u064A\u0645 \xB7 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062D\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u0644\u0639\u0631\u0636 \u0628\u0633\u060C \u0645\u0634 \u0645\u062D\u0627\u062F\u062B\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629." }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-chat-av", children: "\u062D" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-chat-who", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: "\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u0634\u0627\u062A \u062C\u0648\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \xB7 \u0628\u0646\u0631\u062F \u0628\u0646\u0641\u0633\u0646\u0627" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `mtm-chat-live${online ? "" : " is-off"}`, children: online ? "\u0645\u062A\u0635\u0644" : "\u0645\u0641\u064A\u0634 \u0646\u062A" })
+        ] }),
+        req && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-top", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: req.type }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `mtm-req-status ${statusOf(req.status).cls}`, children: statusOf(req.status).label })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-code", children: [
+            "\u0631\u0642\u0645 \u0627\u0644\u0637\u0644\u0628 ",
+            req.key
+          ] }),
+          req.rest && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-rest", children: [
+            "\u0627\u0644\u0645\u0637\u0639\u0645: ",
+            req.rest
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-req-steps", children: ["new", "active", "done"].map((k4) => {
+            const order = ["new", "active", "done"];
+            const cur = order.indexOf(req.status || "new");
+            const i = order.indexOf(k4);
+            return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: `mtm-step${i <= cur ? " is-on" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("i", {}),
+              statusOf(k4).label
+            ] }, k4);
+          }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { className: "mtm-wa-copy", href: waLink(summaryOf(req)), target: "_blank", rel: "noopener noreferrer", children: "\u0627\u0628\u0639\u062A\u0647 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0643\u0645\u0627\u0646" })
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat-list", role: "log", "aria-live": "polite", children: [
-          msgs.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-empty", children: "\u0627\u0628\u0639\u062A \u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629. \u0627\u0644\u0631\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0628\u064A\u0643\u0648\u0646 \u0639\u0644\u064A\u0647 \u0639\u0644\u0627\u0645\u0629 \xAB\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A\xBB." }),
-          msgs.map((m2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `mtm-bub is-${m2.from}`, children: [
-            m2.from !== "user" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-tag", children: label(m2.from) }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text", children: m2.text }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
-          ] }, m2.id)),
+          viewMsgs.length === 0 && !pending && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-empty", children: "\u0627\u0628\u0639\u062A \u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629\u060C \u0623\u0648 \u0627\u062E\u062A\u0627\u0631 \xAB\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\xBB \u062A\u062D\u062A \u0648\u062D\u062F\u062F \u0646\u0648\u0639\u0647. \u0627\u0644\u0631\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A \u0628\u064A\u0643\u0648\u0646 \u0639\u0644\u064A\u0647 \u0639\u0644\u0627\u0645\u0629 \xAB\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A\xBB." }),
+          groups.map((g2, gi3) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_react30.default.Fragment, { children: [
+            g2.day && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-day", children: g2.day }),
+            g2.items.map((m2) => {
+              const s = parseSvc(m2.text);
+              if (s) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-bub is-user is-req", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-bub-tag", children: [
+                  "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 ",
+                  s.k
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-bub-text", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: s.t }),
+                  s.r ? " \xB7 " + s.r : ""
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text mtm-bub-detail", children: s.d }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
+              ] }, m2.id);
+              return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `mtm-bub is-${m2.from}`, children: [
+                m2.from !== "user" && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-tag", children: who(m2.from) }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text", children: m2.text }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
+              ] }, m2.id);
+            })
+          ] }, gi3)),
+          pending && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-bub is-user is-pending", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text", children: pending }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: "\u0628\u064A\u062A\u0628\u0639\u062A\u2026" })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { ref: endRef })
         ] }),
         err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-err", role: "alert", children: err }),
+        !reqOpen && !sheet && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-svc", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-svc-title", children: "\u0645\u062D\u062A\u0627\u062C \u062E\u062F\u0645\u0629\u061F \u0627\u062E\u062A\u0627\u0631 \u0646\u0648\u0639 \u0627\u0644\u0637\u0644\u0628" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-svc-grid", children: SERVICES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { className: "mtm-svc-chip", onClick: () => {
+            setSvc(s.id);
+            setSheet(true);
+            setSvcErr("");
+          }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-svc-ic", children: s.icon }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-svc-lb", children: s.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-svc-ht", children: s.hint })
+          ] }, s.id)) })
+        ] }),
+        sheet && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-svc-form", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-svc-title", children: "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 \u062C\u062F\u064A\u062F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-svc-picks", children: SERVICES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { className: `mtm-chip${svc === s.id ? " is-on" : ""}`, onClick: () => setSvc(s.id), children: [
+            s.icon,
+            " ",
+            s.label
+          ] }, s.id)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "mtm-svc-field", value: svcRest, maxLength: 60, placeholder: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 (\u0644\u0648 \u0627\u0644\u0637\u0644\u0628 \u0639\u0646 \u0645\u0637\u0639\u0645 \u0645\u0639\u064A\u0646)", onChange: (e2) => setSvcRest(e2.target.value) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("textarea", { className: "mtm-svc-field", rows: 3, maxLength: 800, value: svcText, placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644: \u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0645\u062D\u062A\u0627\u062C\u0647 \u0628\u0627\u0644\u0638\u0628\u0637\u061F", onChange: (e2) => setSvcText(e2.target.value) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-svc-count", children: [
+            svcText.trim().length,
+            "/800"
+          ] }),
+          svcErr && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-err", children: svcErr }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-svc-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chat-send", disabled: svcBusy || !online, onClick: () => void submitService(), children: svcBusy ? "\u2026" : "\u0627\u0628\u0639\u062A \u0627\u0644\u0637\u0644\u0628" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-svc-cancel", onClick: () => {
+              setSheet(false);
+              setSvcErr("");
+            }, children: "\u0625\u0644\u063A\u0627\u0621" })
+          ] })
+        ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "mtm-chat-name", value: name, maxLength: 30, placeholder: "\u0627\u0633\u0645\u0643 \u0627\u0644\u0623\u0648\u0644 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)", onChange: (e2) => setName(e2.target.value) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("textarea", { className: "mtm-chat-input", value: text, maxLength: 1e3, rows: 2, placeholder: "\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u062A\u0643", onChange: (e2) => setText(e2.target.value), onKeyDown: (e2) => {
@@ -43558,21 +44310,64 @@ This typically indicates that your device does not have a healthy Internet conne
               void send();
             }
           } }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chat-send", disabled: !text.trim() || !uid || busy, onClick: () => void send(), children: busy ? "\u2026" : "\u0625\u0631\u0633\u0627\u0644" })
-        ] })
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chat-send", disabled: !text.trim() || !uid || busy || !online, onClick: () => void send(), children: busy ? "\u2026" : "\u0625\u0631\u0633\u0627\u0644" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-note", children: "\u0628\u0646\u062D\u0641\u0638 \u0631\u0633\u0627\u0644\u062A\u0643 \u0648\u0627\u0633\u0645\u0643 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A) \u0648\u0645\u0639\u0631\u0651\u0641 \u0645\u062C\u0647\u0648\u0644 \u0644\u0644\u062C\u0647\u0627\u0632 \u0628\u0633. \u0645\u0641\u064A\u0634 \u0631\u0642\u0645 \u0645\u0648\u0628\u0627\u064A\u0644 \u0648\u0644\u0627 \u0625\u064A\u0645\u064A\u0644 \u0648\u0644\u0627 \u0645\u0648\u0642\u0639. \u0627\u0644\u0631\u062F\u0648\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0628\u062A\u064A\u062C\u064A \u0645\u0646 \u0642\u0648\u0627\u0639\u062F \u062C\u0627\u0647\u0632\u0629 \u0648\u0645\u0643\u062A\u0648\u0628 \u0639\u0644\u064A\u0647\u0627 \xAB\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A\xBB\u060C \u0645\u0634 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064A." })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/support", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062F\u0639\u0645" })
     ] });
   }
+  function beep() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const o = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = 880;
+      g2.gain.value = 0.06;
+      o.connect(g2);
+      g2.connect(ctx.destination);
+      o.start();
+      o.frequency.setValueAtTime(660, ctx.currentTime + 0.13);
+      o.stop(ctx.currentTime + 0.26);
+      setTimeout(() => {
+        try {
+          ctx.close();
+        } catch {
+        }
+      }, 800);
+    } catch {
+    }
+  }
+  var QUICK = [
+    "\u0623\u0647\u0644\u0627 \u0628\u064A\u0643\u060C \u0648\u0635\u0644\u0646\u0627 \u0637\u0644\u0628\u0643 \u0648\u0647\u0646\u0631\u062C\u0639\u0644\u0643 \u0628\u0646\u0641\u0633\u0646\u0627.",
+    "\u0645\u0645\u0643\u0646 \u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0628\u0627\u0644\u0638\u0628\u0637\u061F",
+    "\u0627\u062A\u0623\u0643\u062F\u0646\u0627 \u0645\u0646 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0648\u0639\u062F\u0651\u0644\u0646\u0627\u0647\u0627. \u0634\u0643\u0631\u064B\u0627 \u0625\u0646\u0643 \u0642\u0644\u062A\u0644\u0646\u0627.",
+    "\u0637\u0644\u0628\u0643 \u0627\u062A\u0646\u0641\u0630. \u0644\u0648 \u0645\u062D\u062A\u0627\u062C \u062D\u0627\u062C\u0629 \u062A\u0627\u0646\u064A\u0629 \u0625\u062D\u0646\u0627 \u0647\u0646\u0627."
+  ];
   function AdminPage() {
+    const demo = (0, import_react30.useMemo)(() => isDemo(), []);
     const [user, setUser] = (0, import_react30.useState)(null);
     const [ready, setReady] = (0, import_react30.useState)(false);
     const [chats, setChats] = (0, import_react30.useState)([]);
+    const [tab, setTab] = (0, import_react30.useState)("need");
     const [sel, setSel] = (0, import_react30.useState)("");
     const [msgs, setMsgs] = (0, import_react30.useState)([]);
     const [text, setText] = (0, import_react30.useState)("");
     const [err, setErr] = (0, import_react30.useState)("");
-    const isAdmin = !!user && !user.isAnonymous && user.email === ADMIN_EMAIL;
+    const [notif, setNotif] = (0, import_react30.useState)(() => {
+      try {
+        return localStorage.getItem("hk-admin-notif") === "1";
+      } catch {
+        return false;
+      }
+    });
+    const [perm, setPerm] = (0, import_react30.useState)(() => typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+    const known = (0, import_react30.useRef)(/* @__PURE__ */ new Set());
+    const primed = (0, import_react30.useRef)(false);
+    const isAdmin = demo || !!user && !user.isAnonymous && user.email === ADMIN_EMAIL;
     (0, import_react30.useEffect)(() => {
       try {
         const { auth } = fb();
@@ -43585,12 +44380,42 @@ This typically indicates that your device does not have a healthy Internet conne
       }
     }, []);
     (0, import_react30.useEffect)(() => {
-      if (!isAdmin) return;
+      if (!isAdmin || demo) return;
       const { db: db2 } = fb();
       const q2 = OA(jE(db2, "chats"), xA("lastAt", "desc"));
-      return MA(q2, (s) => setChats(s.docs.map((d) => ({ id: d.id, ...d.data() }))), () => setErr("\u062A\u0639\u0630\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A."));
-    }, [isAdmin]);
+      return MA(q2, (s) => {
+        const rows2 = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        setChats(rows2);
+        const fresh = [];
+        rows2.forEach((r81) => {
+          if (!r81.unreadAdmin) return;
+          if (!known.current.has(r81.id)) {
+            known.current.add(r81.id);
+            if (primed.current) fresh.push(r81);
+          }
+        });
+        if (primed.current && fresh.length) {
+          if (notif && typeof Notification !== "undefined" && Notification.permission === "granted") {
+            fresh.slice(0, 3).forEach((r81) => {
+              try {
+                new Notification("\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u2014 \u062D\u062F \u0645\u062D\u062A\u0627\u062C \u062E\u062F\u0645\u0629", {
+                  body: `${r81.name || "\u0632\u0627\u0626\u0631"}: ${(r81.lastText || "").slice(0, 90)}`,
+                  tag: "hk-" + r81.id
+                });
+              } catch {
+              }
+            });
+          }
+          beep();
+        }
+        primed.current = true;
+      }, () => setErr("\u062A\u0639\u0630\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A."));
+    }, [isAdmin, notif, demo]);
     (0, import_react30.useEffect)(() => {
+      if (demo) {
+        setMsgs(sel ? DEMO_MSGS : []);
+        return;
+      }
       if (!isAdmin || !sel) {
         setMsgs([]);
         return;
@@ -43601,6 +44426,18 @@ This typically indicates that your device does not have a healthy Internet conne
       const q2 = OA(jE(db2, "chats", sel, "messages"), xA("ts", "asc"));
       return MA(q2, (s) => setMsgs(s.docs.map((d) => ({ id: d.id, ...d.data() }))));
     }, [isAdmin, sel]);
+    const rows = demo ? DEMO_CHATS : chats;
+    const unreadChats = rows.filter((c) => c.unreadAdmin);
+    const reqChats = rows.filter((c) => reqTag(c));
+    (0, import_react30.useEffect)(() => {
+      if (!isAdmin) return;
+      const n = unreadChats.length;
+      const base = "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627";
+      document.title = n > 0 ? `(${n}) ${base}` : base;
+      return () => {
+        document.title = "\u062D\u0643\u0627\u0648\u064A\u0646\u0627";
+      };
+    }, [isAdmin, unreadChats.length]);
     async function login() {
       setErr("");
       try {
@@ -43610,12 +44447,50 @@ This typically indicates that your device does not have a healthy Internet conne
         setErr("\u062A\u0639\u0630\u0631 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644.");
       }
     }
+    async function enableNotif() {
+      if (typeof Notification === "undefined") {
+        setErr("\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0628\u064A\u062F\u0639\u0645 \u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062C\u0647\u0627\u0632.");
+        return;
+      }
+      try {
+        const p = await Notification.requestPermission();
+        setPerm(p);
+        if (p === "granted") {
+          setNotif(true);
+          try {
+            localStorage.setItem("hk-admin-notif", "1");
+          } catch {
+          }
+          try {
+            new Notification("\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0627\u062A\u0641\u0639\u0651\u0644\u062A", { body: "\u0647\u064A\u0648\u0635\u0644\u0643 \u062A\u0646\u0628\u064A\u0647 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u0644\u0645\u0627 \u062D\u062F \u064A\u0637\u0644\u0628 \u062E\u062F\u0645\u0629\u060C \u0637\u0648\u0644 \u0645\u0627 \u0627\u0644\u0635\u0641\u062D\u0629 \u0645\u0641\u062A\u0648\u062D\u0629." });
+          } catch {
+          }
+        } else setErr("\u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0631\u0641\u0636 \u0627\u0644\u0625\u0630\u0646. \u062A\u0642\u062F\u0631 \u062A\u0641\u062A\u062D\u0647 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639.");
+      } catch {
+        setErr("\u062A\u0639\u0630\u0631 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0646\u0628\u064A\u0647\u0627\u062A.");
+      }
+    }
+    async function setStatus(r81, s) {
+      if (demo || !sel) return;
+      const { db: db2 } = fb();
+      try {
+        await VA(jE(db2, "chats", sel, "messages"), { from: "admin", text: STS + JSON.stringify({ k: r81.key, s }), ts: ZE() });
+        await kA(cd2(db2, "chats", sel), {
+          lastText: ("\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 \xB7 " + r81.type + " \xB7 " + statusOf(s).label + (r81.rest ? " \xB7 " + r81.rest : "")).slice(0, 80)
+        }).catch(() => {
+        });
+      } catch {
+        setErr("\u062A\u0639\u0630\u0631 \u062A\u062D\u062F\u064A\u062B \u062D\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628.");
+      }
+    }
     async function reply() {
       const t = text.trim().slice(0, 1e3);
-      if (!t || !sel) return;
+      if (demo || !t || !sel) return;
+      const { db: db2 } = fb();
       try {
-        const { db: db2 } = fb();
         await VA(jE(db2, "chats", sel, "messages"), { from: "admin", text: t, ts: ZE() });
+        await kA(cd2(db2, "chats", sel), { lastText: t.slice(0, 80), lastAt: ZE() }).catch(() => {
+        });
         setText("");
       } catch {
         setErr("\u0627\u0644\u0631\u062F \u0645\u0627\u062A\u0628\u0639\u062A\u0634.");
@@ -43628,31 +44503,85 @@ This typically indicates that your device does not have a healthy Internet conne
       user && !user.isAnonymous && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-err", children: "\u0627\u0644\u062D\u0633\u0627\u0628 \u062F\u0647 \u0645\u0634 \u0645\u0635\u0631\u0651\u062D \u0644\u0647." }),
       err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-err", children: err })
     ] });
-    const unread = chats.filter((c) => c.unreadAdmin).length;
+    const cur = rows.find((c) => c.id === sel);
+    const curReq = lastReq(msgs);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644", fact: `${unread} \u063A\u064A\u0631 \u0645\u0642\u0631\u0648\u0621\u0629`, intro: `${chats.length} \u0645\u062D\u0627\u062F\u062B\u0629` }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0631\u0633\u0627\u0626\u0644", fact: `${unreadChats.length} \u0645\u062D\u062A\u0627\u062C \u0631\u062F`, intro: `${reqChats.length} \u0641\u064A\u0647\u0627 \u0637\u0644\u0628\u0627\u062A \u062E\u062F\u0645\u0629 \xB7 ${rows.length} \u0641\u064A \u0627\u0644\u0635\u0646\u062F\u0648\u0642` }),
+      demo && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-demo", children: "\u0645\u0639\u0627\u064A\u0646\u0629 \u062A\u0635\u0645\u064A\u0645 \xB7 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A \u062A\u062D\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u0644\u0639\u0631\u0636 \u0628\u0633\u060C \u0645\u0634 \u0628\u064A\u0627\u0646\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629." }),
       err && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-err", children: err }),
-      !sel && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-inbox", children: [
-        chats.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-empty", children: "\u0645\u0641\u064A\u0634 \u0631\u0633\u0627\u0626\u0644 \u0644\u0633\u0647." }),
-        chats.map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { className: `mtm-inbox-row${c.unreadAdmin ? " is-unread" : ""}`, onClick: () => setSel(c.id), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: c.name || "\u0632\u0627\u0626\u0631" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: c.lastText || "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("em", { children: fmt(c.lastAt) })
-        ] }, c.id))
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-adminbar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `mtm-notify${notif && perm === "granted" ? " is-on" : ""}`, children: notif && perm === "granted" ? "\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062C\u0647\u0627\u0632 \u0634\u063A\u0627\u0644\u0629" : "\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062C\u0647\u0627\u0632 \u0645\u0642\u0641\u0648\u0644\u0629" }),
+        !(notif && perm === "granted") && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-notify-btn", onClick: () => void enableNotif(), children: "\u0641\u0639\u0651\u0644 \u0627\u0644\u062A\u0646\u0628\u064A\u0647\u0627\u062A" })
+      ] }),
+      !sel && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-tabs", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { className: `mtm-tab2${tab === "need" ? " is-on" : ""}`, onClick: () => setTab("need"), children: [
+            "\u0645\u062D\u062A\u0627\u062C \u0631\u062F",
+            unreadChats.length ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("em", { className: "mtm-count", children: unreadChats.length }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: `mtm-tab2${tab === "all" ? " is-on" : ""}`, onClick: () => setTab("all"), children: "\u0643\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-inbox", children: [
+          (tab === "need" ? unreadChats : rows).length === 0 && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-empty", children: tab === "need" ? "\u0645\u0641\u064A\u0634 \u062D\u062F \u0645\u0633\u062A\u0646\u064A \u0631\u062F \u062F\u0644\u0648\u0642\u062A\u064A." : "\u0645\u0641\u064A\u0634 \u0645\u062D\u0627\u062F\u062B\u0627\u062A \u0644\u0633\u0647." }),
+          (tab === "need" ? unreadChats : rows).map((c) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("button", { className: `mtm-inbox-row${c.unreadAdmin ? " is-unread" : ""}`, onClick: () => setSel(c.id), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
+              c.name || "\u0632\u0627\u0626\u0631",
+              reqTag(c) ? " \xB7 \u0637\u0644\u0628 \u062E\u062F\u0645\u0629" : ""
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: c.lastText || "" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("em", { children: fmt(c.lastAt) })
+          ] }, c.id))
+        ] })
       ] }),
       sel && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-inbox-back", onClick: () => setSel(""), children: "\u2190 \u0643\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-list", children: msgs.map((m2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `mtm-bub is-${m2.from === "admin" ? "user" : m2.from === "user" ? "admin" : "bot"}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-tag", children: m2.from === "user" ? "\u0627\u0644\u0639\u0645\u064A\u0644" : m2.from === "bot" ? "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A" : "\u0623\u0646\u062A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text", children: m2.text }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
-        ] }, m2.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-inbox-back", onClick: () => {
+          setSel("");
+          setText("");
+        }, children: "\u2190 \u0643\u0644 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0627\u062A" }),
+        cur && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-top", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: curReq ? curReq.type : "\u0645\u062D\u0627\u062F\u062B\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `mtm-req-status ${statusOf(curReq?.status).cls}`, children: curReq ? statusOf(curReq.status).label : "\u2014" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-meta", children: [
+            cur.name || "\u0632\u0627\u0626\u0631",
+            curReq?.key ? " \xB7 " + curReq.key : "",
+            curReq?.rest ? " \xB7 " + curReq.rest : ""
+          ] }),
+          curReq && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-req-body", children: curReq.details }),
+          curReq && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-req-acts", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chip", onClick: () => void setStatus(curReq, "active"), children: "\u062C\u0627\u0631\u064A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chip is-done", onClick: () => void setStatus(curReq, "done"), children: "\u062A\u0645" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-chat-list", children: msgs.filter((m2) => !parseSts(m2.text)).map((m2) => {
+          const s = parseSvc(m2.text);
+          if (s) return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-bub is-admin is-req", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-bub-tag", children: [
+              "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629 ",
+              s.k
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "mtm-bub-text", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: s.t }),
+              s.r ? " \xB7 " + s.r : ""
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text mtm-bub-detail", children: s.d }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
+          ] }, m2.id);
+          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `mtm-bub is-${m2.from === "admin" ? "user" : m2.from === "user" ? "admin" : "bot"}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-tag", children: m2.from === "user" ? "\u0627\u0644\u0639\u0645\u064A\u0644" : m2.from === "bot" ? "\u0631\u062F \u062A\u0644\u0642\u0627\u0626\u064A" : "\u0623\u0646\u062A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-text", children: m2.text }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "mtm-bub-time", children: fmt(m2.ts) })
+          ] }, m2.id);
+        }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mtm-quick", children: QUICK.map((q2) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chip", onClick: () => setText(q2), children: q2.length > 34 ? q2.slice(0, 32) + "\u2026" : q2 }, q2)) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mtm-chat-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("textarea", { className: "mtm-chat-input", value: text, rows: 2, maxLength: 1e3, placeholder: "\u0627\u0643\u062A\u0628 \u0631\u062F\u0643", onChange: (e2) => setText(e2.target.value) }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "mtm-chat-send", disabled: !text.trim(), onClick: () => void reply(), children: "\u0631\u062F" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0631\u062F \u0628\u064A\u0638\u0647\u0631 \u0644\u0644\u0639\u0645\u064A\u0644 \u0628\u0639\u0644\u0627\u0645\u0629 \xAB\u0631\u062F \u0645\u0646 \u0627\u0644\u0641\u0631\u064A\u0642\xBB." })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0625\u0632\u0627\u064A \u0627\u0644\u062A\u0646\u0628\u064A\u0647 \u0628\u064A\u0648\u0635\u0644", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qo, { children: "\u0627\u0644\u0635\u0646\u062F\u0648\u0642 \u062F\u0647 \u0628\u064A\u062A\u062D\u062F\u0651\u062B \u0644\u062D\u0638\u064A\u064B\u0627 \u0644\u0645\u0627 \u0623\u064A \u062D\u062F \u064A\u0628\u0639\u062A \u0631\u0633\u0627\u0644\u0629 \u0623\u0648 \u064A\u0641\u062A\u062D \u0637\u0644\u0628 \u062E\u062F\u0645\u0629. \u0644\u0648 \u0641\u0639\u0651\u0644\u062A \u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062C\u0647\u0627\u0632\u060C \u0628\u064A\u062C\u064A\u0644\u0643 \u062A\u0646\u0628\u064A\u0647 \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0637\u0648\u0644 \u0645\u0627 \u0627\u0644\u0635\u0641\u062D\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0641\u064A \u062A\u0627\u0628\u060C \u062D\u062A\u0649 \u0644\u0648 \u0645\u0634 \u0634\u0627\u064A\u0641\u0647\u0627. \u0644\u0648 \u0627\u0644\u0635\u0641\u062D\u0629 \u0645\u0642\u0641\u0648\u0644\u0629 \u062A\u0645\u0627\u0645\u064B\u0627 \u0645\u0641\u064A\u0634 \u062A\u0646\u0628\u064A\u0647\u060C \u0644\u0623\u0646 \u062F\u0647 \u0645\u062D\u062A\u0627\u062C \u0633\u064A\u0631\u0641\u0631 \u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0645\u062F\u0641\u0648\u0639." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0631\u062F \u0628\u064A\u0638\u0647\u0631 \u0644\u0644\u0639\u0645\u064A\u0644 \u0628\u0639\u0644\u0627\u0645\u0629 \xAB\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627\xBB. \u062D\u0627\u0644\u0629 \u0627\u0644\u0637\u0644\u0628 \u0628\u062A\u0638\u0647\u0631 \u0644\u0644\u0639\u0645\u064A\u0644 \u0644\u062D\u0638\u064A\u064B\u0627." })
     ] });
   }
 
@@ -43674,6 +44603,13 @@ This typically indicates that your device does not have a healthy Internet conne
   function Logo({ size = 64 }) {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { className: "mtm-logo", src: icon_default, width: size, height: size, alt: "\u0634\u0639\u0627\u0631 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" });
   }
+  function MMMonogram({ size = 34 }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("svg", { className: "mtm-mm", width: size, height: size, viewBox: "0 0 44 44", role: "img", "aria-label": "MM monogram", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("rect", { x: "1.3", y: "1.3", width: "41.4", height: "41.4", rx: "13", fill: "none", stroke: "currentColor", strokeWidth: "1.7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("text", { x: "22", y: "29", textAnchor: "middle", fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "15", fontWeight: "700", letterSpacing: ".6", fill: "currentColor", children: "MM" })
+    ] });
+  }
+  var OWNER_LINE = "ENG/ MOHAMED MAGED \xB7 OWNER";
   function CatIcon({ id: id3, size = 30 }) {
     const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
     switch (id3) {
@@ -43823,8 +44759,7 @@ This typically indicates that your device does not have a healthy Internet conne
           catOf(r81.cat).name,
           " \xB7 ",
           areaOf(r81.area).name,
-          " \xB7 ",
-          PRICE_WORDS[r81.price],
+          r81.price > 0 ? ` \xB7 ${PRICE_WORDS[r81.price]}` : "",
           r81.reviews != null && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
             " \xB7 ",
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: r81.reviews.toLocaleString("en-US") }),
@@ -43843,11 +44778,23 @@ This typically indicates that your device does not have a healthy Internet conne
   }
   function Search() {
     const [q2, setQ] = (0, import_react31.useState)("");
-    const hits = (0, import_react31.useMemo)(() => q2.trim() ? RESTAURANTS.filter((r81) => r81.name.includes(q2.trim())).slice(0, 8) : [], [q2]);
+    const term = q2.trim();
+    const all = (0, import_react31.useMemo)(() => term ? RESTAURANTS.filter((r81) => matchQuery(r81, term)) : [], [term]);
+    const hits = all.slice(0, 8);
+    const fallback = (0, import_react31.useMemo)(() => term && all.length === 0 ? topRating(3) : [], [term, all.length]);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0628\u062D\u062B \u0633\u0631\u064A\u0639", heading: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u062F\u0648\u0651\u0631 \u0628\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645", value: q2, onChange: setQ }),
-      q2.trim() && hits.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u062A\u0627\u0626\u062C \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645 \u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0623\u0648\u0644\u0649." }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: hits.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u062F\u0648\u0651\u0631 \u0628\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0623\u0648 \u0627\u0644\u0623\u0643\u0644\u0629 \u0623\u0648 \u0627\u0644\u0645\u0646\u0637\u0642\u0629", value: q2, onChange: setQ }),
+      term && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Zo, { children: [
+        all.length > 0 ? `${all.length} \u0646\u062A\u064A\u062C\u0629` : "\u0645\u0641\u064A\u0634 \u0646\u062A\u064A\u062C\u0629 \u0628\u0627\u0644\u0627\u0633\u0645 \u062F\u0647",
+        " \u2014 \u0628\u062A\u062F\u0648\u0651\u0631 \u0639\u0631\u0628\u064A \u0628\u0623\u064A \u0643\u062A\u0627\u0628\u0629 (\u0623/\u0627\u060C \u0649/\u064A\u060C \u0629/\u0647) \u0648\u0641\u064A \u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u0627\u0644\u0623\u0643\u0644\u0629 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: hits.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
+      all.length > 8 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/explore", children: [
+        "\u0643\u0645\u0651\u0644 \u0627\u0644\u0628\u062D\u062B \u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0645\u0627\u0643\u0646 (",
+        all.length,
+        ")"
+      ] }),
+      fallback.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0645\u0645\u0643\u0646 \u064A\u0639\u062C\u0628\u0643", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: fallback.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) })
     ] });
   }
   function useLocalSet(key) {
@@ -43968,6 +44915,11 @@ ${url}`).then(() => {
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandHero, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Search, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(FeatureStrip, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(InstallHint, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0627\u0644\u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645\u064B\u0627", heading: "\u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: topRating(5).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0627\u0644\u0644\u064A \u0639\u0644\u064A\u0647\u0627 \u062A\u0642\u064A\u064A\u0645 \u062D\u0642\u064A\u0642\u064A \u064850 \u062A\u0642\u064A\u064A\u0645 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060C \u0645\u0631\u062A\u0628\u0629 \u0628\u0627\u0644\u0623\u0639\u0644\u0649." })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u062D\u0648\u0627\u0644\u064A\u0643", heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: near.run, disabled: near.status === "busy", children: near.status === "busy" ? "\u0628\u0646\u062D\u062F\u062F \u0645\u0643\u0627\u0646\u0643\u2026" : "\u0627\u0639\u0631\u0636 \u0627\u0644\u0623\u0642\u0631\u0628 \u0644\u064A" }),
         near.status === "err" && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0645\u0634 \u0642\u0627\u062F\u0631\u064A\u0646 \u0646\u0648\u0635\u0644 \u0644\u0645\u0648\u0642\u0639\u0643. \u0641\u0639\u0651\u0644 \u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u062E\u062A\u0627\u0631 \u0645\u0646\u0637\u0642\u062A\u0643 \u062A\u062D\u062A." }),
@@ -44101,8 +45053,8 @@ ${url}`).then(() => {
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: area.name, fact: `${inArea(area.id).length} \u0645\u0637\u0627\u0639\u0645`, intro: area.blurb }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0642\u0633\u0645", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-chips", children: ["all", ...CATS.map((c) => c.id)].map((id3) => {
-        const label2 = id3 === "all" ? "\u0627\u0644\u0643\u0644" : catOf(id3).name;
-        return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${cat === id3 ? " is-on" : ""}`, onClick: () => setCat(id3), children: label2 }, id3);
+        const label = id3 === "all" ? "\u0627\u0644\u0643\u0644" : catOf(id3).name;
+        return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${cat === id3 ? " is-on" : ""}`, onClick: () => setCat(id3), children: label }, id3);
       }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} \u0645\u0637\u0627\u0639\u0645`, heading: true, children: list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0637\u0627\u0639\u0645 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0647\u0646\u0627 \u0628\u0639\u062F." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
@@ -44124,7 +45076,7 @@ ${url}`).then(() => {
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
-  var itemsOf = (r81) => MENUS[r81.cuisine].flatMap((s) => s.items);
+  var itemsOf = (r81) => (MENUS[r81.cuisine] ?? MENUS.general ?? []).flatMap((s) => s.items);
   function orderText(r81, cart) {
     const lines = Object.entries(cart).filter(([, q2]) => q2 > 0).map(([n, q2]) => {
       const item = itemsOf(r81).find((i) => i.n === n);
@@ -44174,7 +45126,8 @@ ${lines.join("\n")}
     import_react31.default.useEffect(() => {
       pushRecent(r81.id);
     }, [r81.id]);
-    const menu = MENUS[r81.cuisine];
+    const menu = MENUS[r81.cuisine] ?? MENUS.general ?? [];
+    const nearby = import_react31.default.useMemo(() => nearbyOf(r81, 4), [r81.id]);
     const total = cartTotal(r81, cart);
     const count = Object.values(cart).reduce((s, q2) => s + q2, 0);
     const add = (n) => setCart((c) => ({ ...c, [n]: (c[n] ?? 0) + 1 }));
@@ -44282,6 +45235,16 @@ ${lines.join("\n")}
         ] }),
         " \u2014 \u0623\u0643\u0651\u062F \u0637\u0644\u0628\u0643 \u2193"
       ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0623\u0645\u0627\u0643\u0646 \u0642\u0631\u064A\u0628\u0629", heading: `\u062D\u0627\u062C\u0627\u062A \u062A\u0627\u0646\u064A\u0629 \u0641\u064A ${areaOf(r81.area).name}`, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: nearby.map((x3) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: x3 }, x3.id)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("a", { className: "mtm-suplink", href: `https://wa.me/201003381110?text=${encodeURIComponent(`\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u062D\u0643\u0627\u0648\u064A\u0646\u0627: ${r81.name} \u2014 ${r81.addr} (${areaOf(r81.area).name}). \u0627\u0644\u0644\u064A \u0645\u062D\u062A\u0627\u062C \u064A\u062A\u0635\u062D\u062D: `)}`, target: "_blank", rel: "noopener noreferrer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u270D\uFE0F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0641\u064A \u0645\u0639\u0644\u0648\u0645\u0629 \u063A\u0644\u0637\u061F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0642\u0648\u0644\u0644\u0646\u0627 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0635\u062D \u0648\u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u064A\u0635\u0644\u062D\u0647\u0627" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-maplink-cta", children: "\u0628\u0644\u0651\u063A" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: `/area/${r81.area}`, children: [
         "\u0643\u0644 \u0645\u0637\u0627\u0639\u0645 ",
         areaOf(r81.area).name
@@ -44308,6 +45271,15 @@ ${lines.join("\n")}
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062F\u0639\u0645 \u0641\u0646\u064A \u0645\u0628\u0627\u0634\u0631 \u0645\u0646 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u2014 \u0628\u0646\u0631\u062F \u0628\u0633\u0631\u0639\u0629" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-wa-cta", children: "\u0627\u0641\u062A\u062D \u0627\u0644\u0634\u0627\u062A" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "mtm-suplink", to: "/chat", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u{1F9FE}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0637\u0644\u0628 \u062E\u062F\u0645\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("br", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062D\u062C\u0632\u060C \u062A\u0635\u062D\u064A\u062D \u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0637\u0639\u0645\u060C \u0634\u0643\u0648\u0649 \u0623\u0648 \u0627\u0642\u062A\u0631\u0627\u062D \u2014 \u0627\u0641\u062A\u062D \u0637\u0644\u0628 \u0648\u0631\u0642\u0645\u0647 \u0628\u064A\u062A\u0627\u0628\u0639 \u0645\u0639\u0627\u0643 \u0641\u064A \u0627\u0644\u0634\u0627\u062A" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-maplink-cta", children: "\u0627\u0641\u062A\u062D \u0637\u0644\u0628" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0623\u0633\u0626\u0644\u0629 \u0634\u0627\u0626\u0639\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-faq", children: FAQS.map(([q2, a]) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("details", { className: "mtm-faq-item", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("summary", { children: q2 }),
@@ -44445,8 +45417,8 @@ ${lines.join("\n")}
     const [top, setTop] = (0, import_react31.useState)(false);
     const [sort, setSort] = (0, import_react31.useState)("reviews");
     const [q2, setQ] = (0, import_react31.useState)("");
-    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!q2.trim() || r81.name.includes(q2.trim()))), sort), [area, cat, hasMenu, hasPhone, top, sort, q2]);
-    const chip = (on4, label2, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label2 });
+    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && matchQuery(r81, q2)), sort), [area, cat, hasMenu, hasPhone, top, sort, q2]);
+    const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     const reset = () => {
       setArea("");
       setCat("");
@@ -44490,7 +45462,7 @@ ${lines.join("\n")}
     const [pick, setPick] = (0, import_react31.useState)(null);
     const link = location.origin + location.pathname;
     const text = `\u0642\u0627\u0626\u0645\u062A\u064A \u0645\u0646 \u062D\u0643\u0627\u0648\u064A\u0646\u0627:
-` + list.map((r81, i) => `${i + 1}. ${r81.name} (${areaOf(r81.area).name})`).join("\n") + `
+` + list.map((r81, i) => `${i + 1}. ${r81.name} (${areaOf(r81.area).name}${r81.rating != null ? ` \xB7 \u2605 ${r81.rating.toFixed(1)}` : ""})`).join("\n") + `
 ${link}`;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
@@ -44507,7 +45479,13 @@ ${link}`;
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(UIcon, { k: "share" }),
             " \u0634\u0627\u0631\u0643 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-act is-map", onClick: () => setPick(list[Math.floor(Math.random() * list.length)]), children: "\u{1F3B2} \u0627\u062E\u062A\u0627\u0631 \u0644\u064A \u0645\u0637\u0639\u0645" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-act is-map", onClick: () => setPick(list[Math.floor(Math.random() * list.length)]), children: "\u{1F3B2} \u0627\u062E\u062A\u0627\u0631 \u0644\u064A \u0645\u0637\u0639\u0645" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
+            if (window.confirm("\u062A\u0634\u064A\u0644 \u0643\u0644 \u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0645\u0646 \u0642\u0627\u0626\u0645\u062A\u0643\u061F")) {
+              localStorage.removeItem("mtm.favs");
+              location.reload();
+            }
+          }, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0642\u0627\u0626\u0645\u0629" })
         ] }),
         pick && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { to: `/restaurant/${pick.id}`, className: "mtm-picklink", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-pick-dice", children: "\u{1F37D}\uFE0F" }),
@@ -44572,7 +45550,9 @@ ${link}`;
     const [pick, setPick] = (0, import_react31.useState)(null);
     const [spinning, setSpinning] = (0, import_react31.useState)(false);
     const [flash, setFlash] = (0, import_react31.useState)("");
-    const rnd = () => RESTAURANTS[Math.floor(Math.random() * RESTAURANTS.length)];
+    const [area, setArea] = (0, import_react31.useState)("");
+    const pool = (0, import_react31.useMemo)(() => area ? RESTAURANTS.filter((r81) => r81.area === area) : RESTAURANTS, [area]);
+    const rnd = () => pool[Math.floor(Math.random() * pool.length)];
     const spin = () => {
       if (spinning) return;
       setSpinning(true);
@@ -44589,7 +45569,11 @@ ${link}`;
     }, []);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0645\u0634 \u0639\u0627\u0631\u0641 \u062A\u0627\u0643\u0644 \u0641\u064A\u0646\u061F", fact: "\u0627\u062E\u062A\u064A\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064A", intro: "\u0633\u064A\u0628\u0647\u0627 \u0639\u0644\u064A\u0646\u0627\u060C \u0647\u0646\u062E\u062A\u0627\u0631 \u0644\u0643 \u0645\u0637\u0639\u0645 \u0645\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0645\u0648\u062B\u0642\u0629 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0645\u0634 \u0639\u0627\u0631\u0641 \u062A\u0627\u0643\u0644 \u0641\u064A\u0646\u061F", fact: `\u0627\u062E\u062A\u064A\u0627\u0631 \u0639\u0634\u0648\u0627\u0626\u064A \u0645\u0646 ${pool.length}`, intro: "\u0627\u062E\u062A\u0627\u0631 \u0645\u0646\u0637\u0642\u062A\u0643 \u0644\u0648 \u0639\u0627\u064A\u0632\u060C \u0648\u0633\u064A\u0628 \u0627\u0644\u0628\u0627\u0642\u064A \u0639\u0644\u064A\u0646\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${!area ? " is-on" : ""}`, onClick: () => setArea(""), children: "\u0643\u0644 \u0627\u0644\u0642\u0627\u0647\u0631\u0629" }),
+        AREAS.map((x3) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${area === x3.id ? " is-on" : ""}`, onClick: () => setArea(area === x3.id ? "" : x3.id), children: x3.name }, x3.id))
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-spin", children: [
         spinning && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-spin-flash", children: flash }),
         !spinning && pick && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
@@ -44656,9 +45640,42 @@ ${link}`;
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." })
     ] });
   }
+  function AboutPage() {
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0639\u0646 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", fact: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627", intro: "\u062F\u0644\u064A\u0644 \u0623\u0643\u0644 \u0645\u0635\u0631\u064A \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629: \u0645\u0646 \u0643\u0634\u0631\u064A \u0627\u0644\u062D\u064A \u0644\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0641\u0646\u0627\u062F\u0642 \u0639\u0644\u0649 \u0627\u0644\u0646\u064A\u0644" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-aboutid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MMMonogram, { size: 58 }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-aboutid-txt", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { className: "mtm-aboutid-name", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-aboutid-line", dir: "ltr", children: OWNER_LINE })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0625\u064A\u0647 \u0647\u0648", heading: "\u062F\u0644\u064A\u0644 \u0645\u0634 \u0634\u0631\u0643\u0629 \u062A\u0648\u0635\u064A\u0644", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0628\u064A\u0639\u0631\u0651\u0641 \u0627\u0644\u0646\u0627\u0633 \u0628\u0645\u0637\u0627\u0639\u0645 \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u062D\u0633\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645. \u0643\u0644 \u0645\u0643\u0627\u0646 \u0644\u064A\u0647 \u0635\u0641\u062D\u0629 \u0628\u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646\u060C \u0648\u0631\u0642\u0645 \u0627\u0644\u062A\u0644\u064A\u0641\u0648\u0646 \u0648\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F \u0644\u0648 \u0645\u062A\u0627\u062D\u064A\u0646 \u0645\u0646 \u0645\u0635\u062F\u0631 \u0639\u0627\u0645. \u0625\u062D\u0646\u0627 \u0645\u0634 \u0628\u0646\u0642\u0639\u062F \u0628\u064A\u0646\u0643 \u0648\u0628\u064A\u0646 \u0627\u0644\u0645\u0637\u0639\u0645." }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0646\u0633\u062E\u0629", heading: "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0646\u0633\u062E\u0629 \u062F\u064A", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(et2, { items: [
+        { label: "\u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0648\u0627\u0644\u0623\u0645\u0627\u0643\u0646", value: `${RESTAURANTS.length}` },
+        { label: "\u0627\u0644\u0645\u0646\u0627\u0637\u0642", value: `${AREAS.length}` },
+        { label: "\u0627\u0644\u0623\u0642\u0633\u0627\u0645", value: `${CATS.length}` }
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0635\u0627\u062F\u0631", heading: "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u062C\u0627\u064A\u0629 \u0645\u0646\u064A\u0646", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Yo, { items: [
+        "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 (cairo360.com) \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026.",
+        "\u0627\u0644\u0625\u062D\u062F\u0627\u062B\u064A\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0645\u0646 OpenStreetMap\u060C \u0648\u0628\u062F\u0628\u0648\u0633 \u0628\u0633 \u0644\u0644\u0623\u0645\u0627\u0643\u0646 \u0627\u0644\u0644\u064A \u0645\u0648\u0642\u0639\u0647\u0627 \u0627\u062A\u0623\u0643\u062F.",
+        "\u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0644\u064A\u0646\u0643 \u0639\u0644\u0649 \u0645\u0648\u0642\u0639 \u0627\u0644\u0645\u0637\u0639\u0645 \u0646\u0641\u0633\u0647\u060C \u0645\u0634 \u0645\u0646\u0633\u0648\u062E\u0629 \u0639\u0646\u062F\u0646\u0627.",
+        "\u0645\u0641\u064A\u0634 \u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0648\u0644\u0627 \u0623\u0631\u0642\u0627\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062E\u062A\u0631\u0639\u0629: \u0627\u0644\u0644\u064A \u0645\u0634 \u0645\u062A\u0623\u0643\u062F\u064A\u0646 \u0645\u0646\u0647 \u0628\u0646\u0633\u064A\u0628\u0647 \u0641\u0627\u0636\u064A."
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u062D\u0642\u0648\u0642", heading: "\u0627\u0644\u0645\u0644\u0643\u064A\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(qo, { children: [
+        "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u062A\u0637\u0628\u064A\u0642 \u0648\u0645\u062D\u062A\u0648\u0649 \u0645\u0646 \u062A\u0637\u0648\u064A\u0631 \u0648\u0645\u0644\u0643 ",
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: "ENG/ MOHAMED MAGED" }),
+        ". \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0646\u0633\u0648\u0628\u0629 \u0644\u0645\u0635\u0627\u062F\u0631\u0647\u0627 \u0645\u0644\u0643 \u0623\u0635\u062D\u0627\u0628\u0647\u0627."
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
+    ] });
+  }
   function App() {
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(cu, { lang: "ar", dir: "rtl", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DeepLink, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(NetBanner, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-doodle", style: { backgroundImage: `url(${doodle_default})` }, "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Routes, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Home, {}) }),
@@ -44671,6 +45688,7 @@ ${link}`;
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/mylist", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MyListPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/chat", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChatPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/admin", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(AdminPage, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(AboutPage, {}) }),
         AREAS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/area/${a.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(AreaPage, { area: a }) }, a.id)),
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CatPage, { cat: c }) }, c.id)),
         RESTAURANTS.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/restaurant/${r81.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RestaurantPage, { r: r81 }) }, r81.id))
@@ -44679,10 +45697,45 @@ ${link}`;
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 Owned by HIND OSMAN" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { to: "/about", className: "mtm-sign", "aria-label": "\u0639\u0646 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MMMonogram, { size: 30 }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-sign-line", dir: "ltr", children: OWNER_LINE })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-tabpad" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChatFab, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TabBar, {})
     ] }) });
+  }
+  function NetBanner() {
+    const [off2, setOff] = (0, import_react31.useState)(typeof navigator !== "undefined" && navigator.onLine === false);
+    import_react31.default.useEffect(() => {
+      const on4 = () => setOff(false), offf = () => setOff(true);
+      window.addEventListener("online", on4);
+      window.addEventListener("offline", offf);
+      return () => {
+        window.removeEventListener("online", on4);
+        window.removeEventListener("offline", offf);
+      };
+    }, []);
+    if (!off2) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-offline", role: "status", children: "\u0645\u0641\u064A\u0634 \u0646\u062A \u062F\u0644\u0648\u0642\u062A\u064A. \u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0648\u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643 \u0648\u0627\u0644\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0623\u0633\u0645\u0627\u0621 \u0644\u0633\u0647 \u0634\u063A\u0627\u0644\u060C \u0648\u0627\u0644\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u0628\u062A\u062D\u062A\u0627\u062C \u0646\u062A." });
+  }
+  function InstallHint() {
+    const [evt, setEvt] = (0, import_react31.useState)(null);
+    const [done, setDone] = (0, import_react31.useState)(false);
+    import_react31.default.useEffect(() => {
+      const h2 = (e2) => {
+        e2.preventDefault();
+        setEvt(e2);
+      };
+      window.addEventListener("beforeinstallprompt", h2);
+      return () => window.removeEventListener("beforeinstallprompt", h2);
+    }, []);
+    if (!evt || done) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-install", onClick: () => {
+      void evt.prompt();
+      setDone(true);
+    }, children: "\u{1F4F2} \u062B\u0628\u0651\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0639\u0644\u0649 \u0634\u0627\u0634\u0629 \u0645\u0648\u0628\u0627\u064A\u0644\u0643" });
   }
   function ChatFab() {
     const loc = useLocation();
