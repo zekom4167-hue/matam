@@ -44609,7 +44609,7 @@ This typically indicates that your device does not have a healthy Internet conne
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("text", { x: "22", y: "29", textAnchor: "middle", fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "15", fontWeight: "700", letterSpacing: ".6", fill: "currentColor", children: "MM" })
     ] });
   }
-  var OWNER_LINE = "ENG/ MOHAMED MAGED \xB7 OWNER";
+  var OWNER_LINE = "ENG/ MOHAMED MAGED \xB7 OWNER & DEVELOPER";
   function CatIcon({ id: id3, size = 30 }) {
     const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
     switch (id3) {
@@ -45636,8 +45636,8 @@ ${link}`;
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(qo, { children: "\u0641\u064A \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0628\u064A\u062C\u0647\u0632 \u0641\u0631\u064A\u0642 \u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u0637\u0639\u0645 \u0628\u0627\u0644\u0643\u0627\u0645\u0644\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0628\u062A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u062F\u0644\u064A\u0644 \u0648\u062A\u0633\u062A\u0642\u0628\u0644 \u0627\u0644\u0637\u0644\u0628\u0627\u062A." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0639\u062F\u062F \u0645\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0645\u0646 \u062F\u0644\u064A\u0644 Cairo360 (cairo360.com)\u060C \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631." }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "Owner \xB7 HIND OSMAN" }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F\u060C \u0645\u0627\u0644\u0643 \u0648\u0645\u0637\u0648\u0651\u0631" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", children: "\xA9 2026 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F. \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629." })
     ] });
   }
   function AboutPage() {
@@ -45665,10 +45665,10 @@ ${link}`;
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u062D\u0642\u0648\u0642", heading: "\u0627\u0644\u0645\u0644\u0643\u064A\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(qo, { children: [
         "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u062A\u0637\u0628\u064A\u0642 \u0648\u0645\u062D\u062A\u0648\u0649 \u0645\u0646 \u062A\u0637\u0648\u064A\u0631 \u0648\u0645\u0644\u0643 ",
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: "ENG/ MOHAMED MAGED" }),
-        ". \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0646\u0633\u0648\u0628\u0629 \u0644\u0645\u0635\u0627\u062F\u0631\u0647\u0627 \u0645\u0644\u0643 \u0623\u0635\u062D\u0627\u0628\u0647\u0627."
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: "\u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F" }),
+        " (ENG/ MOHAMED MAGED)\u060C \u0645\u0627\u0644\u0643 \u0648\u0645\u0637\u0648\u0651\u0631. \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0646\u0633\u0648\u0628\u0629 \u0644\u0645\u0635\u0627\u062F\u0631\u0647\u0627 \u0645\u0644\u0643 \u0623\u0635\u062D\u0627\u0628\u0647\u0627."
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", children: "\xA9 2026 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F. \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
@@ -45695,8 +45695,8 @@ ${link}`;
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", dir: "ltr", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 Owned by HIND OSMAN" }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", dir: "ltr", children: "\xA9 2026 HIND OSMAN. All rights reserved." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F\u060C \u0645\u0627\u0644\u0643 \u0648\u0645\u0637\u0648\u0651\u0631" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", children: "\xA9 2026 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F. \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { to: "/about", className: "mtm-sign", "aria-label": "\u0639\u0646 \u0627\u0644\u062A\u0637\u0628\u064A\u0642", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MMMonogram, { size: 30 }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-sign-line", dir: "ltr", children: OWNER_LINE })
