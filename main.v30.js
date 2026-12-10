@@ -46725,19 +46725,19 @@ ${url}`).then(() => {
       setLimit(40);
     }, [cat, area, nq]);
     const list = (0, import_react31.useMemo)(() => SHOPS.filter((s) => (!cat || s.cat === cat) && (!area || s.area === area) && (!nq || shopSearchHay(s).includes(nq))), [cat, area, nq]);
-    const chip2 = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
+    const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ScrollKeep, { id: "shops" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0645\u062D\u0644\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", fact: `${list.length} \u0645\u0646 ${SHOPS.length} ${shopsWord(SHOPS.length)}`, intro: "\u0645\u062D\u0644\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0628\u0623\u0633\u0645\u0627\u0626\u0647\u0627 \u0648\u0639\u0646\u0627\u0648\u064A\u0646\u0647\u0627 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 OpenStreetMap. \u0631\u0634\u0651\u062D \u0628\u0627\u0644\u0646\u0648\u0639 \u0623\u0648 \u0627\u0644\u0645\u0646\u0637\u0642\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u0627\u0633\u0645 \u0627\u0644\u0645\u062D\u0644", value: q2, onChange: setQ }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0646\u0648\u0639", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip2(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0646\u0648\u0627\u0639", () => setCat("")),
-        SHOP_CATS.map((c) => chip2(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
+        chip(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0646\u0648\u0627\u0639", () => setCat("")),
+        SHOP_CATS.map((c) => chip(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip2(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
-        AREAS.map((x3) => chip2(area === x3.id, x3.name, () => setArea(area === x3.id ? "" : x3.id)))
+        chip(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
+        AREAS.map((x3) => chip(area === x3.id, x3.name, () => setArea(area === x3.id ? "" : x3.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: `${list.length} ${shopsWord(list.length)}`, heading: true, children: [
         list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-empty", children: [
@@ -46832,12 +46832,7 @@ ${url}`).then(() => {
         const label = id3 === "all" ? "\u0627\u0644\u0643\u0644" : catOf(id3).name;
         return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${cat === id3 ? " is-on" : ""}`, onClick: () => setCat(id3), children: label }, id3);
       }) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0633\u0639\u0631", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(!price, "\u0623\u064A \u0633\u0639\u0631", () => setPrice(0)),
-        [1, 2, 3].map((p) => chip(price === p, PRICE_WORDS[p], () => setPrice(price === p ? 0 : p)))
-      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
-      sort === "near" && !nearPos && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0628\u0646\u0637\u0644\u0628 \u0645\u0648\u0642\u0639\u0643 \u0645\u0646 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0634\u0627\u0646 \u0646\u0631\u062A\u0628 \u0628\u0627\u0644\u0623\u0642\u0631\u0628. \u0644\u0648 \u0631\u0641\u0636\u062A\u060C \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0647\u064A\u0641\u0636\u0644 \u0632\u064A \u0645\u0627 \u0647\u0648." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} \u0645\u0637\u0627\u0639\u0645`, heading: true, children: list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0637\u0627\u0639\u0645 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0647\u0646\u0627 \u0628\u0639\u062F." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
       shopsInArea(area.id).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: `\u0645\u062D\u0644\u0627\u062A ${area.name}`, heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: shopsInArea(area.id).slice(0, 8).map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SRow, { s }, s.id)) }),
@@ -47206,9 +47201,9 @@ ${lines.join("\n")}
     const [hasMenu, setHasMenu] = (0, import_react31.useState)(false);
     const [hasPhone, setHasPhone] = (0, import_react31.useState)(false);
     const [top, setTop] = (0, import_react31.useState)(false);
-    const [price2, setPrice2] = (0, import_react31.useState)(0);
+    const [price, setPrice] = (0, import_react31.useState)(0);
     const [sort, setSort] = (0, import_react31.useState)("reviews");
-    const [nearPos2, askNear] = useNearPos();
+    const [nearPos, askNear] = useNearPos();
     import_react31.default.useEffect(() => {
       if (sort === "near") askNear();
     }, [sort, askNear]);
@@ -47221,9 +47216,9 @@ ${lines.join("\n")}
     const nq = (0, import_react31.useMemo)(() => normAr(q2), [q2]);
     import_react31.default.useEffect(() => {
       setLimit(40);
-    }, [area, cat, hasMenu, hasPhone, top, sort, nq, price2]);
-    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!price2 || r81.price === price2) && matchNormalized(r81, nq)), sort, nearPos2), [area, cat, hasMenu, hasPhone, top, sort, nq, price2, nearPos2]);
-    const chip2 = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
+    }, [area, cat, hasMenu, hasPhone, top, sort, nq, price]);
+    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!price || r81.price === price) && matchNormalized(r81, nq)), sort, nearPos), [area, cat, hasMenu, hasPhone, top, sort, nq, price, nearPos]);
+    const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     const reset = () => {
       setArea("");
       setCat("");
@@ -47231,9 +47226,9 @@ ${lines.join("\n")}
       setHasPhone(false);
       setTop(false);
       setQ("");
-      setPrice2(0);
+      setPrice(0);
     };
-    const active = !!(area || cat || hasMenu || hasPhone || top || q2 || price2);
+    const active = !!(area || cat || hasMenu || hasPhone || top || q2 || price);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ScrollKeep, { id: "explore" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
@@ -47251,19 +47246,24 @@ ${lines.join("\n")}
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645", value: q2, onChange: setQ }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip2(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
-        AREAS.map((a) => chip2(area === a.id, a.name, () => setArea(area === a.id ? "" : a.id)))
+        chip(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
+        AREAS.map((a) => chip(area === a.id, a.name, () => setArea(area === a.id ? "" : a.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0642\u0633\u0645", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip2(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", () => setCat("")),
-        CATS.map((c) => chip2(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
+        chip(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", () => setCat("")),
+        CATS.map((c) => chip(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0645\u0645\u064A\u0632\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip2(top, "\u2605 \u062A\u0642\u064A\u064A\u0645 4 \u0641\u0623\u0643\u062B\u0631", () => setTop(!top)),
-        chip2(hasMenu, "\u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A", () => setHasMenu(!hasMenu)),
-        chip2(hasPhone, "\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062A\u0627\u062D", () => setHasPhone(!hasPhone))
+        chip(top, "\u2605 \u062A\u0642\u064A\u064A\u0645 4 \u0641\u0623\u0643\u062B\u0631", () => setTop(!top)),
+        chip(hasMenu, "\u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A", () => setHasMenu(!hasMenu)),
+        chip(hasPhone, "\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062A\u0627\u062D", () => setHasPhone(!hasPhone))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0633\u0639\u0631", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
+        chip(!price, "\u0623\u064A \u0633\u0639\u0631", () => setPrice(0)),
+        [1, 2, 3].map((p) => chip(price === p, PRICE_WORDS[p], () => setPrice(price === p ? 0 : p)))
+      ] }) }),
+      sort === "near" && !nearPos && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0628\u0646\u0637\u0644\u0628 \u0645\u0648\u0642\u0639\u0643 \u0645\u0646 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0634\u0627\u0646 \u0646\u0631\u062A\u0628 \u0628\u0627\u0644\u0623\u0642\u0631\u0628. \u0644\u0648 \u0631\u0641\u0636\u062A\u060C \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0647\u064A\u0641\u0636\u0644 \u0632\u064A \u0645\u0627 \u0647\u0648." }),
       active && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: reset, children: "\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, limit).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
       list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-empty", children: [
