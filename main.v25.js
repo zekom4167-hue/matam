@@ -45723,6 +45723,7 @@ ${link}`;
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MMMonogram, { size: 30 }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-sign-line", dir: "ltr", children: OWNER_LINE })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", { className: "mtm-storelink", href: "https://zekom4167-hue.github.io/apps/", children: "\u0643\u0644 \u0628\u0631\u0627\u0645\u062C \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-tabpad" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChatFab, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TabBar, {})
