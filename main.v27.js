@@ -24401,6 +24401,75 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const catOnly = pool.filter((x3) => x3.cat === r81.cat && x3.area !== r81.area);
     return [...same, ...areaOnly, ...catOnly].slice(0, n);
   };
+  var AR_DAYS = ["\u0627\u0644\u0623\u062D\u062F", "\u0627\u0644\u0627\u062B\u0646\u064A\u0646", "\u0627\u0644\u062B\u0644\u0627\u062B\u0627\u0621", "\u0627\u0644\u0623\u0631\u0628\u0639\u0627\u0621", "\u0627\u0644\u062E\u0645\u064A\u0633", "\u0627\u0644\u062C\u0645\u0639\u0629", "\u0627\u0644\u0633\u0628\u062A"];
+  var DAY_IDX = { Su: 0, Mo: 1, Tu: 2, We: 3, Th: 4, Fr: 5, Sa: 6 };
+  var clockAr = (h2, m2) => {
+    const p = h2 < 12 ? "\u0635" : "\u0645";
+    let hh2 = h2 % 12;
+    if (hh2 === 0) hh2 = 12;
+    return `${hh2}:${String(m2).padStart(2, "0")} ${p}`;
+  };
+  var t24 = (s) => {
+    const m2 = /^(\d{1,2}):(\d{2})$/.exec(s.trim());
+    if (!m2) return null;
+    const h2 = +m2[1], mi2 = +m2[2];
+    if (h2 > 24 || mi2 > 59) return null;
+    return [h2 % 24, mi2];
+  };
+  var tAm = (s) => {
+    const m2 = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i.exec(s.trim());
+    if (!m2) return null;
+    let h2 = +m2[1] % 12;
+    if (m2[3].toLowerCase() === "pm") h2 += 12;
+    return [h2, m2[2] ? +m2[2] : 0];
+  };
+  var hoursAr = (raw) => {
+    const s = (raw ?? "").trim();
+    if (!s) return "";
+    if (/[\u0600-\u06FF]/.test(s)) return s;
+    if (/^24\s*(hrs?\.?|hours?|\/7)$/i.test(s) || s === "00:00-24:00") return "\u0637\u0648\u0644 \u0627\u0644\u064A\u0648\u0645";
+    const rules = s.split(";").map((x3) => x3.trim()).filter(Boolean);
+    if (rules.length > 2) return "";
+    let days = "";
+    let closed = "";
+    let times = "";
+    for (const rule of rules) {
+      if (/off$/i.test(rule)) {
+        const d = rule.replace(/\s*off$/i, "").trim();
+        const idx = DAY_IDX[d];
+        if (idx === void 0) return "";
+        closed = AR_DAYS[idx];
+        continue;
+      }
+      const parts = rule.split(/\s+/);
+      let rest = rule;
+      if (parts.length === 2 && /^[A-Z][a-z](-[A-Z][a-z])?$/.test(parts[0])) {
+        const [a, b2] = parts[0].split("-");
+        const ia3 = DAY_IDX[a], ib = b2 ? DAY_IDX[b2] : ia3;
+        if (ia3 === void 0 || ib === void 0) return "";
+        days = ia3 === ib ? AR_DAYS[ia3] : ia3 === 1 && ib === 0 ? "\u064A\u0648\u0645\u064A\u064B\u0627" : `\u0645\u0646 ${AR_DAYS[ia3]} \u0644\u0640${AR_DAYS[ib]}`;
+        rest = parts[1];
+      }
+      const range = /^(\S+)\s*-\s*(\S+)$/.exec(rest);
+      if (range) {
+        const a = t24(range[1]) ?? tAm(range[1]);
+        const b2 = t24(range[2]) ?? tAm(range[2]);
+        if (!a || !b2) return "";
+        const t = `${clockAr(a[0], a[1])} \u2013 ${clockAr(b2[0], b2[1])}`;
+        if (times && times !== t) return "";
+        times = t;
+      } else {
+        const single = t24(rest) ?? tAm(rest);
+        if (!single) return "";
+        const t = `\u0645\u0646 ${clockAr(single[0], single[1])}`;
+        if (times && times !== t) return "";
+        times = t;
+      }
+    }
+    if (!times) return "";
+    const out = [days || "", times].filter(Boolean).join(" ");
+    return closed ? `${out}\u060C \u0648\u0645\u0642\u0641\u0648\u0644 ${closed}` : out;
+  };
 
   // src/shops.ts
   var SHOP_CATS = [
@@ -46303,6 +46372,7 @@ This typically indicates that your device does not have a healthy Internet conne
       ] })
     ] });
   }
+  var SCROLL = {};
   var handoffQuery = "";
   function Search() {
     const [q2, setQ] = (0, import_react31.useState)("");
@@ -46632,21 +46702,31 @@ ${url}`).then(() => {
       setLimit(40);
     }, [cat, area, nq]);
     const list = (0, import_react31.useMemo)(() => SHOPS.filter((s) => (!cat || s.cat === cat) && (!area || s.area === area) && (!nq || shopSearchHay(s).includes(nq))), [cat, area, nq]);
-    const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
+    const chip2 = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ScrollKeep, { id: "shops" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0645\u062D\u0644\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627", fact: `${list.length} \u0645\u0646 ${SHOPS.length} ${shopsWord(SHOPS.length)}`, intro: "\u0645\u062D\u0644\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0628\u0623\u0633\u0645\u0627\u0626\u0647\u0627 \u0648\u0639\u0646\u0627\u0648\u064A\u0646\u0647\u0627 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 OpenStreetMap. \u0631\u0634\u0651\u062D \u0628\u0627\u0644\u0646\u0648\u0639 \u0623\u0648 \u0627\u0644\u0645\u0646\u0637\u0642\u0629." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u0627\u0633\u0645 \u0627\u0644\u0645\u062D\u0644", value: q2, onChange: setQ }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0646\u0648\u0639", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0646\u0648\u0627\u0639", () => setCat("")),
-        SHOP_CATS.map((c) => chip(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
+        chip2(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0646\u0648\u0627\u0639", () => setCat("")),
+        SHOP_CATS.map((c) => chip2(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
-        AREAS.map((x3) => chip(area === x3.id, x3.name, () => setArea(area === x3.id ? "" : x3.id)))
+        chip2(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
+        AREAS.map((x3) => chip2(area === x3.id, x3.name, () => setArea(area === x3.id ? "" : x3.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: `${list.length} ${shopsWord(list.length)}`, heading: true, children: [
-        list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0645\u0641\u064A\u0634 \u0645\u062D\u0644\u0627\u062A \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A. \u062C\u0631\u0651\u0628 \u062A\u0634\u064A\u0644 \u0641\u0644\u062A\u0631." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, limit).map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SRow, { s }, s.id)) }),
+        list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-empty", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-empty-ic", children: "\u{1F3EC}" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0645\u0641\u064A\u0634 \u0645\u062D\u0644\u0627\u062A \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062C\u0631\u0651\u0628 \u0646\u0648\u0639 \u062A\u0627\u0646\u064A \u0623\u0648 \u0645\u0646\u0637\u0642\u0629 \u062A\u0627\u0646\u064A\u0629." }),
+          (cat || area || q2) && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-act is-call", onClick: () => {
+            setCat("");
+            setArea("");
+            setQ("");
+          }, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, limit).map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SRow, { s }, s.id)) }),
         list.length > limit && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-nearbtn", onClick: () => setLimit((l2) => l2 + 40), children: [
           "\u0634\u0648\u0641 40 \u0643\u0645\u0627\u0646 \u2014 \u0641\u0627\u0636\u0644 ",
           list.length - limit
@@ -46705,9 +46785,9 @@ ${url}`).then(() => {
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0627\u0644\u062A\u0644\u064A\u0641\u0648\u0646" }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { dir: "ltr", children: s.phone })
         ] }),
-        s.hours && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-fact-row", children: [
+        hoursAr(s.hours) && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-fact-row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { dir: "ltr", children: s.hours })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: hoursAr(s.hours) })
         ] })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0635\u062F\u0631", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Zo, { children: [
@@ -46729,6 +46809,10 @@ ${url}`).then(() => {
         const label = id3 === "all" ? "\u0627\u0644\u0643\u0644" : catOf(id3).name;
         return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${cat === id3 ? " is-on" : ""}`, onClick: () => setCat(id3), children: label }, id3);
       }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0633\u0639\u0631", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
+        chip(!price, "\u0623\u064A \u0633\u0639\u0631", () => setPrice(0)),
+        [1, 2, 3].map((p) => chip(price === p, PRICE_WORDS[p], () => setPrice(price === p ? 0 : p)))
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} \u0645\u0637\u0627\u0639\u0645`, heading: true, children: list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0637\u0627\u0639\u0645 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0647\u0646\u0627 \u0628\u0639\u062F." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
       shopsInArea(area.id).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: `\u0645\u062D\u0644\u0627\u062A ${area.name}`, heading: true, children: [
@@ -46834,9 +46918,9 @@ ${lines.join("\n")}
         { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", value: areaOf(r81.area).name },
         { label: "\u0627\u0644\u0642\u0633\u0645", value: catOf(r81.cat).name },
         { label: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", value: r81.addr },
-        { label: "\u0627\u0644\u062A\u0644\u064A\u0641\u0648\u0646", value: r81.phone ?? "\u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u062D\u0627\u0644\u064A\u064B\u0627" },
-        { label: "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0639\u0645\u0644", value: r81.hours ?? "\u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u064B\u0627" },
-        { label: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631", value: PRICE_WORDS[r81.price] }
+        ...r81.phone ? [{ label: "\u0627\u0644\u062A\u0644\u064A\u0641\u0648\u0646", value: r81.phone }] : [],
+        ...hoursAr(r81.hours) ? [{ label: "\u0645\u0648\u0627\u0639\u064A\u062F \u0627\u0644\u0639\u0645\u0644", value: hoursAr(r81.hours) }] : [],
+        ...r81.price > 0 ? [{ label: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631", value: PRICE_WORDS[r81.price] }] : []
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { to: "/partners", className: "mtm-suplink", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u{1F91D}" }),
@@ -47098,6 +47182,7 @@ ${lines.join("\n")}
     const [hasMenu, setHasMenu] = (0, import_react31.useState)(false);
     const [hasPhone, setHasPhone] = (0, import_react31.useState)(false);
     const [top, setTop] = (0, import_react31.useState)(false);
+    const [price2, setPrice2] = (0, import_react31.useState)(0);
     const [sort, setSort] = (0, import_react31.useState)("reviews");
     const [q2, setQ] = (0, import_react31.useState)(() => {
       const v = handoffQuery;
@@ -47108,9 +47193,9 @@ ${lines.join("\n")}
     const nq = (0, import_react31.useMemo)(() => normAr(q2), [q2]);
     import_react31.default.useEffect(() => {
       setLimit(40);
-    }, [area, cat, hasMenu, hasPhone, top, sort, nq]);
-    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && matchNormalized(r81, nq)), sort), [area, cat, hasMenu, hasPhone, top, sort, nq]);
-    const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
+    }, [area, cat, hasMenu, hasPhone, top, sort, nq, price2]);
+    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!price2 || r81.price === price2) && matchNormalized(r81, nq)), sort), [area, cat, hasMenu, hasPhone, top, sort, nq, price2]);
+    const chip2 = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     const reset = () => {
       setArea("");
       setCat("");
@@ -47118,9 +47203,11 @@ ${lines.join("\n")}
       setHasPhone(false);
       setTop(false);
       setQ("");
+      setPrice2(0);
     };
-    const active = !!(area || cat || hasMenu || hasPhone || top || q2);
+    const active = !!(area || cat || hasMenu || hasPhone || top || q2 || price2);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ScrollKeep, { id: "explore" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0628\u062D\u062B \u0630\u0643\u064A", fact: `${list.length} \u0645\u0646 ${RESTAURANTS.length} \u0645\u0637\u0639\u0645`, intro: "\u0631\u0634\u0651\u062D \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0628\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645 \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u060C \u0648\u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0628\u062A\u062A\u062D\u062F\u062B \u0641\u0648\u0631\u064B\u0627." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "mtm-maplink", to: "/shops", children: [
@@ -47136,22 +47223,27 @@ ${lines.join("\n")}
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Kc, { label: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645", value: q2, onChange: setQ }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0645\u0646\u0637\u0642\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
-        AREAS.map((a) => chip(area === a.id, a.name, () => setArea(area === a.id ? "" : a.id)))
+        chip2(!area, "\u0643\u0644 \u0627\u0644\u0645\u0646\u0627\u0637\u0642", () => setArea("")),
+        AREAS.map((a) => chip2(area === a.id, a.name, () => setArea(area === a.id ? "" : a.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0642\u0633\u0645", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", () => setCat("")),
-        CATS.map((c) => chip(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
+        chip2(!cat, "\u0643\u0644 \u0627\u0644\u0623\u0642\u0633\u0627\u0645", () => setCat("")),
+        CATS.map((c) => chip2(cat === c.id, c.name, () => setCat(cat === c.id ? "" : c.id)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0645\u0645\u064A\u0632\u0627\u062A", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "sofra-chips", children: [
-        chip(top, "\u2605 \u062A\u0642\u064A\u064A\u0645 4 \u0641\u0623\u0643\u062B\u0631", () => setTop(!top)),
-        chip(hasMenu, "\u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A", () => setHasMenu(!hasMenu)),
-        chip(hasPhone, "\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062A\u0627\u062D", () => setHasPhone(!hasPhone))
+        chip2(top, "\u2605 \u062A\u0642\u064A\u064A\u0645 4 \u0641\u0623\u0643\u062B\u0631", () => setTop(!top)),
+        chip2(hasMenu, "\u0645\u0646\u064A\u0648 \u0631\u0633\u0645\u064A", () => setHasMenu(!hasMenu)),
+        chip2(hasPhone, "\u0631\u0642\u0645 \u062A\u0644\u064A\u0641\u0648\u0646 \u0645\u062A\u0627\u062D", () => setHasPhone(!hasPhone))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
       active && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: reset, children: "\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, limit).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
-      list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0645\u0641\u064A\u0634 \u0646\u062A\u0627\u0626\u062C \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A. \u062C\u0631\u0651\u0628 \u062A\u0634\u064A\u0644 \u0641\u0644\u062A\u0631." }),
+      list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-empty-ic", children: "\u{1F50E}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u0645\u0641\u064A\u0634 \u0646\u062A\u0627\u0626\u062C \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u062C\u0631\u0651\u0628 \u062A\u0634\u064A\u0644 \u0641\u0644\u062A\u0631 \u0623\u0648 \u062A\u0648\u0633\u0651\u0639 \u0627\u0644\u0645\u0646\u0637\u0642\u0629." }),
+        active && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-act is-call", onClick: reset, children: "\u0627\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" })
+      ] }),
       list.length > limit && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-nearbtn", onClick: () => setLimit((l2) => l2 + 40), children: [
         "\u0634\u0648\u0641 40 \u0643\u0645\u0627\u0646 \u2014 \u0641\u0627\u0636\u0644 ",
         list.length - limit
@@ -47404,7 +47496,7 @@ ${link}`;
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CatPage, { cat: c }) }, c.id)),
         RESTAURANTS.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/restaurant/${r81.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RestaurantPage, { r: r81 }) }, r81.id))
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SourceNote, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F\u060C \u0645\u0627\u0644\u0643 \u0648\u0645\u0637\u0648\u0651\u0631" }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-copy", children: "\xA9 2026 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F. \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629." }),
@@ -47417,6 +47509,26 @@ ${link}`;
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ChatFab, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TabBar, {})
     ] }) });
+  }
+  function SourceNote() {
+    const { pathname } = useLocation();
+    const shops = pathname.startsWith("/shop");
+    return shops ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062D\u0644\u0627\u062A", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 OpenStreetMap (ODbL) \u0628\u062A\u0627\u0631\u064A\u062E 10 \u062F\u064A\u0633\u0645\u0628\u0631 2026. \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0645\u0644\u0647\u0627\u0634 \u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0648\u0644\u0627 \u0645\u0646\u064A\u0648 \u0639\u0646\u062F\u0646\u0627\u060C \u0648\u0623\u064A \u0645\u0639\u0644\u0648\u0645\u0629 \u0645\u0634 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0635\u062F\u0631 \u0628\u0646\u0633\u064A\u0628\u0647\u0627 \u0645\u0634 \u0638\u0627\u0647\u0631\u0629 \u0628\u062F\u0644 \u0645\u0627 \u0646\u062E\u062A\u0631\u0639\u0647\u0627." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649 \u0644\u0644\u0639\u0631\u0636", tone: "note", children: "\u0623\u0633\u0645\u0627\u0621 \u0648\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 Cairo360 \u0648\u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \u0628\u062A\u0627\u0631\u064A\u062E 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026\u060C \u0648\u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644. \u0627\u0644\u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0644\u0628\u0639\u0636 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0639\u064A\u0646\u0627\u062A \u0644\u0644\u0639\u0631\u0636\u060C \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0644\u062D\u062F \u0645\u0627 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u062A\u0646\u0636\u0645 \u0641\u0639\u0644\u0627." });
+  }
+  function ScrollKeep({ id: id3 }) {
+    import_react31.default.useEffect(() => {
+      const y = SCROLL[id3] ?? 0;
+      if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+      const save = () => {
+        SCROLL[id3] = window.scrollY;
+      };
+      window.addEventListener("scroll", save, { passive: true });
+      return () => {
+        save();
+        window.removeEventListener("scroll", save);
+      };
+    }, [id3]);
+    return null;
   }
   function NetBanner() {
     const [off2, setOff] = (0, import_react31.useState)(typeof navigator !== "undefined" && navigator.onLine === false);
