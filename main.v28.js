@@ -46277,6 +46277,7 @@ This typically indicates that your device does not have a healthy Internet conne
   }
   function MapPage() {
     const ref = import_react31.default.useRef(null);
+    const [ready, setReady] = (0, import_react31.useState)(false);
     import_react31.default.useEffect(() => {
       if (!ref.current) return;
       let disposed = false;
@@ -46303,6 +46304,7 @@ This typically indicates that your device does not have a healthy Internet conne
             `<div class="mtm-pop"><b>${s.name}</b><br>${shopCatOf(s.cat).name} \xB7 ${areaOf(s.area).name}<br><a href="#/shop/${s.id}">\u0627\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0627\u0644\u0645\u062D\u0644 \u2190</a></div>`
           );
         }
+        setReady(true);
       })();
       return () => {
         disposed = true;
@@ -46314,6 +46316,7 @@ This typically indicates that your device does not have a healthy Internet conne
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: "\u0627\u0644\u062E\u0631\u064A\u0637\u0629", fact: `${pinned} \u0645\u0637\u0639\u0645 \xB7 ${SHOPS.length} \u0645\u062D\u0644`, intro: "\u062E\u0631\u064A\u0637\u0629 \u062A\u0641\u0627\u0639\u0644\u064A\u0629 \u0628\u0645\u0637\u0627\u0639\u0645 \u0648\u0645\u062D\u0644\u0627\u062A \u062D\u0643\u0627\u0648\u064A\u0646\u0627. \u0627\u0644\u062F\u0628\u0648\u0633 \u0627\u0644\u0628\u0631\u062A\u0642\u0627\u0644\u064A \u0645\u0637\u0639\u0645\u060C \u0648\u0627\u0644\u062F\u0628\u0648\u0633 \u0627\u0644\u0635\u063A\u064A\u0631 \u0645\u062D\u0644. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u062F\u0628\u0648\u0633 \u062A\u0641\u062A\u062D \u0635\u0641\u062D\u062A\u0647." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-map", ref }),
+      !ready && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-map-skel", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0628\u0646\u062D\u0645\u0651\u0644 \u0627\u0644\u062E\u0631\u064A\u0637\u0629\u2026" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u062F\u0628\u0627\u0628\u064A\u0633 \u0627\u0644\u0645\u0637\u0627\u0639\u0645 \u0641\u0642\u0637 \u0644\u0644\u0644\u064A \u0639\u0646\u0648\u0627\u0646\u0647\u0627 \u0627\u062A\u0623\u0643\u062F \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 OpenStreetMap. \u062F\u0628\u0627\u0628\u064A\u0633 \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0643\u0644\u0647\u0627 \u0645\u0646 OpenStreetMap \u0645\u0628\u0627\u0634\u0631\u0629 (\u0628\u064A\u0627\u0646\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0628\u062F\u0648\u0646 \u062A\u062E\u0645\u064A\u0646)." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
@@ -46473,12 +46476,32 @@ ${url}`).then(() => {
       done ? "\u0627\u062A\u0646\u0633\u062E!" : "\u0634\u0627\u0631\u0643"
     ] });
   }
+  var kmBetween = (a, b2) => {
+    const R3 = 6371, r81 = Math.PI / 180;
+    const dLat = (b2[0] - a[0]) * r81, dLon = (b2[1] - a[1]) * r81;
+    const x3 = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r81) * Math.cos(b2[0] * r81) * Math.sin(dLon / 2) ** 2;
+    return 2 * R3 * Math.asin(Math.sqrt(x3));
+  };
+  function useNearPos() {
+    const [pos, setPos] = (0, import_react31.useState)(null);
+    const ask = import_react31.default.useCallback(() => {
+      if (pos || typeof navigator === "undefined" || !navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        (p) => setPos([p.coords.latitude, p.coords.longitude]),
+        () => {
+        },
+        { timeout: 8e3, maximumAge: 6e4 }
+      );
+    }, [pos]);
+    return [pos, ask];
+  }
   function SortBar({ sort, setSort }) {
-    const opts = [["reviews", "\u0627\u0644\u0623\u0634\u0647\u0631"], ["rating", "\u0627\u0644\u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645"], ["priceAsc", "\u0627\u0644\u0623\u0631\u062E\u0635"], ["priceDesc", "\u0627\u0644\u0623\u063A\u0644\u0649"]];
+    const opts = [["reviews", "\u0627\u0644\u0623\u0634\u0647\u0631"], ["rating", "\u0627\u0644\u0623\u0639\u0644\u0649 \u062A\u0642\u064A\u064A\u0645"], ["priceAsc", "\u0627\u0644\u0623\u0631\u062E\u0635"], ["priceDesc", "\u0627\u0644\u0623\u063A\u0644\u0649"], ["near", "\u0627\u0644\u0623\u0642\u0631\u0628 \u0644\u064A"]];
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-chips mtm-sort", children: opts.map(([v, l2]) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${sort === v ? " is-on" : ""}`, onClick: () => setSort(v), children: l2 }, v)) });
   }
-  var applySort = (list, sort) => {
+  var applySort = (list, sort, near = null) => {
     const l2 = [...list];
+    if (sort === "near" && near) return l2.filter((r81) => COORDS[r81.id]).sort((a, b2) => kmBetween(near, COORDS[a.id]) - kmBetween(near, COORDS[b2.id]));
     if (sort === "rating") l2.sort((a, b2) => (b2.rating ?? 0) - (a.rating ?? 0));
     else if (sort === "priceAsc") l2.sort((a, b2) => (a.price || 9) - (b2.price || 9) || (b2.reviews ?? 0) - (a.reviews ?? 0));
     else if (sort === "priceDesc") l2.sort((a, b2) => b2.price - a.price || (b2.reviews ?? 0) - (a.reviews ?? 0));
@@ -46814,6 +46837,7 @@ ${url}`).then(() => {
         [1, 2, 3].map((p) => chip(price === p, PRICE_WORDS[p], () => setPrice(price === p ? 0 : p)))
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
+      sort === "near" && !nearPos && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0628\u0646\u0637\u0644\u0628 \u0645\u0648\u0642\u0639\u0643 \u0645\u0646 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0639\u0634\u0627\u0646 \u0646\u0631\u062A\u0628 \u0628\u0627\u0644\u0623\u0642\u0631\u0628. \u0644\u0648 \u0631\u0641\u0636\u062A\u060C \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0647\u064A\u0641\u0636\u0644 \u0632\u064A \u0645\u0627 \u0647\u0648." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} \u0645\u0637\u0627\u0639\u0645`, heading: true, children: list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u0637\u0627\u0639\u0645 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645 \u0647\u0646\u0627 \u0628\u0639\u062F." }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
       shopsInArea(area.id).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: `\u0645\u062D\u0644\u0627\u062A ${area.name}`, heading: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: shopsInArea(area.id).slice(0, 8).map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SRow, { s }, s.id)) }),
@@ -46935,7 +46959,7 @@ ${lines.join("\n")}
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-langrow", children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-langlabel", children: "\u0644\u063A\u0629 \u0627\u0644\u0645\u0646\u064A\u0648" }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `mtm-langbtn ${menuLang === "ar" ? "is-on" : ""}`, onClick: () => setMenuLang("ar"), children: "\u0639\u0631\u0628\u064A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `mtm-langbtn ${menuLang === "en" ? "is-on" : ""}`, onClick: () => setMenuLang("en"), children: "English" })
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `mtm-langbtn ${menuLang === "en" ? "is-on" : ""}`, onClick: () => setMenuLang("en"), children: "\u0625\u0646\u062C\u0644\u064A\u0632\u064A" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: menuLang === "ar" ? "\u0627\u0644\u0645\u0646\u064A\u0648" : "Menu", heading: menuLang === "ar" ? `\u0627\u0637\u0644\u0628 \u0645\u0646 ${r81.name}` : `Order from ${r81.name}`, children: [
         menu.length === 0 && (() => {
@@ -47183,6 +47207,10 @@ ${lines.join("\n")}
     const [hasPhone, setHasPhone] = (0, import_react31.useState)(false);
     const [top, setTop] = (0, import_react31.useState)(false);
     const [price2, setPrice2] = (0, import_react31.useState)(0);
+    const [nearPos2, askNear] = useNearPos();
+    import_react31.default.useEffect(() => {
+      if (sort === "near") askNear();
+    }, [sort, askNear]);
     const [sort, setSort] = (0, import_react31.useState)("reviews");
     const [q2, setQ] = (0, import_react31.useState)(() => {
       const v = handoffQuery;
@@ -47194,7 +47222,7 @@ ${lines.join("\n")}
     import_react31.default.useEffect(() => {
       setLimit(40);
     }, [area, cat, hasMenu, hasPhone, top, sort, nq, price2]);
-    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!price2 || r81.price === price2) && matchNormalized(r81, nq)), sort), [area, cat, hasMenu, hasPhone, top, sort, nq, price2]);
+    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && (!price2 || r81.price === price2) && matchNormalized(r81, nq)), sort, nearPos2), [area, cat, hasMenu, hasPhone, top, sort, nq, price2, nearPos2]);
     const chip2 = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     const reset = () => {
       setArea("");
@@ -47478,7 +47506,8 @@ ${link}`;
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DeepLink, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(NetBanner, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-doodle", style: { backgroundImage: `url(${doodle_default})` }, "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TitleFor, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Boundary, { children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Routes, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Home, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/map", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MapPage, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: "/support", element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SupportPage, {}) }),
@@ -47495,7 +47524,7 @@ ${link}`;
         AREAS.map((a) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/area/${a.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(AreaPage, { area: a }) }, a.id)),
         CATS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/cat/${c.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(CatPage, { cat: c }) }, c.id)),
         RESTAURANTS.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Route, { path: `/restaurant/${r81.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RestaurantPage, { r: r81 }) }, r81.id))
-      ] }),
+      ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SourceNote, {}),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627\u060C \u0646\u0633\u062E\u0629 \u0623\u0648\u0644\u0649. \u0627\u0644\u062A\u0642\u064A\u064A\u0645\u0627\u062A \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644\u060C 27 \u0646\u0648\u0641\u0645\u0628\u0631 2026." }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-credit", children: "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \xB7 \u0645\u062D\u0645\u062F \u0645\u0627\u062C\u062F\u060C \u0645\u0627\u0644\u0643 \u0648\u0645\u0637\u0648\u0651\u0631" }),
@@ -47510,6 +47539,29 @@ ${link}`;
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(TabBar, {})
     ] }) });
   }
+  function TitleFor() {
+    const { pathname } = useLocation();
+    import_react31.default.useEffect(() => {
+      const t = pathname === "/" ? "\u062D\u0643\u0627\u0648\u064A\u0646\u0627 \u2014 \u062F\u0644\u064A\u0644 \u0627\u0644\u0623\u0643\u0644 \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629" : pathname.startsWith("/shops") ? "\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/shop/") ? "\u0645\u062D\u0644 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/explore") ? "\u0628\u062D\u062B \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/map") ? "\u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/mylist") ? "\u0642\u0627\u0626\u0645\u062A\u064A \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/area/") ? "\u0645\u0646\u0637\u0642\u0629 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/about") ? "\u0639\u0646 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/support") ? "\u0627\u0644\u062F\u0639\u0645 \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : pathname.startsWith("/partners") ? "\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0646\u062C\u0627\u062D \u2014 \u062D\u0643\u0627\u0648\u064A\u0646\u0627" : "\u062D\u0643\u0627\u0648\u064A\u0646\u0627";
+      document.title = t;
+    }, [pathname]);
+    return null;
+  }
+  var Boundary = class extends import_react31.default.Component {
+    state = { err: false };
+    static getDerivedStateFromError() {
+      return { err: true };
+    }
+    render() {
+      if (!this.state.err) return this.props.children;
+      return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mtm-empty-ic", children: "\u{1F64F}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children: "\u062D\u0635\u0644\u062A \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u062F\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0645\u0634 \u0645\u0634\u0643\u0644\u0629\u060C \u062C\u0631\u0651\u0628 \u062A\u0631\u062C\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u0623\u0648 \u062A\u0641\u062A\u062D \u0627\u0644\u0645\u062D\u0644\u0627\u062A." }),
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", { className: "mtm-act is-call", href: location.origin + location.pathname, children: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
+      ] });
+    }
+  };
   function SourceNote() {
     const { pathname } = useLocation();
     const shops = pathname.startsWith("/shop");
