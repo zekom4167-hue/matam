@@ -47207,11 +47207,11 @@ ${lines.join("\n")}
     const [hasPhone, setHasPhone] = (0, import_react31.useState)(false);
     const [top, setTop] = (0, import_react31.useState)(false);
     const [price2, setPrice2] = (0, import_react31.useState)(0);
+    const [sort, setSort] = (0, import_react31.useState)("reviews");
     const [nearPos2, askNear] = useNearPos();
     import_react31.default.useEffect(() => {
       if (sort === "near") askNear();
     }, [sort, askNear]);
-    const [sort, setSort] = (0, import_react31.useState)("reviews");
     const [q2, setQ] = (0, import_react31.useState)(() => {
       const v = handoffQuery;
       handoffQuery = "";

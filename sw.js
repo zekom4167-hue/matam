@@ -1,4 +1,4 @@
-const CACHE = 'matam-v29';
+const CACHE = 'matam-v30';
 const STATIC = ['./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(STATIC)).then(() => self.skipWaiting()));
