@@ -24386,12 +24386,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     }
     return h2;
   };
-  var matchQuery = (r81, q2) => {
-    const n = normAr(q2);
-    if (!n) return true;
+  var matchNormalized = (r81, nq) => {
+    if (!nq) return true;
     const hay = searchHay(r81);
-    return n.split(" ").every((w2) => hay.includes(w2));
+    return nq.split(" ").every((w2) => hay.includes(w2));
   };
+  var placesWord = (n) => n === 1 ? "\u0645\u0637\u0639\u0645" : n === 2 ? "\u0645\u0637\u0639\u0645\u064A\u0646" : n <= 10 ? "\u0645\u0637\u0627\u0639\u0645" : "\u0645\u0637\u0639\u0645";
+  var areasWord = (n) => n === 1 ? "\u0645\u0646\u0637\u0642\u0629" : n === 2 ? "\u0645\u0646\u0637\u0642\u062A\u064A\u0646" : n <= 10 ? "\u0645\u0646\u0627\u0637\u0642" : "\u0645\u0646\u0637\u0642\u0629";
   var topRating = (n) => RESTAURANTS.filter((r81) => r81.rating != null && (r81.reviews ?? 0) >= 50).sort((a, b2) => (b2.rating ?? 0) - (a.rating ?? 0) || (b2.reviews ?? 0) - (a.reviews ?? 0)).slice(0, n);
   var nearbyOf = (r81, n = 4) => {
     const pool = RESTAURANTS.filter((x3) => x3.id !== r81.id);
@@ -44736,7 +44737,9 @@ This typically indicates that your device does not have a healthy Internet conne
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: RESTAURANTS.length }),
           " \u0645\u0637\u0639\u0645 \u0648\u0645\u062D\u0644 \xB7 ",
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: AREAS.length }),
-          " \u0645\u0646\u0627\u0637\u0642 \xB7 ",
+          " ",
+          areasWord(AREAS.length),
+          " \xB7 ",
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: CATS.length }),
           " \u0623\u0642\u0633\u0627\u0645"
         ] })
@@ -44776,10 +44779,12 @@ This typically indicates that your device does not have a healthy Internet conne
       ] })
     ] });
   }
+  var handoffQuery = "";
   function Search() {
     const [q2, setQ] = (0, import_react31.useState)("");
     const term = q2.trim();
-    const all = (0, import_react31.useMemo)(() => term ? RESTAURANTS.filter((r81) => matchQuery(r81, term)) : [], [term]);
+    const nq = (0, import_react31.useMemo)(() => normAr(term), [term]);
+    const all = (0, import_react31.useMemo)(() => nq ? RESTAURANTS.filter((r81) => matchNormalized(r81, nq)) : [], [nq]);
     const hits = all.slice(0, 8);
     const fallback = (0, import_react31.useMemo)(() => term && all.length === 0 ? topRating(3) : [], [term, all.length]);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0628\u062D\u062B \u0633\u0631\u064A\u0639", heading: true, children: [
@@ -44789,7 +44794,9 @@ This typically indicates that your device does not have a healthy Internet conne
         " \u2014 \u0628\u062A\u062F\u0648\u0651\u0631 \u0639\u0631\u0628\u064A \u0628\u0623\u064A \u0643\u062A\u0627\u0628\u0629 (\u0623/\u0627\u060C \u0649/\u064A\u060C \u0629/\u0647) \u0648\u0641\u064A \u0627\u0633\u0645 \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u0627\u0644\u0623\u0643\u0644\u0629 \u0648\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0648\u0627\u0644\u0642\u0633\u0645."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: hits.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
-      all.length > 8 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/explore", children: [
+      all.length > 8 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/explore", onClick: () => {
+        handoffQuery = term;
+      }, children: [
         "\u0643\u0645\u0651\u0644 \u0627\u0644\u0628\u062D\u062B \u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0645\u0627\u0643\u0646 (",
         all.length,
         ")"
@@ -44986,7 +44993,8 @@ ${url}`).then(() => {
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "sofra-acard-name file-hover-underline", children: a.name }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "sofra-acard-count", children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: count }),
-            " \u0645\u0637\u0627\u0639\u0645"
+            " ",
+            placesWord(count)
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "sofra-acard-blurb", children: a.blurb })
         ] }, a.id);
@@ -44997,7 +45005,8 @@ ${url}`).then(() => {
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "sofra-ccard-blurb", children: c.blurb }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "sofra-ccard-count", children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: inCat(c.id).length }),
-          " \u0645\u0637\u0627\u0639\u0645"
+          " ",
+          placesWord(inCat(c.id).length)
         ] })
       ] }, c.id)) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Vo, { label: "\u0645\u0646\u064A\u0648 \u0645\u0645\u064A\u0632", heading: "\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0634\u064A\u0641 \u0645\u0646 \u0645\u0646\u064A\u0648\u0647\u0627\u062A \u0627\u0644\u0645\u0637\u0627\u0639\u0645", children: [
@@ -45051,7 +45060,7 @@ ${url}`).then(() => {
     const list = applySort(inArea(area.id).filter((r81) => cat === "all" || r81.cat === cat), sort);
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: area.name, fact: `${inArea(area.id).length} \u0645\u0637\u0627\u0639\u0645`, intro: area.blurb }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: area.name, fact: `${inArea(area.id).length} ${placesWord(inArea(area.id).length)}`, intro: area.blurb }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u0642\u0633\u0645", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-chips", children: ["all", ...CATS.map((c) => c.id)].map((id3) => {
         const label = id3 === "all" ? "\u0627\u0644\u0643\u0644" : catOf(id3).name;
         return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${cat === id3 ? " is-on" : ""}`, onClick: () => setCat(id3), children: label }, id3);
@@ -45072,7 +45081,7 @@ ${url}`).then(() => {
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "mtm-catbanner-blurb", children: cat.blurb })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} \u0645\u0637\u0627\u0639\u0645 \u0641\u064A ${list.map((r81) => areaOf(r81.area).name).filter((v, i, a) => a.indexOf(v) === i).length} \u0645\u0646\u0627\u0637\u0642`, heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: `${list.length} ${placesWord(list.length)} \u0641\u064A ${list.map((r81) => areaOf(r81.area).name).filter((v, i, a) => a.indexOf(v) === i).length} ${areasWord(list.map((r81) => areaOf(r81.area).name).filter((v, i, a) => a.indexOf(v) === i).length)}`, heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Link, { className: "file-button is-compact", "data-variant": "secondary", to: "/", children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629" })
     ] });
   }
@@ -45134,7 +45143,7 @@ ${lines.join("\n")}
     const remove2 = (n) => setCart((c) => ({ ...c, [n]: Math.max(0, (c[n] ?? 0) - 1) }));
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandBar, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: r81.name, fact: r81.rating != null ? `\u2605 ${r81.rating.toFixed(1)} \u0645\u0646 ${(r81.reviews ?? 0).toLocaleString("en-US")} \u062A\u0642\u064A\u064A\u0645` : `${areaOf(r81.area).name} \xB7 ${PRICE_WORDS[r81.price]}`, intro: `${catOf(r81.cat).name} \u0641\u064A ${areaOf(r81.area).name}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Fo, { title: r81.name, fact: r81.rating != null ? `\u2605 ${r81.rating.toFixed(1)} \u0645\u0646 ${(r81.reviews ?? 0).toLocaleString("en-US")} \u062A\u0642\u064A\u064A\u0645` : `${areaOf(r81.area).name}${r81.price > 0 ? ` \xB7 ${PRICE_WORDS[r81.price]}` : ""}`, intro: `${catOf(r81.cat).name} \u0641\u064A ${areaOf(r81.area).name}` }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-actions", children: [
         r81.phone && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("a", { className: "mtm-act is-call", href: telUrl(r81.phone), children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(UIcon, { k: "phone" }),
@@ -45416,8 +45425,17 @@ ${lines.join("\n")}
     const [hasPhone, setHasPhone] = (0, import_react31.useState)(false);
     const [top, setTop] = (0, import_react31.useState)(false);
     const [sort, setSort] = (0, import_react31.useState)("reviews");
-    const [q2, setQ] = (0, import_react31.useState)("");
-    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && matchQuery(r81, q2)), sort), [area, cat, hasMenu, hasPhone, top, sort, q2]);
+    const [q2, setQ] = (0, import_react31.useState)(() => {
+      const v = handoffQuery;
+      handoffQuery = "";
+      return v;
+    });
+    const [limit, setLimit] = (0, import_react31.useState)(40);
+    const nq = (0, import_react31.useMemo)(() => normAr(q2), [q2]);
+    import_react31.default.useEffect(() => {
+      setLimit(40);
+    }, [area, cat, hasMenu, hasPhone, top, sort, nq]);
+    const list = (0, import_react31.useMemo)(() => applySort(RESTAURANTS.filter((r81) => (!area || r81.area === area) && (!cat || r81.cat === cat) && (!hasMenu || !!menuLinkOf(r81)) && (!hasPhone || !!r81.phone) && (!top || (r81.rating ?? 0) >= 4) && matchNormalized(r81, nq)), sort), [area, cat, hasMenu, hasPhone, top, sort, nq]);
     const chip = (on4, label, fn2) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: `sofra-chip${on4 ? " is-on" : ""}`, onClick: fn2, children: label });
     const reset = () => {
       setArea("");
@@ -45447,12 +45465,16 @@ ${lines.join("\n")}
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Vo, { label: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(SortBar, { sort, setSort }) }),
       active && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", className: "mtm-nearbtn", onClick: reset, children: "\u0645\u0633\u062D \u0627\u0644\u0641\u0644\u0627\u062A\u0631" }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, 40).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "sofra-rlist", children: list.slice(0, limit).map((r81) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(RRow, { r: r81 }, r81.id)) }),
       list.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Zo, { children: "\u0645\u0641\u064A\u0634 \u0646\u062A\u0627\u0626\u062C \u0628\u0627\u0644\u0641\u0644\u0627\u062A\u0631 \u062F\u064A. \u062C\u0631\u0651\u0628 \u062A\u0634\u064A\u0644 \u0641\u0644\u062A\u0631." }),
-      list.length > 40 && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Zo, { children: [
-        "\u0645\u0639\u0631\u0648\u0636 \u0623\u0648\u0644 40 \u0646\u062A\u064A\u062C\u0629 \u0645\u0646 ",
+      list.length > limit && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-nearbtn", onClick: () => setLimit((l2) => l2 + 40), children: [
+        "\u0634\u0648\u0641 40 \u0643\u0645\u0627\u0646 \u2014 \u0641\u0627\u0636\u0644 ",
+        list.length - limit
+      ] }),
+      list.length > 0 && list.length <= limit && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Zo, { children: [
+        "\u062F\u064A \u0643\u0644 \u0627\u0644\u0646\u062A\u0627\u0626\u062C (",
         list.length,
-        ". \u0636\u064A\u0651\u0642 \u0627\u0644\u0628\u062D\u062B \u0644\u062A\u0634\u0648\u0641 \u0627\u0644\u0628\u0627\u0642\u064A."
+        ")."
       ] })
     ] });
   }
@@ -45540,7 +45562,7 @@ ${link}`;
   function DeepLink() {
     const ref = import_react31.default.useRef(null);
     const target = typeof window !== "undefined" ? window.__go || new URLSearchParams(window.location.search).get("go") || "" : "";
-    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick|pay|explore|mylist|chat|admin)$/.test(target);
+    const ok = /^\/(restaurant|area|cat)\/[A-Za-z0-9-]+$|^\/(partners|support|map|pick|pay|explore|mylist|chat|admin|about)$/.test(target);
     import_react31.default.useEffect(() => {
       if (ok) ref.current?.querySelector("a")?.click();
     }, []);
