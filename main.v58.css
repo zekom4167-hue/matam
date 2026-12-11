@@ -8303,9 +8303,9 @@ textarea:focus {
 /* ===== v58b: compact filter rows, Arabic display headings ===== */
 .mtm h1, .mtm h2, .mtm h3, .file-title, .file-group-heading, .file-fact { font-family: 'CairoApp','Cairo',system-ui,-apple-system,sans-serif; }
 @media (max-width: 640px) {
-  .file-group:has(> .sofra-chips) { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; }
-  .file-group:has(> .sofra-chips) > .file-group-heading { flex: 0 0 auto; margin: 0; font-size: 13px; color: #8a6f45; font-weight: 700; }
-  .file-group:has(> .sofra-chips) > .sofra-chips { flex: 1 1 auto; min-width: 0; }
+  .file-intro { display: none; }
+  .file-group-heading { font-size: 13px; color: #8a6f45; margin: 0 0 5px; font-weight: 700; }
+  .file-group { margin: 9px 0 0; }
   .sofra-chip { min-height: 38px; padding: 7px 13px; font-size: 13.5px; }
-  .file-intro { font-size: 12px; line-height: 1.4; }
+  .sofra-chips { scroll-snap-type: none; }
 }
