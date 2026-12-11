@@ -46803,7 +46803,10 @@ ${url}`).then(() => {
           ] }),
           s.addr && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-fact-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646" }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: s.addr })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "mtm-addr-val", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("bdi", { children: s.addr }),
+              (s.addrSrc || "").includes("\u0623\u0642\u0631\u0628 \u0634\u0627\u0631\u0639") && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("em", { className: "mtm-approx", children: "\u0623\u0642\u0631\u0628 \u0634\u0627\u0631\u0639 \u062a\u0642\u0631\u064a\u0628\u064b\u0627" })
+            ] })
           ] }),
           s.phone && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mtm-fact-row", children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { children: "\u0627\u0644\u062A\u0644\u064A\u0641\u0648\u0646" }),
