@@ -8305,3 +8305,15 @@ textarea:focus {
   .sofra-chip { min-height: 38px; padding: 7px 13px; font-size: 13.5px; }
   .sofra-chips { scroll-snap-type: none; }
 }
+
+/* ===== v58d: first result card fully above the fold on phones ===== */
+@media (max-width: 640px) {
+  .mtm { padding-top: 10px; }
+  .mtm-bar { margin: 0 0 2px; }
+  .file-control { margin: 6px 0 0; }
+  .file-control-label { font-size: 12px; margin: 0 0 2px; }
+  .file-group { margin: 6px 0 0; }
+  .file-group-heading { margin: 0 0 3px; font-size: 12.5px; }
+  .sofra-chip { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+  .file-field, .mtm input { min-height: 44px; }
+}
