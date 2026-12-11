@@ -8235,5 +8235,5 @@ textarea:focus {
 
 /* ===== v60: ratings removed from data - hide the controls and sections that depended on them ===== */
 .sofra-chip:empty { display: none; }
-.file-group:has(> .sofra-rlist:empty) { display: none; }
+.file-group:has(> .sofra-rlist:empty):not(:has(.file-control)):not(:has(.sofra-chips)) { display: none; }
 .file-group:has(> .mtm-elite-list:empty) { display: none; }
