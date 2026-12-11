@@ -46463,7 +46463,7 @@ This typically indicates that your device does not have a healthy Internet conne
     const [done, setDone] = (0, import_react31.useState)(false);
     const text = `${r81.name} \u2014 ${catOf(r81.cat).name} \u0641\u064A ${areaOf(r81.area).name}.${r81.rating != null ? ` \u2605 ${r81.rating.toFixed(1)} \xB7` : ""} \u0627\u0644\u0639\u0646\u0648\u0627\u0646: ${r81.addr}. \u0645\u0646 \u062F\u0644\u064A\u0644 \u062D\u0643\u0627\u0648\u064A\u0646\u0627`;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
-      const url = location.origin + location.pathname + "?go=/restaurant/" + r81.id;
+      const url = location.origin + location.pathname + "#/restaurant/" + r81.id;
       void (navigator.share ? navigator.share({ title: r81.name, text, url }).catch(() => {
       }) : navigator.clipboard?.writeText(`${text}
 ${url}`).then(() => {
@@ -46777,7 +46777,7 @@ ${url}`).then(() => {
           " \u0627\u062A\u0635\u0644 \u0628\u0627\u0644\u0645\u062D\u0644"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "mtm-act is-share", onClick: () => {
-          const url = location.origin + location.pathname + "?go=/shop/" + s.id;
+          const url = location.origin + location.pathname + "#/shop/" + s.id;
           void (navigator.share ? navigator.share({ title: s.name, text: shareText, url }).catch(() => {
           }) : navigator.clipboard?.writeText(`${shareText}
 ${url}`).then(() => {
